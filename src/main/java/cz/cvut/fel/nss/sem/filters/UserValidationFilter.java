@@ -1,11 +1,15 @@
 package cz.cvut.fel.nss.sem.filters;
 
-import cz.cvut.fel.nss.sem.reservation.*;
+import cz.cvut.fel.nss.sem.entities.users.User;
 
-public class UserValidationFilter implements Filter {
+public class UserValidationFilter implements Filter<User> {
 
     @Override
-    public boolean applyFilter(Object entity) {
-        return false;
+    public User filter(User user) {
+
+        boolean isPasswordValid = validatePassword(user.getPassword());
+        boolean isEmailValid = validateEmail(user.getEmail());
+
+
     }
 }

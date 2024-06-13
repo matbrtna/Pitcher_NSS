@@ -8,8 +8,8 @@ public interface Filter<T>{
      * Method to apply a filter on the given entity.
      *
      * @param entity The entity (e.g., Reservation, Payment, User) to apply the filter to.
-     * @return true if the entity meets the filter criteria; false otherwise
+     * @return Modified object after filter has been applied.
      */
-    boolean applyFilter(T entity);
+    T filter(T entity);
 
 }
