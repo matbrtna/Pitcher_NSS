@@ -1,10 +1,9 @@
 package cz.cvut.fel.nss.sem.entities.users;
-import nss.entities.Account;
-import nss.entities.Address;
-import nss.entities.Fields.Field;
-import nss.payments.Payment;
-import nss.reservation.Reservation;
-import nss.reservation.ReservationCalendar;
+
+import cz.cvut.fel.nss.sem.entities.*;
+import cz.cvut.fel.nss.sem.entities.Fields.*;
+import cz.cvut.fel.nss.sem.payments.Payment;
+import cz.cvut.fel.nss.sem.reservation.*;
 
 import java.time.LocalDate;
 
@@ -12,10 +11,10 @@ public class Player extends User {
     Account account;
     ReservationCalendar reservationCalendar;
 
-
-    public Player(Integer phoneCode, Integer phoneNumber, String mailAddress, Address address, String name) {
-        super(phoneCode, phoneNumber, mailAddress, address, name);
+    public Player(String firstName, String lastName, String username, Address address, String mailAddress, Integer phoneNumber, Integer phoneCode) {
+        super(firstName, lastName, username, address, mailAddress, phoneNumber, phoneCode);
     }
+
 
     public void createReservation(Field reservatingField, LocalDate time) {
         Payment payment = new Payment();

@@ -1,6 +1,6 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 
-import nss.reservation.ReservationCalendar;
+import cz.cvut.fel.nss.sem.reservation.*;
 
 import java.util.List;
 

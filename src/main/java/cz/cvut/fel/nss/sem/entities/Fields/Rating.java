@@ -1,6 +1,6 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 
-import nss.entities.users.User;
+import cz.cvut.fel.nss.sem.entities.users.*;
 
 public class Rating {
     User user;

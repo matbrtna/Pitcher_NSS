@@ -1,11 +1,9 @@
 package cz.cvut.fel.nss.sem.entities.users;
 
-
-import nss.entities.Address;
+import cz.cvut.fel.nss.sem.entities.*;
 
 public class Admin extends User{
-
-    public Admin(Integer phoneCode, Integer phoneNumber, String mailAddress, Address address, String name) {
-        super(phoneCode, phoneNumber, mailAddress, address, name);
+    public Admin(String firstName, String lastName, String username, Address address, String mailAddress, Integer phoneNumber, Integer phoneCode) {
+        super(firstName, lastName, username, address, mailAddress, phoneNumber, phoneCode);
     }
 }

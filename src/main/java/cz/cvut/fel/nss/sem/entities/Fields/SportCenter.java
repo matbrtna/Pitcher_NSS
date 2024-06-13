@@ -1,5 +1,5 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
-import nss.entities.Address;
+import cz.cvut.fel.nss.sem.entities.*;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,12 +1,11 @@
 package cz.cvut.fel.nss.sem.filters;
 
+import cz.cvut.fel.nss.sem.reservation.*;
 
-import nss.reservation.Reservation;
-
-public class UserValidationFilter implements ReservationFilter {
+public class UserValidationFilter implements Filter {
 
     @Override
-    public Reservation execute(Reservation reservation) {
-        return  null;
+    public boolean applyFilter(Object entity) {
+        return false;
     }
 }

@@ -1,11 +1,9 @@
 package cz.cvut.fel.nss.sem.filters;
 
-import nss.reservation.Reservation;
-
-public class AvailabityFilter implements ReservationFilter{
+public class AvailabityFilter implements Filter{
     @Override
-    public Reservation execute(Reservation reservation) {
-        return  null;
+    public boolean applyFilter(Object entity) {
+        return false;
     }
 
 }

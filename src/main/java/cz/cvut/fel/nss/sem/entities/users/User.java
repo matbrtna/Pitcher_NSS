@@ -1,6 +1,5 @@
 package cz.cvut.fel.nss.sem.entities.users;
-
-import nss.entities.Address;
+import cz.cvut.fel.nss.sem.entities.*;
 
 abstract public class User {
     String firstName;

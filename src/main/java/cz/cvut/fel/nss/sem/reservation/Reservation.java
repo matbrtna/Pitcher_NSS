@@ -1,9 +1,8 @@
 package cz.cvut.fel.nss.sem.reservation;
 
-import nss.entities.Fields.Field;
-import nss.payments.Payment;
-import nss.entities.users.Player;
-
+import cz.cvut.fel.nss.sem.entities.users.*;
+import cz.cvut.fel.nss.sem.payments.*;
+import cz.cvut.fel.nss.sem.entities.Fields.*;
 import java.time.LocalDate;
 
 public class Reservation {
