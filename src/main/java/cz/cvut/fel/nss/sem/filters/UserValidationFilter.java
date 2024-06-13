@@ -1,15 +1,16 @@
 package cz.cvut.fel.nss.sem.filters;
 
-import cz.cvut.fel.nss.sem.entities.users.User;
+import cz.cvut.fel.nss.sem.entities.users.Player;
+import cz.cvut.fel.nss.sem.reservation.*;
 
-public class UserValidationFilter implements Filter<User> {
+public class UserValidationFilter implements Filter<Reservation> {
 
     @Override
-    public User filter(User user) {
-
-        boolean isPasswordValid = validatePassword(user.getPassword());
-        boolean isEmailValid = validateEmail(user.getEmail());
-
-
+    public Reservation filter(Reservation reservation) {
+        Player player = reservation.getReservatingPlayer();
+        if(!player.isLogged()) { //TODO udelat funkci
+            return null;         //todo udelat tady aby mu vyskocilo ze neni logged na jeho aktivnim oknu
+        }
+        return reservation;
     }
 }

@@ -2,10 +2,10 @@ package cz.cvut.fel.nss.sem.filters;
 
 import cz.cvut.fel.nss.sem.reservation.Reservation;
 
+//TODO tohle udela matoušek
 public class AvailabityFilter implements Filter<Reservation> {
     @Override
-    public boolean applyFilter(Reservation reservation) {
-        return false;
+    public Reservation filter(Reservation reservation) {
+        return reservation;
     }
-
 }

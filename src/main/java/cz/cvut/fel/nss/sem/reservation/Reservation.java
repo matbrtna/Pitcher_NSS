@@ -17,4 +17,10 @@ public class Reservation {
         this.payment = payment;
         this.date = date;
     }
+
+
+
+    public Player getReservatingPlayer() {
+        return this.reservatingPlayer;
+    }
 }
