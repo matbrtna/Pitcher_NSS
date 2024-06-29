@@ -1,0 +1,9 @@
+FROM openjdk:11
+
+WORKDIR /app
+
+COPY target/your-backend-application.jar /app/application.jar
+
+EXPOSE 8081
+
+CMD ["java", "-jar", "application.jar"]

@@ -13,7 +13,6 @@ public class Player extends User {
     private ReservationCalendar reservationCalendar;
 
     public Player(String firstName, String lastName, String username, Address address, String mailAddress, Integer phoneNumber, Integer phoneCode) {
-        super(firstName, lastName, username, address, mailAddress, phoneNumber, phoneCode);
     }
 
 

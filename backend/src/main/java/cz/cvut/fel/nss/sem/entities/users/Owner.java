@@ -13,7 +13,6 @@ public class Owner extends User{
 
 
     public Owner(String firstName, String lastName, String username, Address address, String mailAddress, Integer phoneNumber, Integer phoneCode) {
-        super(firstName, lastName, username, address, mailAddress, phoneNumber, phoneCode);
         account = new Account();
         centers = new ArrayList<>();
     }
