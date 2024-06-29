@@ -10,7 +10,7 @@
     </parent>
     <groupId>cz.cvut.fel.nss</groupId>
     <artifactId>sem</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.1</version>
     <name>sem</name>
     <description>sem</description>
     <properties>
@@ -88,6 +88,9 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>cz.cvut.fel.nss.sem.SemApplication</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>

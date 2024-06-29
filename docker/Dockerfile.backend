@@ -1,8 +1,8 @@
 FROM openjdk:11
 
-WORKDIR /app
+WORKDIR app
 
-COPY target/your-backend-application.jar /app/application.jar
+COPY /home/richard/Documents/Skola/NSS/sem/target/sem-0.0.1.jar /app/application.jar
 
 EXPOSE 8081
 
