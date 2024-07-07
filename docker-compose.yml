@@ -7,10 +7,12 @@ services:
     ports:
       - "8080:8080"
     volumes:
-      - type: volume
-        source: frontend
+      - type: bind
+        source: ./frontend
         target: /app
-      - /app/node_modules
+      - type: bind
+        source: ./frontend/node_modules
+        target: /app/node_modules
 #TODO tady je spatne ve volumes neco
 
   backend:
