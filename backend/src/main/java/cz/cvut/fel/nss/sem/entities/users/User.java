@@ -16,6 +16,8 @@ abstract public class User {
     String mailAddress;
     String phoneNumber;
     String phoneCode;
+    @OneToOne //TODO tohle nevim proc tu bylo nechapu @Jakub (mappedBy = "user", cascade = CascadeType.REMOVE)
+    private Address address;
     Enum Role;
 
     public void setId(Long id) {

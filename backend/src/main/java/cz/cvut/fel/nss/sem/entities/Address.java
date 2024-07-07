@@ -10,9 +10,6 @@ public class Address {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne(mappedBy = "address", cascade = CascadeType.REMOVE)
-    private User user;
-
     String  city;
     String street;
     String houseNumber;
