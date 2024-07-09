@@ -1,4 +1,4 @@
-package cz.cvut.fel.nss.sem;
+package cz.cvut.fel.nss.sem.repository;
 
 import cz.cvut.fel.nss.sem.entities.users.User;
 import org.springframework.data.jpa.repository.JpaRepository;

@@ -9,6 +9,7 @@
 
 <script>
 import FieldCard from '@/components/FieldCard.vue';
+import FieldService from "@/services/FieldService";
 
 export default {
   components: {
@@ -16,25 +17,21 @@ export default {
   },
   data() {
     return {
-      fields: [
-        {
-          id: 1,
-          name: 'Field 1',
-          description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-          location: 'City A',
-          capacity: 100,
-        },
-        {
-          id: 2,
-          name: 'Field 2',
-          description: 'Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.',
-          location: 'City B',
-          capacity: 80,
-        },
-        // Další hřiště...
-      ],
+      fields: [],
     };
   },
+  methods: {
+    fetchFields(){
+      FieldService.getFields().then(response => {
+        this.fields = response.data;
+      }).catch(error => {
+            console.error("Error při fetchování dat: ", error)
+        });
+    },
+  },
+  created() {
+    this.fetchFields();
+  }
 };
 </script>
 

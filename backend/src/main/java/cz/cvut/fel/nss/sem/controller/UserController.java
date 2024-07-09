@@ -1,16 +1,8 @@
 package cz.cvut.fel.nss.sem.controller;
 
-import cz.cvut.fel.nss.sem.entities.users.User;
-import cz.cvut.fel.nss.sem.UserRepository;
-import cz.cvut.fel.nss.sem.dto.UserRegistrationRequestDto;
-import cz.cvut.fel.nss.sem.entities.users.UserRole;
-import cz.cvut.fel.nss.sem.utilities.MessageResponse;
+import cz.cvut.fel.nss.sem.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
