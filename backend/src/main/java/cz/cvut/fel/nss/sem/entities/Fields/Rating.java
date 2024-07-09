@@ -11,6 +11,10 @@ import java.util.UUID;
 
 @Entity
 public class Rating {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    UUID id;
     User user;
     Integer rating;
     String comment;
@@ -19,5 +23,9 @@ public class Rating {
         this.user = user;
         this.rating = rating;
         this.comment = comment;
+    }
+
+    public Rating() {
+
     }
 }

@@ -2,12 +2,14 @@ package cz.cvut.fel.nss.sem.entities.users;
 import cz.cvut.fel.nss.sem.entities.*;
 import jakarta.persistence.*;
 
+import java.util.UUID;
+
 @Entity
 abstract public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    UUID id;
 
     String firstName;
     String lastName;
@@ -18,9 +20,8 @@ abstract public class User {
     String phoneCode;
     @OneToOne //TODO tohle nevim proc tu bylo nechapu @Jakub (mappedBy = "user", cascade = CascadeType.REMOVE)
     private Address address;
-    Enum Role;
 
-    public void setId(Long id) {
+    public void setId(UUID id) {
         this.id = id;
     }
 
