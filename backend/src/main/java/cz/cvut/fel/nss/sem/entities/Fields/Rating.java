@@ -1,20 +1,19 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 
 import cz.cvut.fel.nss.sem.entities.users.*;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.util.UUID;
 
 
-@Entity
+@Embeddable
+//@Entity
 public class Rating {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    UUID id;
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    UUID id;
+
     User user;
     Integer rating;
     String comment;

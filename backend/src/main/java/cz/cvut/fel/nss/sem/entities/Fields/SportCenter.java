@@ -1,6 +1,7 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.Entity;
 
 import java.util.ArrayList;
@@ -8,11 +9,12 @@ import java.util.List;
 import java.util.UUID;
 
 
-@Entity
+//@Entity
+@Embeddable
 public class SportCenter {
     List<Field> fields;
     Address address;
-    UUID id;
+    Long id;
     //todo vazba one to many
     Owner owner;
 
