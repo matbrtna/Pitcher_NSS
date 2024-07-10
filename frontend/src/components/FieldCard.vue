@@ -1,12 +1,12 @@
 <template>
   <div class="card">
     <div class="card-header">
-      {{ field.name }}
+      <h4>Nějakej field</h4>
     </div>
     <div class="card-body">
-      <p>{{ field.description }}</p>
-      <p>Location: {{ field.location }}</p>
-      <p>Capacity: {{ field.capacity }}</p>
+      <p>ID: {{ field.field_id }}</p>
+      <p>Width: {{ field.width }}</p>
+      <p>Length: {{ field.length }}</p>
     </div>
     <div class="card-footer">
       <button @click="reserveField">Reserve</button>
@@ -23,7 +23,7 @@ export default {
     reserveField() {
       // Metoda pro rezervaci hřiště
       // Tady by měla být logika pro rezervaci hřiště, pravděpodobně nějaký api call
-      alert(`Reservation requested for ${this.field.name}`);
+      alert(`Reservation requested for ${this.field.field_id}`);
     },
   },
 };

@@ -7,13 +7,7 @@ import java.util.UUID;
 
 
 @Embeddable
-//@Entity
 public class Rating {
-
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    UUID id;
-
     User user;
     Integer rating;
     String comment;

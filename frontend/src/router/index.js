@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/HomePage.vue';
 import Fields from '../views/FieldsList.vue';
 import FieldDetail from '../views/FieldDetail.vue';
+import AddField from "../views/AddField.vue";
 
 const routes = [
     {
@@ -20,6 +21,11 @@ const routes = [
         component: FieldDetail,
         props: true,
     },
+    {
+        path: '/fields/add-field',
+        name: 'AddField',
+        component: AddField
+    }
 ];
 
 const router = createRouter({

@@ -3,13 +3,8 @@ package cz.cvut.fel.nss.sem.entities;
 import cz.cvut.fel.nss.sem.entities.users.User;
 import jakarta.persistence.*;
 
-@Entity
+@Embeddable
 public class Address {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
     String  city;
     String street;
     String houseNumber;

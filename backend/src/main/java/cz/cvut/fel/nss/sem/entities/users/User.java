@@ -4,25 +4,46 @@ import jakarta.persistence.*;
 
 import java.util.UUID;
 
-@Entity
+@MappedSuperclass
 abstract public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    UUID id;
+//    @Column(unique = true, nullable = false)
+    Long user_id;
 
+    @Column(columnDefinition = "VARCHAR(50)", name = "first_name")
     String firstName;
+
+    @Column(columnDefinition = "VARCHAR(50)", name = "last_name")
     String lastName;
+
+    @Column(columnDefinition = "VARCHAR(100)", name = "username")
     String username;
+
+    @Column(columnDefinition = "VARCHAR(255)", name = "password")
     String password;
+
+    @Column(columnDefinition = "VARCHAR(255)", name = "email")
     String mailAddress;
+
+    @Column(columnDefinition = "VARCHAR(9)", name = "phone_number")
     String phoneNumber;
+
+    @Column(columnDefinition = "VARCHAR(4)", name = "phone_code")
     String phoneCode;
-    @OneToOne //TODO tohle nevim proc tu bylo nechapu @Jakub (mappedBy = "user", cascade = CascadeType.REMOVE)
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "street", column = @Column(name = "user_street")),
+            @AttributeOverride(name = "houseNumber", column = @Column(name = "user_house_number")),
+            @AttributeOverride(name = "city", column = @Column(name = "user_city")),
+            @AttributeOverride(name = "postalCode", column = @Column(name = "user_postal_code"))
+    })
     private Address address;
 
-    public void setId(UUID id) {
-        this.id = id;
+    public void setId(Long id) {
+        this.user_id = id;
     }
 
     public void setFirstName(String firstName) {

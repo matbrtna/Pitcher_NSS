@@ -42,6 +42,11 @@ export default {
         icon: 'pi pi-map-marker',
         command: () => router.push('/fields'),
       },
+      {
+        label: 'Add Field',
+        icon: 'pi pi-plus-circle',
+        command: () => router.push('/fields/add-field'),
+      },
     ];
 
     const login = () => {

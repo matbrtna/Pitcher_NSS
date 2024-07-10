@@ -38,6 +38,8 @@ services:
       POSTGRES_PASSWORD: myPassword
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.10.1

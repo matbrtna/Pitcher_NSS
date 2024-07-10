@@ -2,7 +2,7 @@
   <div>
     <h1>Fields List</h1>
     <div class="fields-list">
-      <FieldCard v-for="field in fields" :key="field.id" :field="field" />
+      <FieldCard v-for="field in fields" :key="field.field_id" :field="field" />
     </div>
   </div>
 </template>
@@ -24,6 +24,7 @@ export default {
     fetchFields(){
       FieldService.getFields().then(response => {
         this.fields = response.data;
+        console.log(this.fields);
       }).catch(error => {
             console.error("Error při fetchování dat: ", error)
         });

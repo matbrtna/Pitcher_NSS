@@ -1,34 +1,63 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 
-import cz.cvut.fel.nss.sem.reservation.*;
+import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import jakarta.persistence.*;
+import lombok.*;
 
+import java.io.Serializable;
 import java.util.*;
 
 @Entity
-@Table(name = "field")
-public class Field {
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
+@Table(name = "fields")
+public class Field implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
-    Integer width;
-    Integer length;
+    private Long field_id;
 
-    @OneToMany(mappedBy = "field", cascade = CascadeType.ALL)
-    private List<Rating> ratings;
+    @Column(name = "width")
+    private Integer width;
+
+    @Column(name = "length")
+    private Integer length;
+
+    @ElementCollection
+    @CollectionTable(name = "field_ratings", joinColumns = @JoinColumn(name = "id"))
+    @Column(name = "rating_value")
+    private List<Integer> ratings = new ArrayList<>();
+
     @Embedded
-    ReservationCalendar reservationCalendar;
+    private ReservationCalendar reservationCalendar;
 
-    SportCenter sportCenter;
+    @ManyToOne
+    @JoinColumn(name = "sport_center_id")
+    private SportCenter sportCenter;
 
-    public Field() {} //todo tohle nevim jestli tu ma byt ale rvalo to
+    // Getter a setter metody
 
-    public Field(Integer width, Integer length, List<Rating> ratings) {
-        this.width = width;
-        this.length = length;
-        this.ratings = ratings;
+    public Field() {
         this.reservationCalendar = new ReservationCalendar();
     }
 
+    public Field(Integer width, Integer length) {
+        this.width = width;
+        this.length = length;
+        this.reservationCalendar = new ReservationCalendar();
+    }
+
+    public Field(Integer width, Integer length, List<Integer> ratings, SportCenter sportCenter) {
+        this.width = width;
+        this.length = length;
+        this.ratings = ratings;
+        this.sportCenter = sportCenter;
+        this.reservationCalendar = new ReservationCalendar();
+    }
+
+    public void addRating(int ratingValue) {
+        ratings.add(ratingValue);
+    }
 }
