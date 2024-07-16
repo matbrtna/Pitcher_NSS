@@ -6,9 +6,19 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 
+import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
-        @Query("SELECT u FROM User u WHERE u.id= :id")
-        Optional<User> findById(@Param("id") Long user_id);
+//        @Query("SELECT p FROM Player p WHERE p.user_id= :user_id")
+//        User findByPlayerId(@Param("user_id") Long user_id);
+//
+//        @Query("SELECT o FROM Owner o WHERE o.user_id= :user_id")
+//        User findByOwnerId(@Param("user_id") Long user_id);
+//
+//        @Query("SELECT a FROM Admin a WHERE a.user_id= :user_id")
+//        User findByAdminId(@Param("user_id") Long user_id);
+
+
+
 }

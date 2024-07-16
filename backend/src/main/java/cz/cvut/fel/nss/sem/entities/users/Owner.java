@@ -2,16 +2,19 @@ package cz.cvut.fel.nss.sem.entities.users;
 
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.Fields.*;
-import jakarta.persistence.Embedded;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "owner")
+@DiscriminatorValue("OWNER")
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+//@Table(name = "owners")
 public class Owner extends User{
     @Embedded
     BankAccount bankAccount;
@@ -19,15 +22,12 @@ public class Owner extends User{
     @OneToMany
     List<SportCenter> centers;
 
-    public Owner(String firstName, String lastName, String username, Address address, String mailAddress, Integer phoneNumber, Integer phoneCode) {
+    @Builder
+    public Owner(Long id, String firstName, String lastName, String username, String password, Address address, String mailAddress, String phoneNumber, String phoneCode, Address billingAddress) {
+        super(id, firstName, lastName, username, password, mailAddress, phoneNumber, phoneCode, address, billingAddress);
         bankAccount = new BankAccount();
         centers = new ArrayList<>();
     }
-
-    public Owner() {
-
-    }
-
 
     public void addSportCenter(SportCenter center) {
         centers.add(center);

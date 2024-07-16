@@ -1,4 +1,4 @@
-package cz.cvut.fel.nss.sem.payments;
+package cz.cvut.fel.nss.sem.entities.payments;
 
 public enum PaymentType {
     CASH,

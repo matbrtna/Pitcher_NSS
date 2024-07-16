@@ -1,13 +1,9 @@
 package cz.cvut.fel.nss.sem.entities;
 
-import jakarta.persistence.Embeddable;
-import jakarta.persistence.Embedded;
+import jakarta.persistence.*;
 
 @Embeddable
 public class BankAccount {
-    @Embedded
-    Address address;
-
     Integer number;
     Integer codeOfBank;
 }

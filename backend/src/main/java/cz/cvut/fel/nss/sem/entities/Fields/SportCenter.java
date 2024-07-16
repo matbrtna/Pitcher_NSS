@@ -2,13 +2,20 @@ package cz.cvut.fel.nss.sem.entities.Fields;
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 
+@AllArgsConstructor
+@NoArgsConstructor
+
 @Entity
+@Getter
+@Setter
+@Builder
 public class SportCenter {
 
     @Id
@@ -16,7 +23,7 @@ public class SportCenter {
     Long sport_center_id;
 
     @OneToMany(cascade = CascadeType.ALL)
-    List<Field> fields;
+    private List<Field> fields = new ArrayList<>();
 
     @Embedded
     @AttributeOverrides({
@@ -31,17 +38,9 @@ public class SportCenter {
     @JoinColumn(name="user_id")
     Owner owner;
 
-    public SportCenter(Address address) {
-        this.fields = new ArrayList<>();
-        this.address = address;
-    }
-
-    public SportCenter() {
-
-    }
 
     public void addField(Field field) {
-        fields.add(field);
+        this.fields.add(field);
     }
 
     public void addFields(List<Field> fields) {

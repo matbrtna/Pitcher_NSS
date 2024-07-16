@@ -1,34 +1,34 @@
 version: '3.8'
 services:
-  frontend:
-    build:
-      context: frontend
-      dockerfile: Dockerfile
-    ports:
-      - "8080:8080"
-    volumes:
-      - type: bind
-        source: ./frontend
-        target: /app
-      - type: bind
-        source: ./frontend/node_modules
-        target: /app/node_modules
+#  frontend:
+#    build:
+#      context: frontend
+#      dockerfile: Dockerfile
+#    ports:
+#      - "8080:8080"
+#    volumes:
+#      - type: bind
+#        source: ./frontend
+#        target: /app
+#      - type: bind
+#        source: ./frontend/node_modules
+#        target: /app/node_modules
 
-  backend:
-    build:
-      context: backend
-      dockerfile: Dockerfile
-    ports:
-      - "8081:8081"
-    environment:
-      SPRING_PROFILES_ACTIVE: default
-      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/postgres
-      SPRING_ELASTICSEARCH_URIS: http://elasticsearch:9200
-      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
-    depends_on:
-      - db
-      - elasticsearch
-      - kafka
+#  backend:
+#    build:
+#      context: backend
+#      dockerfile: Dockerfile
+#    ports:
+#      - "8081:8081"
+#    environment:
+#      SPRING_PROFILES_ACTIVE: default
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/postgres
+#      SPRING_ELASTICSEARCH_URIS: http://elasticsearch:9200
+#      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+#    depends_on:
+#      - db
+#      - elasticsearch
+#      - kafka
 
   db:
     image: postgres:13
@@ -75,4 +75,6 @@ services:
 
 volumes:
   esdata:
+    driver: local
+  postgres_data:
     driver: local

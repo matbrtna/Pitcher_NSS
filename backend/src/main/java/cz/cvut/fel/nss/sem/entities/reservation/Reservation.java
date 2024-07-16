@@ -1,7 +1,7 @@
 package cz.cvut.fel.nss.sem.entities.reservation;
 
 import cz.cvut.fel.nss.sem.entities.users.*;
-import cz.cvut.fel.nss.sem.payments.*;
+import cz.cvut.fel.nss.sem.entities.payments.*;
 import cz.cvut.fel.nss.sem.entities.Fields.*;
 import jakarta.persistence.*;
 
@@ -40,7 +40,4 @@ public class Reservation {
     }
 
 
-    public Player getReservatingPlayer() {
-        return this.reservatingPlayer;
-    }
 }

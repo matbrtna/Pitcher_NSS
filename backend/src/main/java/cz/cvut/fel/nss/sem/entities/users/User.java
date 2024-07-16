@@ -1,15 +1,25 @@
 package cz.cvut.fel.nss.sem.entities.users;
 import cz.cvut.fel.nss.sem.entities.*;
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
-@MappedSuperclass
+//@MappedSuperclass
+@Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
+@Getter
+@Setter
+@Table(name = "users")
+
 abstract public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    @Column(unique = true, nullable = false)
+    @Column(name="user_id", unique = true, nullable = false)
     Long user_id;
 
     @Column(columnDefinition = "VARCHAR(50)", name = "first_name")
@@ -42,35 +52,18 @@ abstract public class User {
     })
     private Address address;
 
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "street", column = @Column(name = "billing_street")),
+            @AttributeOverride(name = "houseNumber", column = @Column(name = "billing_house_number")),
+            @AttributeOverride(name = "city", column = @Column(name = "billing_city")),
+            @AttributeOverride(name = "postalCode", column = @Column(name = "billing_postal_code"))
+    })
+    private Address billingAddress;
+
     public void setId(Long id) {
         this.user_id = id;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public void setMailAddress(String mailAddress) {
-        this.mailAddress = mailAddress;
-    }
-
-    public void setPhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
-    }
-
-    public void setPhoneCode(String phoneCode) {
-        this.phoneCode = phoneCode;
-    }
 }

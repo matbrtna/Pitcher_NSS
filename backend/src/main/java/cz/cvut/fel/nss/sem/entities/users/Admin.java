@@ -1,17 +1,22 @@
 package cz.cvut.fel.nss.sem.entities.users;
 
 import cz.cvut.fel.nss.sem.entities.*;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import lombok.*;
 
+//@AllArgsConstructor
+@NoArgsConstructor
+@DiscriminatorValue("ADMIN")
 @Entity
-@Table(name="admins")
+@Getter
+@Setter
+//@Table(name="admins")
 public class Admin extends User{
-
-    public Admin(String firstName, String lastName, String username, Address address, String mailAddress, Integer phoneNumber, Integer phoneCode) {
+    @Builder
+    public Admin(Long id, String firstName, String lastName, String username, String password, String mailAddress, String phoneNumber, String phoneCode, Address address, Address billingAddress) {
+        super(id, firstName, lastName, username, password, mailAddress, phoneNumber, phoneCode, address, billingAddress);
     }
 
-    public Admin() {}
+
+
 }
