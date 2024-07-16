@@ -4,10 +4,18 @@ import cz.cvut.fel.nss.sem.entities.users.*;
 import cz.cvut.fel.nss.sem.entities.payments.*;
 import cz.cvut.fel.nss.sem.entities.Fields.*;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
+@AllArgsConstructor
+@Builder
+@Getter
+@Setter
 public class Reservation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

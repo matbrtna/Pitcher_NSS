@@ -34,10 +34,8 @@ public class Field implements Serializable {
     private ReservationCalendar reservationCalendar;
 
     @ManyToOne
-    @JoinColumn(name = "sport_center_id")
+    @JoinColumn(name = "sport_center_id", nullable = false)
     private SportCenter sportCenter;
-
-    // Getter a setter metody
 
     public Field() {
         this.reservationCalendar = new ReservationCalendar();

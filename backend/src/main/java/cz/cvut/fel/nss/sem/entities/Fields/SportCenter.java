@@ -22,7 +22,7 @@ public class SportCenter {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long sport_center_id;
 
-    @OneToMany(cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "sportCenter", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Field> fields = new ArrayList<>();
 
     @Embedded
