@@ -2,6 +2,7 @@ package cz.cvut.fel.nss.sem.entities.users;
 
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.Fields.*;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -12,6 +13,7 @@ import java.util.List;
 @Entity
 @Table(name = "owner")
 public class Owner extends User{
+    @Embedded
     BankAccount bankAccount;
 
     @OneToMany
