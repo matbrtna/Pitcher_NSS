@@ -19,18 +19,19 @@ public class Owner extends User{
     @Embedded
     BankAccount bankAccount;
 
-    @OneToMany
-    List<SportCenter> centers;
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<SportCenter> sportCenters;
 
     @Builder
     public Owner(Long id, String firstName, String lastName, String username, String password, Address address, String mailAddress, String phoneNumber, String phoneCode, Address billingAddress) {
         super(id, firstName, lastName, username, password, mailAddress, phoneNumber, phoneCode, address, billingAddress);
         bankAccount = new BankAccount();
-        centers = new ArrayList<>();
+        sportCenters = new ArrayList<>();
     }
 
     public void addSportCenter(SportCenter center) {
-        centers.add(center);
+        sportCenters.add(center);
+        center.setOwner(this);
     }
 
 }

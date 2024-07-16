@@ -35,12 +35,13 @@ public class SportCenter {
     Address address;
 
     @ManyToOne
-    @JoinColumn(name="user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     Owner owner;
 
 
     public void addField(Field field) {
         this.fields.add(field);
+        field.setSportCenter(this);
     }
 
     public void addFields(List<Field> fields) {

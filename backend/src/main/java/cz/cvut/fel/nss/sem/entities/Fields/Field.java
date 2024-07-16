@@ -41,6 +41,11 @@ public class Field implements Serializable {
         this.reservationCalendar = new ReservationCalendar();
     }
 
+    public Field(SportCenter sportCenter) {
+        this.sportCenter = sportCenter;
+        sportCenter.addField(this);
+    }
+
     public Field(Integer width, Integer length) {
         this.width = width;
         this.length = length;

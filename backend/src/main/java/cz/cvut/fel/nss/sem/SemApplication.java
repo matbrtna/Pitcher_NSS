@@ -14,6 +14,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +39,24 @@ public class SemApplication implements CommandLineRunner {
 
     @Override
     public void run (String[] args) throws Exception{
+        // Vytvoření a uložení Ownera
+        Owner owner1 = Owner.builder()
+                .firstName("Jane")
+                .lastName("Smith")
+                .username("janesmith")
+                .password("password456")
+                .mailAddress("jane.smith@example.com")
+                .phoneNumber("987654321")
+                .phoneCode("5678")
+                .address(Address.builder()
+                        .street("Broadway")
+                        .houseNumber("456")
+                        .city("Los Angeles")
+                        .postalCode("90001")
+                        .build())
+                .build();
+        userRepository.save(owner1);
+
         SportCenter sportCenter = SportCenter.builder()
                 .fields(new ArrayList<>())
                 .address(Address.builder()
@@ -45,16 +64,20 @@ public class SemApplication implements CommandLineRunner {
                         .houseNumber("123")
                         .city("New York")
                         .postalCode("10001")
-                        .build()).build();
+                        .build())
+                .owner(owner1).build();
         sportCenterRepository.save(sportCenter);
+        owner1.addSportCenter(sportCenter);
+        userRepository.save(owner1);
+
         Field field1 = Field.builder().width(250).length(250).sportCenter(sportCenter).build();
         Field field2 = Field.builder().width(200).length(220).sportCenter(sportCenter).build();
         Field field3 = Field.builder().width(150).length(200).sportCenter(sportCenter).build();
+
         fieldRepository.save(field1);
         fieldRepository.save(field2);
         fieldRepository.save(field3);
 
-        sportCenterRepository.save(sportCenter);
 
 
 //
@@ -76,24 +99,7 @@ public class SemApplication implements CommandLineRunner {
 
         userRepository.save(admin1);
 
-        // Vytvoření a uložení Ownera
-        Owner owner1 = Owner.builder()
-                .firstName("Jane")
-                .lastName("Smith")
-                .username("janesmith")
-                .password("password456")
-                .mailAddress("jane.smith@example.com")
-                .phoneNumber("987654321")
-                .phoneCode("5678")
-                .address(Address.builder()
-                        .street("Broadway")
-                        .houseNumber("456")
-                        .city("Los Angeles")
-                        .postalCode("90001")
-                        .build())
-                .build();
-        owner1.addSportCenter(sportCenter);
-        userRepository.save(owner1);
+
 
         //// Vytvoření a uložení Playera
 //        Player player1 = Player.builder()
