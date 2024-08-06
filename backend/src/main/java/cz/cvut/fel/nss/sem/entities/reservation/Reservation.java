@@ -22,6 +22,7 @@ public class Reservation {
     Long reservation_id;
 
     @ManyToOne
+    @JoinColumn(name = "user_id")
     Player reservatingPlayer;
 
     @ManyToOne
