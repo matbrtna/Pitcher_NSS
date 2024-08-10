@@ -22,8 +22,8 @@ public class UserController {
     private UserRepository userRepository;
 
     @CrossOrigin
-    @RequestMapping(params = "id")
-    public Optional<User> getUserById(@RequestParam Long id){
+    @RequestMapping("/{id}")
+    public Optional<User> getUserById(@PathVariable Long id){
         return userRepository.findById(id);
     }
 

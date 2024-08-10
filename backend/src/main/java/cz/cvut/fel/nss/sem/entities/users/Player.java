@@ -5,10 +5,13 @@ import cz.cvut.fel.nss.sem.entities.Fields.*;
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import cz.cvut.fel.nss.sem.entities.payments.Payment;
+import cz.cvut.fel.nss.sem.filters.AvailabilityFilter;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import lombok.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.LocalDateTime;
 
@@ -22,6 +25,11 @@ public class Player extends User {
     @Embedded
     private BankAccount bankAccount;
 
+    private static final Logger logger = LoggerFactory.getLogger(Player.class);
+
+    public static Logger getLogger(){
+        return logger;
+    }
 
     @Embedded
     private ReservationCalendar reservationCalendar;

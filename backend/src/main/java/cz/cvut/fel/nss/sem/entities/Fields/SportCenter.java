@@ -20,6 +20,7 @@ public class SportCenter {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long sport_center_id;
 
+
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "sport_center_id")
     private List<Field> fields = new ArrayList<>();

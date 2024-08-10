@@ -1,4 +1,5 @@
 package cz.cvut.fel.nss.sem.entities.users;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fel.nss.sem.entities.*;
 import jakarta.persistence.*;
 import lombok.*;
@@ -28,22 +29,21 @@ abstract public class User {
 
     @Column(columnDefinition = "VARCHAR(50)", name = "last_name")
     String lastName;
-
+    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(100)", name = "username")
     String username;
-
+    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(255)", name = "password")
     String password;
-
     @Column(columnDefinition = "VARCHAR(255)", name = "email")
     String mailAddress;
-
+    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(9)", name = "phone_number")
     String phoneNumber;
-
+    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(4)", name = "phone_code")
     String phoneCode;
-
+    @JsonIgnore
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "street", column = @Column(name = "user_street")),
@@ -53,7 +53,7 @@ abstract public class User {
     })
     private Address address;
 
-
+    @JsonIgnore
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "street", column = @Column(name = "billing_street")),

@@ -1,9 +1,7 @@
 package cz.cvut.fel.nss.sem.controller;
 
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
-import cz.cvut.fel.nss.sem.filters.AvailabilityFilter;
-import cz.cvut.fel.nss.sem.filters.Filter;
-import cz.cvut.fel.nss.sem.filters.PaymentFilter;
+import cz.cvut.fel.nss.sem.filters.*;
 import cz.cvut.fel.nss.sem.pipes.Pipe;
 import cz.cvut.fel.nss.sem.repository.FieldRepository;
 import cz.cvut.fel.nss.sem.repository.PlayerRepository;
@@ -18,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.swing.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 //@CrossOrigin(allowCredentials = "true")
@@ -48,24 +47,41 @@ public class ReservationController {
     @PostMapping("/check-availability")
     public ResponseEntity<String> checkReservationAvailability(@RequestBody Reservation reservation) {
         logger.info("Check availability runned");
-        AvailabilityFilter availabilityFilter = new AvailabilityFilter(reservationRepository, playerRepository, fieldRepository);
-        try {
-            logger.info("jde se na execute");
-            availabilityFilter.execute(reservation);
+        List<Filter<Reservation>> filters = Arrays.asList(
+            new UserValidationFilter(playerRepository),
+            new FieldValidationFilter(fieldRepository),
+            new AvailabilityFilter(reservationRepository)
+        );
+
+        Pipe<Reservation> pipe = new Pipe<>(filters, reservation);
+
+        logger.info("jde se na execute");
+        if(pipe.fire()){
             return ResponseEntity.ok("Reservation is available. Proceed to payment.");
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Reservation is not available.");
         }
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Reservation is not available.");
     }
 
 
     @CrossOrigin
     @PostMapping("/confirm-reservation")
     public ResponseEntity<Reservation> confirmReservation(@RequestBody Reservation reservation) {
+
+        try{
+            checkReservationAvailability(reservation);
+        }
+        catch(IllegalArgumentException e){
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null); // Platba neproběhla
+        }
+
         // Zde se již neověřuje dostupnost, ta byla ověřena dříve
-        PaymentFilter paymentFilter = new PaymentFilter(reservationRepository, playerRepository, fieldRepository);
+        PaymentFilter paymentFilter = new PaymentFilter(playerRepository);
         try {
-            paymentFilter.execute(reservation); // Ověření platby
+            try {
+                paymentFilter.execute(reservation); // Ověření platby
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
             Reservation savedReservation = reservationRepository.save(reservation); // Uložení rezervace
             return ResponseEntity.ok(savedReservation);
         } catch (IllegalArgumentException e) {

@@ -15,10 +15,14 @@ public class Pipe<T> {
         this.object = object;
     }
 
-    public boolean fire(){
+    public boolean fire() {
         for (Filter<T> filter : filters) {
-            if(filter.execute(object) == null){
-                return false;
+            try {
+                if(filter.execute(object) == null){
+                    return false;
+                }
+            } catch (Exception e) {
+                throw new RuntimeException(e);
             }
         }
         return true;

@@ -1,6 +1,8 @@
 package cz.cvut.fel.nss.sem.filters;
 
+import cz.cvut.fel.nss.sem.entities.Fields.Field;
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
+import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.repository.FieldRepository;
 import cz.cvut.fel.nss.sem.repository.PlayerRepository;
 import cz.cvut.fel.nss.sem.repository.ReservationRepository;
@@ -9,6 +11,8 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -16,38 +20,29 @@ public class AvailabilityFilter implements Filter<Reservation> {
     private static final Logger logger = LoggerFactory.getLogger(AvailabilityFilter.class);
 
     private final ReservationRepository reservationRepository;
-    private final PlayerRepository playerRepository;
-    private final FieldRepository fieldRepository;
 
     @Autowired
-    public AvailabilityFilter(ReservationRepository reservationRepository, PlayerRepository playerRepository, FieldRepository fieldRepository) {
+    public AvailabilityFilter(ReservationRepository reservationRepository) {
         this.reservationRepository = reservationRepository;
-        this.playerRepository = playerRepository;
-        this.fieldRepository = fieldRepository;
 
     }
 
     @Override
-    public Reservation execute(Reservation input) {
-        // Check if the reservation is available
-        logger.info("je to v execute");
+    public Reservation execute(Reservation input) throws Exception{
+        logger.info("Entering execute method availability");
+
+        // Check availability
         boolean isAvailable = checkAvailability(input);
-        if(playerRepository.findByPlayerId(input.getReservatingPlayer().getUser_id()) == null){ //todo predelat na neco spravnyho
-            return null;
-        }
-        if(fieldRepository.findByFieldId(input.getReservatedField().getField_id()) == null){
-            return null;
-        }
-
         if (!isAvailable) {
-            logger.info("neproslo");
-
-            return null;
+            logger.info("Reservation is not available");
+            throw new Exception("Reservation is not available");
         }
-        logger.info("proslo");
 
-        return input;
+        logger.info("Reservation is available and is being processed");
+        return input; // 200 OK
     }
+
+
 
     private boolean checkAvailability(Reservation reservation) {
         logger.info("je to ve funkci check availibility");

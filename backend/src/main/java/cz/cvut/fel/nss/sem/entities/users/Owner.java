@@ -1,5 +1,6 @@
 package cz.cvut.fel.nss.sem.entities.users;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.Fields.*;
 import jakarta.persistence.*;
@@ -16,9 +17,10 @@ import java.util.List;
 @Setter
 //@Table(name = "owners")
 public class Owner extends User{
+    @JsonIgnore
     @Embedded
     BankAccount bankAccount;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
     List<SportCenter> sportCenters;
 

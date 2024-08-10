@@ -17,7 +17,7 @@ public class Rating {
     @ManyToOne(fetch = FetchType.LAZY) // nebo FetchType.EAGER podle potřeby
     @JoinColumn(name = "user_id") // sloupec v tabulce field_ratings
     private User user;
-    
+
 
     @Column(name = "rating_value")
     private Integer ratingValue;

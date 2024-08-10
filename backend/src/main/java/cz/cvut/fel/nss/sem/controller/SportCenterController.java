@@ -90,4 +90,11 @@ public class SportCenterController {
         sportCenterRepository.save(sportCenter);
         return ResponseEntity.noContent().build();
     }
+
+
+    @CrossOrigin
+    @GetMapping("/{sport_center_id}")
+    public SportCenter getSportCenter(@PathVariable Long sport_center_id) {
+        return sportCenterRepository.findBySportCenterId(sport_center_id);
+    }
 }
