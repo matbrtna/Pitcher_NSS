@@ -16,10 +16,12 @@ import java.util.List;
 public class FieldController {
 
     private final FieldRepository fieldRepository;
+    private final SportCenterRepository sportCenterRepository;
 
     @Autowired
     public FieldController(FieldRepository fieldRepository, SportCenterRepository sportCenterRepository) {
         this.fieldRepository = fieldRepository;
+        this.sportCenterRepository = sportCenterRepository;
     }
 
     @CrossOrigin

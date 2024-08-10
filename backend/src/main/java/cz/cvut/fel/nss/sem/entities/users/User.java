@@ -3,7 +3,8 @@ import cz.cvut.fel.nss.sem.entities.*;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.UUID;
+import java.io.Serializable;
+
 
 //@MappedSuperclass
 @Entity

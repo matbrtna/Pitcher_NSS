@@ -1,17 +1,15 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
-import cz.cvut.fel.nss.sem.entities.*;
+
+import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
-
 
 @AllArgsConstructor
 @NoArgsConstructor
-
 @Entity
 @Getter
 @Setter
@@ -22,7 +20,8 @@ public class SportCenter {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long sport_center_id;
 
-    @OneToMany(mappedBy = "sportCenter", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "sport_center_id")
     private List<Field> fields = new ArrayList<>();
 
     @Embedded
@@ -38,13 +37,15 @@ public class SportCenter {
     @JoinColumn(name = "user_id", nullable = false)
     Owner owner;
 
-
     public void addField(Field field) {
         this.fields.add(field);
-        field.setSportCenter(this);
     }
 
     public void addFields(List<Field> fields) {
         this.fields.addAll(fields);
+    }
+
+    public void removeField(Field field) {
+        this.fields.remove(field);
     }
 }

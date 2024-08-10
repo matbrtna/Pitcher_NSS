@@ -12,13 +12,11 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
-@Entity
 @DiscriminatorValue("PLAYER")
-@Builder
-@Getter
 @NoArgsConstructor
+@Entity
+@Getter
 @Setter
-@AllArgsConstructor
 //@Table(name="players")
 public class Player extends User {
     @Embedded
@@ -28,6 +26,7 @@ public class Player extends User {
     @Embedded
     private ReservationCalendar reservationCalendar;
 
+    @Builder
     public Player(Long id, String firstName, String lastName, String username, String password, Address address, String mailAddress, String phoneNumber, String phoneCode, Address billingAddress) {
         super(id, firstName, lastName, username, password, mailAddress, phoneNumber, phoneCode, address, billingAddress);
         this.bankAccount = new BankAccount(); // Předpokládáme, že BankAccount má vhodný konstruktor

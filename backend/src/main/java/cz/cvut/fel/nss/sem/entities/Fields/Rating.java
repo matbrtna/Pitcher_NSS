@@ -1,24 +1,27 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 
-import cz.cvut.fel.nss.sem.entities.users.*;
+import cz.cvut.fel.nss.sem.entities.users.User;
 import jakarta.persistence.*;
-
-import java.util.UUID;
-
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Embeddable
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
 public class Rating {
-    User user;
-    Integer rating;
-    String comment;
 
-    public Rating(User user, Integer rating, String comment) {
-        this.user = user;
-        this.rating = rating;
-        this.comment = comment;
-    }
+    @ManyToOne(fetch = FetchType.LAZY) // nebo FetchType.EAGER podle potřeby
+    @JoinColumn(name = "user_id") // sloupec v tabulce field_ratings
+    private User user;
+    
 
-    public Rating() {
+    @Column(name = "rating_value")
+    private Integer ratingValue;
 
-    }
+    @Column(name = "comment")
+    private String comment;
 }

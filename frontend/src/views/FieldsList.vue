@@ -22,7 +22,7 @@ export default {
   },
   methods: {
     fetchFields(){
-      FieldService.getFields().then(response => {
+      FieldService.getAllFields().then(response => {
         this.fields = response.data;
         console.log(this.fields);
       }).catch(error => {

@@ -57,7 +57,6 @@ public class SportCenterController {
         Field newField = Field.builder()
                 .width(width)
                 .length(length)
-                .sportCenter(sportCenter)
                 .build();
         Field savedField = fieldRepository.save(newField);
 

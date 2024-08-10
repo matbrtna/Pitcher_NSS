@@ -3,7 +3,7 @@ import axios from 'axios'
 const FIELDS_API_BASE_URL = 'http://localhost:8081/api/fields'
 
 class FieldService{
-    getFields(){
+    getAllFields(){
         return axios.get(FIELDS_API_BASE_URL)
     }
 

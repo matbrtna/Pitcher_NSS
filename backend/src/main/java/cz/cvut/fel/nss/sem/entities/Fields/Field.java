@@ -5,7 +5,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.io.Serializable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @AllArgsConstructor
@@ -13,7 +14,7 @@ import java.util.*;
 @Getter
 @Setter
 @Table(name = "fields")
-public class Field implements Serializable {
+public class Field {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,24 +27,15 @@ public class Field implements Serializable {
     private Integer length;
 
     @ElementCollection
-    @CollectionTable(name = "field_ratings", joinColumns = @JoinColumn(name = "id"))
+    @CollectionTable(name = "field_ratings", joinColumns = @JoinColumn(name = "field_id"))
     @Column(name = "rating_value")
-    private List<Integer> ratings = new ArrayList<>();
+    private List<Rating> ratings = new ArrayList<>();
 
     @Embedded
     private ReservationCalendar reservationCalendar;
 
-    @ManyToOne
-    @JoinColumn(name = "sport_center_id", nullable = false)
-    private SportCenter sportCenter;
-
     public Field() {
         this.reservationCalendar = new ReservationCalendar();
-    }
-
-    public Field(SportCenter sportCenter) {
-        this.sportCenter = sportCenter;
-        sportCenter.addField(this);
     }
 
     public Field(Integer width, Integer length) {
@@ -52,15 +44,14 @@ public class Field implements Serializable {
         this.reservationCalendar = new ReservationCalendar();
     }
 
-    public Field(Integer width, Integer length, List<Integer> ratings, SportCenter sportCenter) {
+    public Field(Integer width, Integer length, List<Rating> ratings) {
         this.width = width;
         this.length = length;
         this.ratings = ratings;
-        this.sportCenter = sportCenter;
         this.reservationCalendar = new ReservationCalendar();
     }
 
-    public void addRating(int ratingValue) {
+    public void addRating(Rating ratingValue) {
         ratings.add(ratingValue);
     }
 }
