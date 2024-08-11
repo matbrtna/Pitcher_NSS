@@ -50,7 +50,8 @@ public class ReservationController {
         List<Filter<Reservation>> filters = Arrays.asList(
             new UserValidationFilter(playerRepository),
             new FieldValidationFilter(fieldRepository),
-            new AvailabilityFilter(reservationRepository)
+            new AvailabilityFilter(reservationRepository),
+                new DateValidationFilter()
         );
 
         Pipe<Reservation> pipe = new Pipe<>(filters, reservation);

@@ -9,18 +9,24 @@ public class DateValidationFilter implements Filter<Reservation> {
 
     @Override
     public Reservation execute(Reservation input) throws Exception {
-        //todo dodelat Aby tohle fungovalo jak ma
+        //todo vracet lepsi kod nez 500
         if (input.getStartDateHour() == null || input.getEndDateHour() == null) {
             throw new Exception("Datum nebo čas rezervace je neplatné!");
         }
 
         LocalDateTime startDate = input.getStartDateHour();
         LocalDateTime endDate = input.getEndDateHour();
+        LocalDateTime now = LocalDateTime.now();
 
-        // Zkontrolujeme, zda jsou oba termíny nastaveny na celé hodiny
-        if (!startDate.toLocalTime().equals(LocalTime.MIDNIGHT)
-                || !endDate.toLocalTime().equals(LocalTime.MIDNIGHT)) {
-            throw new Exception("Datum a čas rezervace musí být nastaveny na celé hodiny!");
+
+
+        if (startDate.isBefore(now)) {
+            throw new Exception("Počáteční čas rezervace musí být v budoucnosti!");
+        }
+
+        // Zkontroluj, zda koncový čas je po počátečním čase
+        if (endDate.isBefore(startDate) || endDate.equals(startDate)) {
+            throw new Exception("Koncový čas rezervace musí být po počátečním čase!");
         }
 
         long diffInMinutes = ChronoUnit.MINUTES.between(startDate, endDate);
