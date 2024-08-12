@@ -1,6 +1,8 @@
 package cz.cvut.fel.nss.sem.controller;
 
 import com.nimbusds.oauth2.sdk.Response;
+import cz.cvut.fel.nss.sem.DTO.ReservationDTO;
+import cz.cvut.fel.nss.sem.DTO.SportCenterDTO;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
 import cz.cvut.fel.nss.sem.repository.FieldRepository;
@@ -94,7 +96,10 @@ public class SportCenterController {
 
     @CrossOrigin
     @GetMapping("/{sport_center_id}")
-    public SportCenter getSportCenter(@PathVariable Long sport_center_id) {
-        return sportCenterRepository.findBySportCenterId(sport_center_id);
+    public ResponseEntity<SportCenterDTO.Detailed> getSportCenter(@PathVariable Long sport_center_id) {
+        return ResponseEntity.ok(
+                new SportCenterDTO.Detailed(
+                        sportCenterRepository.findBySportCenterId(sport_center_id)
+                ));
     }
 }

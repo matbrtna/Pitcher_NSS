@@ -22,6 +22,9 @@ public class PaymentFilter implements Filter<Reservation>{
 
     @Override
     public Reservation execute(Reservation input) throws Exception{
+        if(input.getPayment() == null){
+            throw new Exception("Payment is not in request");
+        }
         return input;
     }
 }

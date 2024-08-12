@@ -1,0 +1,52 @@
+package cz.cvut.fel.nss.sem.DTO;
+import cz.cvut.fel.nss.sem.entities.Address;
+import cz.cvut.fel.nss.sem.entities.payments.Payment;
+import cz.cvut.fel.nss.sem.entities.payments.PaymentType;
+import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Data
+public class ReservationDTO {
+
+    @Data
+    public static final class Basic {
+        private Long reservationId;
+        private Long playerId;
+        private Long fieldId;
+        private Address address;
+        private LocalDateTime startDateHour;
+        private LocalDateTime endDateHour;
+
+        public Basic(Reservation reservation){
+            reservationId = reservation.getReservation_id();
+            playerId = reservation.getReservatingPlayer().getUser_id();
+            fieldId = reservation.getReservatedField().getField_id();
+            address = reservation.getReservatedField().getSportCenter().getAddress();
+            startDateHour = reservation.getStartDateHour();
+            endDateHour = reservation.getEndDateHour();
+        }
+    }
+
+    @Data
+    public static final class Detailed {
+        private Long reservationId;
+        private PlayerDTO.Basic reservatingPlayer;
+        private FieldDTO.Basic reservatedField;
+        private Address address;
+        private PaymentType paymentType;
+        private LocalDateTime startDateHour;
+        private LocalDateTime endDateHour;
+
+        public Detailed(Reservation reservation){
+            reservationId = reservation.getReservation_id();
+            address = reservation.getReservatedField().getSportCenter().getAddress();
+            reservatingPlayer = new PlayerDTO.Basic(reservation.getReservatingPlayer());
+            reservatedField = new FieldDTO.Basic(reservation.getReservatedField());
+            paymentType = reservation.getPayment().getPaymentType();
+            startDateHour = reservation.getStartDateHour();
+            endDateHour = reservation.getEndDateHour();
+        }
+    }
+}

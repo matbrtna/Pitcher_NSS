@@ -1,6 +1,7 @@
 package cz.cvut.fel.nss.sem.entities.users;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fel.nss.sem.entities.*;
+import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -62,9 +63,5 @@ abstract public class User {
             @AttributeOverride(name = "postalCode", column = @Column(name = "billing_postal_code"))
     })
     private Address billingAddress;
-
-    public void setId(Long id) {
-        this.user_id = id;
-    }
 
 }

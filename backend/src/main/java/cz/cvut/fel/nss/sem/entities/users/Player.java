@@ -52,4 +52,8 @@ public class Player extends User {
         // Implementujte logiku pro ověření, zda je uživatel přihlášen
         return false; // Příklad hodnoty, implementujte skutečnou logiku
     }
+
+    public void addReservation(Reservation reservation) {
+        reservationCalendar.addReservation(reservation);
+    }
 }

@@ -1,6 +1,7 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 
 import cz.cvut.fel.nss.sem.entities.Address;
+import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import jakarta.persistence.*;
 import lombok.*;
@@ -49,4 +50,5 @@ public class SportCenter {
     public void removeField(Field field) {
         this.fields.remove(field);
     }
+
 }

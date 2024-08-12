@@ -1,5 +1,7 @@
 package cz.cvut.fel.nss.sem.entities.Fields;
 
+import cz.cvut.fel.nss.sem.DTO.SportCenterDTO;
+import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import jakarta.persistence.*;
 import lombok.*;
@@ -22,6 +24,10 @@ public class Field {
 
     @Column(name = "width")
     private Integer width;
+
+    @ManyToOne
+    @JoinColumn(name = "sport_center_id", nullable = false)
+    private SportCenter sportCenter;
 
     @Column(name = "length")
     private Integer length;
@@ -53,5 +59,9 @@ public class Field {
 
     public void addRating(Rating ratingValue) {
         ratings.add(ratingValue);
+    }
+
+    public void addReservation(Reservation reservation){
+        reservationCalendar.addReservation(reservation);
     }
 }

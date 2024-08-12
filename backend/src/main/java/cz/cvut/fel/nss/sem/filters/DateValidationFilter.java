@@ -1,11 +1,16 @@
 package cz.cvut.fel.nss.sem.filters;
 
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 
 public class DateValidationFilter implements Filter<Reservation> {
+    private static final Logger logger = LoggerFactory.getLogger(DateValidationFilter.class);
+
 
     @Override
     public Reservation execute(Reservation input) throws Exception {
@@ -38,6 +43,8 @@ public class DateValidationFilter implements Filter<Reservation> {
         if(diffInMinutes % 60 != 0){
             throw new Exception("Zvolene datum a cas nejsou nastavene na cele hodiny!"); // Časové rozpětí je neplatné
         }
+        startDate = startDate.plusSeconds(1);
+        input.setStartDateHour(startDate);
         return input;
     }
 }
