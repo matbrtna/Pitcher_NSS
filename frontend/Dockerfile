@@ -6,6 +6,8 @@ COPY package*.json ./
 
 RUN npm install
 
+RUN npm install @vue/cli
+
 RUN npm install primevue primeicons vue-router axios
 
 COPY . .

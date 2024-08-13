@@ -24,6 +24,7 @@ public class SportCenter {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "sport_center_id")
+    @Builder.Default
     private List<Field> fields = new ArrayList<>();
 
     @Embedded

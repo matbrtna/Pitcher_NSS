@@ -1,9 +1,13 @@
-FROM openjdk:17
+FROM openjdk:17-jdk
 
 WORKDIR /app
 
-COPY target/*.jar sem.jar
+COPY target/*.jar application.jar
 
 EXPOSE 8081
 
-CMD ["java", "-jar", "sem.jar"]
+ENV JAVA_HOME=/usr/java/openjdk-17/
+ENV PATH=$JAVA_HOME/bin:$PATH
+ENV JAVA_VERSION=17.0.2
+
+CMD ["java", "-jar", "application.jar"]

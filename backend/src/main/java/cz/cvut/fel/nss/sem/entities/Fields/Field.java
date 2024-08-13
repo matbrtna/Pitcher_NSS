@@ -35,6 +35,7 @@ public class Field {
     @ElementCollection
     @CollectionTable(name = "field_ratings", joinColumns = @JoinColumn(name = "field_id"))
     @Column(name = "rating_value")
+    @Builder.Default
     private List<Rating> ratings = new ArrayList<>();
 
     @Embedded
