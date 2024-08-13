@@ -39,8 +39,6 @@ public class UserDTO {
         private ReservationCalendarDTO calendar = null;
         private List<SportCenter> sportCenters = null ;
 
-
-
         public Detailed(User user) {
             this.username = user.getUsername();
             this.firstName = user.getFirstName();
