@@ -1,0 +1,45 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  GCP_PROJECT_ID: your-gcp-project-id
+  DOCKER_REGISTRY: gcr.io
+  FRONTEND_IMAGE: $DOCKER_REGISTRY/$GCP_PROJECT_ID/frontend
+  BACKEND_IMAGE: $DOCKER_REGISTRY/$GCP_PROJECT_ID/backend
+  IMAGE_TAG: $CI_COMMIT_SHA  # Používá se SHA commitu jako tag obrázku
+
+before_script:
+  - echo $GCLOUD_SERVICE_KEY | base64 -d > $HOME/gcloud-service-key.json
+  - gcloud auth activate-service-account --key-file $HOME/gcloud-service-key.json
+  - gcloud config set project $GCP_PROJECT_ID
+  - gcloud auth configure-docker
+
+build_frontend:
+  stage: build
+  script:
+    - docker build -t $FRONTEND_IMAGE:$IMAGE_TAG -f frontend/Dockerfile frontend
+    - docker push $FRONTEND_IMAGE:$IMAGE_TAG
+  only:
+    - master
+
+build_backend:
+  stage: build
+  script:
+    - docker build -t $BACKEND_IMAGE:$IMAGE_TAG -f backend/Dockerfile backend
+    - docker push $BACKEND_IMAGE:$IMAGE_TAG
+  only:
+    - master
+
+deploy:
+  stage: deploy
+  script:
+    - gcloud compute instances update-container INSTANCE_NAME \
+        --container-image $FRONTEND_IMAGE:$IMAGE_TAG \
+        --container-name frontend-container
+    - gcloud compute instances update-container INSTANCE_NAME \
+        --container-image $BACKEND_IMAGE:$IMAGE_TAG \
+        --container-name backend-container
+  only:
+    - master
