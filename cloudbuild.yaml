@@ -1,3 +1,8 @@
+options:
+  logging: CLOUD_LOGGING_ONLY
+logsBucket: gs://logging
+
+
 steps:
   - name: 'gcr.io/cloud-builders/docker'
     args: ['compose', '-f', 'docker-compose.yml', 'build']
