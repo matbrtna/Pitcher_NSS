@@ -6,10 +6,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - "8080:8080"
-    volumes:
-      - type: bind
-        source: ./frontend
-        target: /app
 
   backend:
     build:
@@ -39,8 +35,6 @@ services:
       POSTGRES_PASSWORD: myPassword
     ports:
       - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data/
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:7.10.1
@@ -48,8 +42,6 @@ services:
       - discovery.type=single-node
     ports:
       - "9200:9200"
-    volumes:
-      - esdata:/usr/share/elasticsearch/data
 
   zookeeper:
     image: confluentinc/cp-zookeeper:latest
@@ -73,9 +65,3 @@ services:
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-
-volumes:
-  esdata:
-    driver: local
-  postgres_data:
-    driver: local

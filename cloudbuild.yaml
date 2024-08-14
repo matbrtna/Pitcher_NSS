@@ -2,24 +2,21 @@ options:
   logging: CLOUD_LOGGING_ONLY
 
 steps:
-  # Krok 1: Build backend JAR souboru
-  - name: 'maven:3.8.4-openjdk-17'  # Používá Java 17
+  # Krok 1: Build Java aplikace pro backend
+  - name: 'maven:3.8.4-openjdk-17'
     entrypoint: 'mvn'
-    args: ['clean', 'package', '-DskipTests']
-    dir: 'backend'  # Nastavuje pracovní adresář na 'backend'
+    args: [ 'clean', 'package', '-DskipTests' ]
+    dir: 'backend'
 
-  # Krok 2: Build frontend a backend Docker images
+  # Krok 2: Build Docker images pomocí Docker Compose
   - name: 'gcr.io/cloud-builders/docker'
     args: ['compose', '-f', 'docker-compose.yml', 'build']
 
-  # Krok 3: Push Docker images do Google Artifact Registry
+  # Krok 3: Push Docker images do Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['push', 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/frontend:latest']
+    args: ['compose', '-f', 'docker-compose.yml', 'push']
 
-  - name: 'gcr.io/cloud-builders/docker'
-    args: ['push', 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/backend:latest']
-
-  # Krok 4: Nasazení na Cloud Run
+  # Krok 4: Nasazení Frontendu na Cloud Run
   - name: 'gcr.io/cloud-builders/gcloud'
     args: ['run', 'deploy', 'frontend',
            '--image', 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/frontend:latest',
@@ -27,6 +24,7 @@ steps:
            '--platform', 'managed',
            '--allow-unauthenticated']
 
+  # Krok 5: Nasazení Backend na Cloud Run
   - name: 'gcr.io/cloud-builders/gcloud'
     args: ['run', 'deploy', 'backend',
            '--image', 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/backend:latest',
