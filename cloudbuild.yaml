@@ -8,15 +8,15 @@ steps:
     args: [ 'clean', 'package', '-DskipTests' ]
     dir: 'backend'
 
-  # Krok 2: Build Docker images pomocí Docker Compose
+  # Krok 2: Build Docker image pro backend pomocí Docker Compose
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['compose', '-f', 'docker-compose.yml', 'build']
+    args: ['compose', '-f', 'docker-compose.yml', 'build', 'backend']
 
-  # Krok 3: Push Docker images do Artifact Registry
+  # Krok 3: Push Docker image do Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['compose', '-f', 'docker-compose.yml', 'push']
+    args: ['compose', '-f', 'docker-compose.yml', 'push', 'backend']
 
-  # Krok 5: Nasazení Backend na Cloud Run
+  # Krok 4: Nasazení Backend na Cloud Run
   - name: 'gcr.io/cloud-builders/gcloud'
     args: ['run', 'deploy', 'backend',
            '--image', 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/backend:latest',
@@ -24,14 +24,5 @@ steps:
            '--platform', 'managed',
            '--allow-unauthenticated']
 
-  # Krok 4: Nasazení Frontendu na Cloud Run
-  - name: 'gcr.io/cloud-builders/gcloud'
-    args: ['run', 'deploy', 'frontend',
-           '--image', 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/frontend:latest',
-           '--region', 'europe-west1',
-           '--platform', 'managed',
-           '--allow-unauthenticated']
-
 images:
-  - 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/frontend:latest'
   - 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/backend:latest'

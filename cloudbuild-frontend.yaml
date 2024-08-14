@@ -1,0 +1,22 @@
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  # Krok 1: Build Docker image pro frontend pomocí Docker Compose
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['compose', '-f', 'docker-compose.yml', 'build', 'frontend']
+
+  # Krok 2: Push Docker image do Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['compose', '-f', 'docker-compose.yml', 'push', 'frontend']
+
+  # Krok 3: Nasazení Frontendu na Cloud Run
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args: ['run', 'deploy', 'frontend',
+           '--image', 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/frontend:latest',
+           '--region', 'europe-west1',
+           '--platform', 'managed',
+           '--allow-unauthenticated']
+
+images:
+  - 'europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/frontend:latest'
