@@ -10,6 +10,8 @@ RUN npm install @vue/cli
 
 RUN npm install primevue primeicons vue-router axios
 
+RUN npm i tailwindcss-primeui
+
 COPY . .
 
 EXPOSE 8080

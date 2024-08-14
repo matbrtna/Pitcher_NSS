@@ -1,7 +1,7 @@
 <template>
   <div>
     <form>
-      <div class="form-group">
+      <div class="form-group flex justify-center">
         <SelectButton  v-model="role" :options="options" option-label="name" aria-labelledby="basic"></SelectButton>
         <IconField>
            <InputIcon class="pi pi-user"></InputIcon>
@@ -12,6 +12,7 @@
           <InputText v-model="email" placeholder="E-mail"></InputText>
         </IconField>
         <Password v-model="password" toggle-mask placeholder="Heslo" weak-label="Slabé heslo" medium-label="Středně silné heslo" strong-label="Silné heslo"></Password>
+        <Button label="Odeslat"></Button>
       </div>
     </form>
   </div>
@@ -23,6 +24,7 @@
   import InputIcon from "primevue/inputicon";
   import InputText from "primevue/inputtext";
   import SelectButton from "primevue/selectbutton";
+  import Button from "primevue/button";
 
   export default {
     components:{
@@ -30,7 +32,8 @@
       IconField,
       InputIcon,
       InputText,
-      SelectButton
+      SelectButton,
+      Button
     },
     data(){
       return{
