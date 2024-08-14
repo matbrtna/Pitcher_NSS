@@ -2,7 +2,7 @@
   <div class="login-wrapper">
     <form>
       <div class="p-card form-group flex justify-center">
-        <SelectButton  v-model="role" :options="options" option-label="name" aria-labelledby="basic"></SelectButton>
+        <SelectButton  v-model="role" :options="options" option-value="role" option-label="name" aria-labelledby="basic"></SelectButton>
         <IconField>
            <InputIcon class="pi pi-user"></InputIcon>
             <InputText v-model="username" placeholder="Uživatelské jméno"></InputText>
@@ -40,7 +40,7 @@
         username: "",
         email:"",
         password: "",
-        role: null,
+        role: "player",
         options: [
           {name: "Hráč", role: "player"},
           {name: "Majitel", role: "owner"}

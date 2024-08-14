@@ -1,19 +1,29 @@
 <template>
-  <div>
-    <h1>Fields List</h1>
-    <div class="fields-list">
-      <FieldCard v-for="field in fields" :key="field.field_id" :field="field" />
+
+<!--    <div class="fields-list">-->
+<!--      <FieldCard v-for="field in fields" :key="field.field_id" :field="field" />-->
+<!--    </div>-->
+
+  <div class="sport-center-list-wrapper">
+    <div class="p-card">
+      <div class="p-card-header">
+        <h2>Filtrování</h2>
+      </div>
+    </div>
+    <div class="p-card sport-center-list">
+      <div class="p-card-body">
+        <p>Obsah</p>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import FieldCard from '@/components/FieldCard.vue';
+// import FieldCard from '@/components/FieldCard.vue';
 import FieldService from "@/services/FieldService";
 
 export default {
   components: {
-    FieldCard,
   },
   data() {
     return {
@@ -37,7 +47,15 @@ export default {
 </script>
 
 <style scoped>
-.fields-list {
+
+.sport-center-list-wrapper{
+  margin:60px;
+  display:flex;
+  flex-direction:column;
+  gap:40px
+}
+
+.sport-center-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;

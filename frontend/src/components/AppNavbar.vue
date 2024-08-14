@@ -35,19 +35,14 @@ export default {
 
     const items = [
       {
-        label: 'Home',
+        label: 'Domů',
         icon: 'pi pi-home',
         command: () => router.push('/'),
       },
       {
-        label: 'Fields',
+        label: 'Sportovní centra',
         icon: 'pi pi-map-marker',
         command: () => router.push('/fields'),
-      },
-      {
-        label: 'Add Field',
-        icon: 'pi pi-plus-circle',
-        command: () => router.push('/fields/add-field'),
       },
     ];
 
