@@ -4,12 +4,12 @@
       <img src="@/assets/logo.png" alt="Logo" class="navbar-logo" />
     </template>
     <template #end>
-      <button v-if="!loggedIn" @click="login">Přihlásit se</button>
-      <button v-else @click="logout">Odhlásit se</button>
       <div v-if="loggedIn" class="user-profile">
         <img :src="userProfileImage" alt="Profile" class="profile-picture" />
         <router-link :to="`/profile/${userId}`" class="profile-link">{{ userName }}</router-link>
       </div>
+      <button v-if="!loggedIn" @click="login">Přihlásit se</button>
+      <Button v-else @click="logout" icon="pi pi-sign-out" severity="success" rounded aria-label="Sign Out" size="small"/>
     </template>
   </Menubar>
 </template>
@@ -17,11 +17,13 @@
 <script>
 import  Menubar  from 'primevue/menubar';
 import { useRouter } from 'vue-router';
+import Button from "primevue/button";
 
 export default {
   name: 'AppNavbar',
   components: {
     Menubar,
+    Button
   },
   setup() {
     const router = useRouter();
@@ -72,9 +74,7 @@ export default {
 
 <style scoped>
 /* Scoped styles for AppNavbar.vue */
-.navbar-custom {
-  background-color: white; /* Zelená barva */
-}
+
 
 .navbar-logo {
   height: 40px;

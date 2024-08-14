@@ -1,7 +1,7 @@
 <template>
-  <div>
+  <div class="login-wrapper">
     <form>
-      <div class="form-group flex justify-center">
+      <div class="p-card form-group flex justify-center">
         <SelectButton  v-model="role" :options="options" option-label="name" aria-labelledby="basic"></SelectButton>
         <IconField>
            <InputIcon class="pi pi-user"></InputIcon>
@@ -51,5 +51,19 @@
 </script>
 
 <style scoped>
+  .login-wrapper{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:90vh
+  }
 
+  .form-group{
+    display:flex;
+    flex-direction:column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding:40px;
+  }
 </style>
