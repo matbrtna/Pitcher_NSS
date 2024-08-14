@@ -1,0 +1,20 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['compose', '-f', 'docker-compose.yml', 'build']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['compose', '-f', 'docker-compose.yml', 'push']
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args: ['run', 'deploy', 'frontend',
+           '--image', 'gcr.io/$PROJECT_ID/frontend:latest',
+           '--region', 'europe-west1',
+           '--platform', 'managed',
+           '--allow-unauthenticated']
+  - name: 'gcr.io/cloud-builders/gcloud'
+    args: ['run', 'deploy', 'backend',
+           '--image', 'gcr.io/$PROJECT_ID/backend:latest',
+           '--region', 'europe-west1',
+           '--platform', 'managed',
+           '--allow-unauthenticated']
+images:
+  - 'gcr.io/$PROJECT_ID/frontend:latest'
+  - 'gcr.io/$PROJECT_ID/backend:latest'
