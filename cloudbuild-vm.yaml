@@ -30,7 +30,7 @@ steps:
 
   # Krok 6: Příprava SSH klíčů pro připojení k VM
   - name: 'gcr.io/cloud-builders/gcloud'
-    id: Prepare SSH Keys
+    id: 'Prepare SSH'
     entrypoint: /bin/sh
     args:
       - '-c'
@@ -39,20 +39,20 @@ steps:
         gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/id_rsa && \
         chmod 600 ~/.ssh/id_rsa && \
         gcloud secrets versions access latest --secret=cloud-build-ssh-key-pub > ~/.ssh/id_rsa.pub && \
-        chmod 600 ~/.ssh/id_rsa.pub
+        chmod 644 ~/.ssh/id_rsa.pub
 
-  # Krok 7: Stáhnout Docker Compose soubor na VM a spustit Docker Compose
   - name: 'gcr.io/cloud-builders/gcloud'
-    id: Deploy on VM
-    entrypoint: /bin/sh
+    id: 'Deploy on VM'
     args:
-      - '-c'
+      - 'compute'
+      - 'ssh'
+      - 'my-app-instance'
+      - '--zone'
+      - 'europe-west1-b'
+      - '--ssh-key-file=~/.ssh/id_rsa'
+      - '--command'
       - |
-        gcloud compute ssh my-app-instance \
-          --zone=europe-west1-b \
-          --ssh-key-file=~/.ssh/id_rsa \
-          --command '
-            gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml &&
-            cd /home/user &&
-            docker-compose pull &&
-            docker-compose up -d'
+        'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml &&
+         cd /home/user &&
+         docker-compose pull &&
+         docker-compose up -d'
