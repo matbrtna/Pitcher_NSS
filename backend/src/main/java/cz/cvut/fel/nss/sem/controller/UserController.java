@@ -1,18 +1,14 @@
 package cz.cvut.fel.nss.sem.controller;
 
-import cz.cvut.fel.nss.sem.DTO.ReservationDTO;
 import cz.cvut.fel.nss.sem.DTO.UserDTO;
-import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
+import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.entities.users.User;
 import cz.cvut.fel.nss.sem.repository.OwnerRepository;
 import cz.cvut.fel.nss.sem.repository.PlayerRepository;
-import cz.cvut.fel.nss.sem.repository.ReservationRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
-import cz.cvut.fel.nss.sem.utilities.MessageResponse;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
-import org.hibernate.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -76,44 +72,104 @@ public class UserController {
     @RequestMapping("/player-registration")
     public ResponseEntity<Boolean> registerPlayer(@RequestBody Player player){
 
-                User collidingUser = userRepository.findByUserUsername(player.getUsername());
-                if (collidingUser != null) {
-                    throw new IllegalArgumentException("User with this username already exists");
-                }
+        Optional<User> collidingUser = userRepository.findByUserUsername(player.getUsername());
+        if (collidingUser.isPresent()) {
+            throw new IllegalArgumentException("User with this username already exists");
+        }
 
 
-                Player collidingPlayer = playerRepository.findByPlayerEmail(player.getMailAddress());
-                if (collidingPlayer != null) {
-                    throw new IllegalArgumentException("Player with this email already exists");
-                }
+        Player collidingPlayer = playerRepository.findByPlayerEmail(player.getMailAddress());
+        if (collidingPlayer != null) {
+            throw new IllegalArgumentException("Player with this email already exists");
+        }
 
-                player.setPassword(passwordEncoder.encode(player.getPassword()));
-                playerRepository.save(player);
+        player.setPassword(passwordEncoder.encode(player.getPassword()));
+        playerRepository.save(player);
 
         return ResponseEntity.ok( true);
     }
+
+
+    @CrossOrigin
+    @RequestMapping("/user-login")
+    public ResponseEntity<Boolean> userLogin(@RequestParam String username, @RequestParam String password){
+
+        User user = userRepository.findByUserUsername(username)
+                                .orElseThrow(() -> new ResourceNotFoundException("User with this username was not found"));
+
+
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            return ResponseEntity.ok(false);
+        }
+
+
+
+        return ResponseEntity.ok( true);
+    }
+
+
 
     @CrossOrigin
     @RequestMapping("/owner-registration")
     public ResponseEntity<Boolean> registerOwner(@RequestBody Owner owner){
 
-                User collidingUser = userRepository.findByUserUsername(owner.getUsername());
-                if (collidingUser != null) {
-                    throw new IllegalArgumentException("User with this username already exists");
-                }
+        Optional<User> collidingUser = userRepository.findByUserUsername(owner.getUsername());
+        if (collidingUser.isPresent()) {
+            throw new IllegalArgumentException("User with this username already exists");
+        }
 
 
 
-                Owner collidingOwner = ownerRepository.findByOwnerEmail(owner.getMailAddress());
-                if (collidingOwner != null) {
-                    throw new IllegalArgumentException("Owner with this email already exists");
-                }
+        Owner collidingOwner = ownerRepository.findByOwnerEmail(owner.getMailAddress());
+        if (collidingOwner != null) {
+            throw new IllegalArgumentException("Owner with this email already exists");
+        }
 
-                owner.setPassword(passwordEncoder.encode(owner.getPassword()));
-                ownerRepository.save(owner);
+        owner.setPassword(passwordEncoder.encode(owner.getPassword()));
+        ownerRepository.save(owner);
 
         return ResponseEntity.ok( true);
     }
+
+    @CrossOrigin
+    @RequestMapping("/fill")
+    public ResponseEntity<Boolean> fillDB(){
+        Address address = new Address("Main Street", "123", "Springfield", "12345");
+        Address billingAddress = new Address("Elm Street", "456", "Shelbyville", "54321");
+        for (int i=0; i<20; i++){
+            if (i%2==0){
+               Player player = new Player(
+                       (long) i,                      // id
+                "John",                  // firstName
+                "Doe",                   // lastName
+                "johndoe",               // username
+                "password123",           // password
+                address,                 // address
+                "john.doe@example.com",  // mailAddress
+                "123456789",             // phoneNumber
+                "001",                   // phoneCode
+                billingAddress           // billingAddress
+        );
+            }else {
+                Owner owner = new Owner(
+                       (long) i,                      // id
+                "John",                  // firstName
+                "Doe",                   // lastName
+                "johndoe",               // username
+                "password123",           // password
+                address,                 // address
+                "john.doe@example.com",  // mailAddress
+                "123456789",             // phoneNumber
+                "001",                   // phoneCode
+                billingAddress           // billingAddress
+        );
+            }
+        }
+        return ResponseEntity.ok(true);
+    }
+
+
 
 
 
