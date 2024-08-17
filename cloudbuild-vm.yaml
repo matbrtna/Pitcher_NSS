@@ -37,14 +37,14 @@ steps:
       - '--recurse'
       - './backend/pom.xml'
       - './backend/src'
-      - 'my-vm-instance:/home/user/backend/'
+      - 'my-app-instance:/home/user/backend/'
 
   # Krok 7: Build Maven projektu na VM a spuštění Docker Compose
   - name: 'gcr.io/cloud-builders/gcloud'
     args:
       - 'compute'
       - 'ssh'
-      - 'my-vm-instance'
+      - 'my-app-instance'
       - '--zone'
       - 'europe-west1-b'
       - '--command'
