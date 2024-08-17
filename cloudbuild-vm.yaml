@@ -2,11 +2,6 @@ options:
   logging: CLOUD_LOGGING_ONLY
 
 steps:
-  - name: 'maven:3.8.4-openjdk-17'
-    entrypoint: 'mvn'
-    args: [ 'clean', 'package', '-DskipTests' ]
-    dir: 'backend'
-
   # Krok 1: Sestavení Docker image pro backend
   - name: 'gcr.io/cloud-builders/docker'
     args: ['build', '-t', 'gcr.io/$PROJECT_ID/backend:latest', './backend']
@@ -27,19 +22,7 @@ steps:
   - name: 'gcr.io/cloud-builders/gsutil'
     args: ['cp', './docker-compose.yml', 'gs://$PROJECT_ID-bucket/docker-compose.yml']
 
-  # Krok 6: Kopírování Maven pom.xml a source code na VM
-  - name: 'gcr.io/cloud-builders/gcloud'
-    args:
-      - 'compute'
-      - 'scp'
-      - '--zone'
-      - 'europe-west1-b'
-      - '--recurse'
-      - './backend/pom.xml'
-      - './backend/src'
-      - 'my-app-instance:/home/user/backend/'
-
-  # Krok 7: Build Maven projektu na VM a spuštění Docker Compose
+  # Krok 6: Stáhnutí Docker Compose souboru na VM a spuštění Docker Compose
   - name: 'gcr.io/cloud-builders/gcloud'
     args:
       - 'compute'
@@ -49,9 +32,7 @@ steps:
       - 'europe-west1-b'
       - '--command'
       - |
-        'cd /home/user/backend &&
-         mvn clean package -DskipTests &&
-         gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml &&
+        'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml &&
          cd /home/user &&
          docker-compose pull &&
          docker-compose up -d'
