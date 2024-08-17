@@ -5,13 +5,13 @@ stages:
   - deploy
 
 variables:
-  GOOGLE_PROJECT_ID: "YOUR_PROJECT_ID"
-  IMAGE_NAME: "gcr.io/$GOOGLE_PROJECT_ID/my-app"
-  CLOUD_RUN_SERVICE_NAME: "my-app"
-  CLOUD_RUN_REGION: "us-central1"
+  GOOGLE_PROJECT_ID: "studious-optics-432317-k2"
+  IMAGE_NAME: "europe-west1-docker.pkg.dev/$GOOGLE_PROJECT_ID/sem-docker-repo/backend:latest"
+  CLOUD_RUN_SERVICE_NAME: "backend"
+  CLOUD_RUN_REGION: "europe-west1"
 
 before_script:
-  - gcloud auth activate-service-account --key-file /path/to/your/service-account-key.json
+  - gcloud auth activate-service-account --key-file /service-account-key.json
   - gcloud config set project $GOOGLE_PROJECT_ID
 
 build:
