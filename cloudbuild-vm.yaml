@@ -30,18 +30,16 @@ steps:
 
 
   - name: 'gcr.io/cloud-builders/gcloud'
-    id: Connect to instance
+    id: Prepare SSH Keys
     entrypoint: /bin/sh
     args:
       - '-c'
       - |
-        mkdir -p ~/root/.ssh && \\
-        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/root/.ssh/id_rsa && \\
-        chmod 600 ~/root/.ssh/id_rsa && \\
-        gcloud secrets versions access latest --secret=cloud-build-ssh-key-pub > ~/root/.ssh/id_rsa.pub && \\
-        chmod 600 ~/root/.ssh/id_rsa.pub && \\
-        set -x && \\
-        gcloud compute ssh my-app-instance --ssh-key-file=~/root/.ssh/id_rsa --zone=europe-west1-b
+        mkdir -p ~/.ssh && \
+        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/id_rsa && \
+        chmod 600 ~/.ssh/id_rsa && \
+        gcloud secrets versions access latest --secret=cloud-build-ssh-key-pub > ~/.ssh/id_rsa.pub && \
+        chmod 600 ~/.ssh/id_rsa.pub
 
   # Krok 6: Stáhnutí Docker Compose souboru na VM a spuštění Docker Compose
   - name: 'gcr.io/cloud-builders/gcloud'
