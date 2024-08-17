@@ -28,7 +28,6 @@ steps:
   - name: 'gcr.io/cloud-builders/gsutil'
     args: ['cp', './docker-compose.yml', 'gs://$PROJECT_ID-bucket/docker-compose.yml']
 
-  # Krok 6: Příprava SSH klíčů pro připojení k VM
   - name: 'gcr.io/cloud-builders/gcloud'
     id: 'Prepare SSH'
     entrypoint: /bin/sh
@@ -56,3 +55,4 @@ steps:
          cd /home/user &&
          docker-compose pull &&
          docker-compose up -d'
+
