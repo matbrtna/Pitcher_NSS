@@ -35,11 +35,11 @@ steps:
     args:
       - '-c'
       - |
-        mkdir -p ~/.ssh && \
-        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/id_rsa && \
-        chmod 600 ~/.ssh/id_rsa && \
-        gcloud secrets versions access latest --secret=cloud-build-ssh-key-pub > ~/.ssh/id_rsa.pub && \
-        chmod 600 ~/.ssh/id_rsa.pub
+        mkdir -p /root/.ssh && \
+        gcloud secrets versions access latest --secret=cloud-build-ssh-key > /root/.ssh/id_rsa && \
+        chmod 600 /root/.ssh/id_rsa && \
+        gcloud secrets versions access latest --secret=cloud-build-ssh-key-pub > /root/.ssh/id_rsa.pub && \
+        chmod 600 /root/.ssh/id_rsa.pub
 
   # Krok 7: Přípojení k VM a provedení příkazů
   - name: 'gcr.io/cloud-builders/gcloud'
@@ -50,5 +50,6 @@ steps:
       - |
         gcloud compute ssh my-app-instance \
           --zone=europe-west1-b \
-          --ssh-key-file=~/.ssh/id_rsa \
+          --ssh-key-file=/root/.ssh/id_rsa \
+          --command 'whoami && ls /home/'
           --command 'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml && cd /home/user && docker-compose pull && docker-compose up -d'
