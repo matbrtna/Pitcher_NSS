@@ -43,15 +43,16 @@ steps:
 
   # Krok 6: Stáhnutí Docker Compose souboru na VM a spuštění Docker Compose
   - name: 'gcr.io/cloud-builders/gcloud'
+    id: Deploy on VM
+    entrypoint: /bin/sh
     args:
-      - 'compute'
-      - 'ssh'
-      - 'my-app-instance'
-      - '--zone'
-      - 'europe-west1-b'
-      - '--command'
+      - '-c'
       - |
-        'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml &&
-         cd /home/user &&
-         docker-compose pull &&
-         docker-compose up -d'
+        gcloud compute ssh my-app-instance \
+          --zone=europe-west1-b \
+          --ssh-key-file=~/.ssh/id_rsa \
+          --command '
+            gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml && \
+            cd /home/user && \
+            docker-compose pull && \
+            docker-compose up -d'
