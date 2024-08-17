@@ -2,6 +2,12 @@ options:
   logging: CLOUD_LOGGING_ONLY
 
 steps:
+  #Krok 0: Sestavení projektu v maven
+  - name: 'maven:3.8.4-openjdk-17'
+    entrypoint: 'mvn'
+    args: [ 'clean', 'package', '-DskipTests' ]
+    dir: 'backend'
+
   # Krok 1: Sestavení Docker image pro backend
   - name: 'gcr.io/cloud-builders/docker'
     args: ['build', '-t', 'gcr.io/$PROJECT_ID/backend:latest', './backend']
