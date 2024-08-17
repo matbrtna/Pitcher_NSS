@@ -6,6 +6,9 @@ import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.entities.users.User;
+import cz.cvut.fel.nss.sem.repository.OwnerRepository;
+import cz.cvut.fel.nss.sem.repository.PlayerRepository;
+import cz.cvut.fel.nss.sem.repository.ReservationRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
 import cz.cvut.fel.nss.sem.utilities.MessageResponse;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
@@ -27,6 +30,14 @@ public class UserController {
 //    private PasswordEncoder passwordEncoder;
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private PlayerRepository playerRepository;
+    @Autowired
+    private OwnerRepository ownerRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @CrossOrigin
     @RequestMapping("/{id}")
@@ -60,6 +71,52 @@ public class UserController {
                 .collect(Collectors.toList());
         return ResponseEntity.ok(ret);
     }
+
+    @CrossOrigin
+    @RequestMapping("/player-registration")
+    public ResponseEntity<Boolean> registerPlayer(@RequestBody Player player){
+
+                User collidingUser = userRepository.findByUserUsername(player.getUsername());
+                if (collidingUser != null) {
+                    throw new IllegalArgumentException("User with this username already exists");
+                }
+
+
+                Player collidingPlayer = playerRepository.findByPlayerEmail(player.getMailAddress());
+                if (collidingPlayer != null) {
+                    throw new IllegalArgumentException("Player with this email already exists");
+                }
+
+                player.setPassword(passwordEncoder.encode(player.getPassword()));
+                playerRepository.save(player);
+
+        return ResponseEntity.ok( true);
+    }
+
+    @CrossOrigin
+    @RequestMapping("/owner-registration")
+    public ResponseEntity<Boolean> registerOwner(@RequestBody Owner owner){
+
+                User collidingUser = userRepository.findByUserUsername(owner.getUsername());
+                if (collidingUser != null) {
+                    throw new IllegalArgumentException("User with this username already exists");
+                }
+
+
+
+                Owner collidingOwner = ownerRepository.findByOwnerEmail(owner.getMailAddress());
+                if (collidingOwner != null) {
+                    throw new IllegalArgumentException("Owner with this email already exists");
+                }
+
+                owner.setPassword(passwordEncoder.encode(owner.getPassword()));
+                ownerRepository.save(owner);
+
+        return ResponseEntity.ok( true);
+    }
+
+
+
 //    @PostMapping("/register")
 //    public ResponseEntity<?> register(@RequestBody UserRegistrationRequestDto registrationRequest){
 //        if(userRepository.existsByUsername(registrationRequest.getUsername())){

@@ -32,6 +32,8 @@ public class PlayerDTO {
         }
     }
 
+
+
     @Data
     public static final class Detailed {
         private Long playerId;

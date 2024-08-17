@@ -14,8 +14,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
         User findByUserId(@Param("user_id") Long user_id);
 
 
-//        @Query("SELECT o FROM Owner o WHERE o.user_id= :user_id")
-//        User findByOwnerId(@Param("user_id") Long user_id);
+        @Query("SELECT u FROM User u WHERE u.username= :username")
+        User findByUserUsername(@Param("username") String username);
 //
 //        @Query("SELECT a FROM Admin a WHERE a.user_id= :user_id")
 //        User findByAdminId(@Param("user_id") Long user_id);
