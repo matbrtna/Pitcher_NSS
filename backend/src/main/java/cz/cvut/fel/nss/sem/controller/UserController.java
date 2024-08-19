@@ -69,7 +69,7 @@ public class UserController {
     }
 
     @CrossOrigin
-    @RequestMapping("/player-registration")
+    @PostMapping("/player-registration")
     public ResponseEntity<Boolean> registerPlayer(@RequestBody Player player){
 
         Optional<User> collidingUser = userRepository.findByUserUsername(player.getUsername());
@@ -91,7 +91,7 @@ public class UserController {
 
 
     @CrossOrigin
-    @RequestMapping("/user-login")
+    @PostMapping("/user-login")
     public ResponseEntity<Boolean> userLogin(@RequestParam String username, @RequestParam String password){
 
         User user = userRepository.findByUserUsername(username)
@@ -111,7 +111,7 @@ public class UserController {
 
 
     @CrossOrigin
-    @RequestMapping("/owner-registration")
+    @PostMapping("/owner-registration")
     public ResponseEntity<Boolean> registerOwner(@RequestBody Owner owner){
 
         Optional<User> collidingUser = userRepository.findByUserUsername(owner.getUsername());
@@ -133,7 +133,7 @@ public class UserController {
     }
 
     @CrossOrigin
-    @RequestMapping("/fill")
+    @PostMapping("/fill")
     public ResponseEntity<Boolean> fillDB(){
         Address address = new Address("Main Street", "123", "Springfield", "12345");
         Address billingAddress = new Address("Elm Street", "456", "Shelbyville", "54321");
