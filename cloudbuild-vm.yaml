@@ -52,7 +52,7 @@ steps:
       - '--ssh-key-file=~/.ssh/id_rsa'
       - '--command'
       - |
-        'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml &&
+        'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/minarric/docker-compose.yml &&
          cd /home/user &&
          docker-compose pull &&
          docker-compose up -d'
