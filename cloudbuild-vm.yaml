@@ -28,17 +28,17 @@ steps:
   - name: 'gcr.io/cloud-builders/gsutil'
     args: ['cp', './docker-compose.yml', 'gs://$PROJECT_ID-bucket/docker-compose.yml']
 
-  # Krok 6: Příprava SSH
-  - name: 'gcr.io/cloud-builders/gcloud'
-    id: 'Prepare SSH'
-    entrypoint: /bin/sh
-    args:
-      - '-c'
-      - |
-        mkdir -p ~/.ssh && \
-        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/id_rsa && \
-        chmod 600 ~/.ssh/id_rsa && \
-        ssh-keyscan -H my-app-instance >> ~/.ssh/known_hosts
+#  # Krok 6: Příprava SSH
+#  - name: 'gcr.io/cloud-builders/gcloud'
+#    id: 'Prepare SSH'
+#    entrypoint: /bin/sh
+#    args:
+#      - '-c'
+#      - |
+#        mkdir -p ~/.ssh && \
+#        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/cloud_build_ssh_key && \
+#        chmod 600 ~/.ssh/id_rsa && \
+#        ssh-keyscan -H my-app-instance >> ~/.ssh/known_hosts
 
   # Krok 7: Nasazení na VM
   - name: 'gcr.io/cloud-builders/gcloud'
