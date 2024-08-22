@@ -49,7 +49,7 @@ steps:
       - 'minarric@my-app-instance'  # Přidán uživatel k názvu instance
       - '--zone'
       - 'europe-west1-b'
-      - '--ssh-key-file=~/.ssh/id_rsa'
+      - '--ssh-key-file=~/.ssh/cloud_build_ssh_key'
       - '--command'
       - |
         'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/minarric/docker-compose.yml &&
