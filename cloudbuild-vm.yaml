@@ -53,6 +53,6 @@ steps:
       - '--command'
       - |
         'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/minarric/docker-compose.yml &&
-         cd /home/user &&
-         docker-compose pull &&
-         docker-compose up -d'
+         cd /home/minarric &&
+         sudo docker compose pull &&
+         sudo docker compose up -d'
