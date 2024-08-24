@@ -3,7 +3,7 @@ services:
   frontend:
     build:
       context: frontend
-      dockerfile: Dockerfile
+      dockerfile: frontend/Dockerfile
     image: europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/frontend:latest
     ports:
       - "8080:8080"
@@ -11,7 +11,7 @@ services:
   backend:
     build:
       context: backend
-      dockerfile: Dockerfile
+      dockerfile: backend/Dockerfile
     image: europe-west1-docker.pkg.dev/studious-optics-432317-k2/sem-docker-repo/backend:latest
     ports:
       - "8081:8081"
