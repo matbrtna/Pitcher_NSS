@@ -3,16 +3,21 @@ package cz.cvut.fel.nss.sem.DTO;
 
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
+import org.springframework.security.core.GrantedAuthority;
 import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.entities.users.User;
 import lombok.*;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Data
 public class UserDTO {
 
     @Getter
+    @Setter
     public static class Basic {
 
         private final String username;
@@ -20,13 +25,39 @@ public class UserDTO {
         private final String lastName;
         private final Long user_id;
 
+
         public Basic(User user) {
             this.username = user.getUsername();
             this.firstName = user.getFirstName();
             this.lastName = user.getLastName();
             this.user_id = user.getUser_id();
+
         }
     }
+
+    @Getter
+    @Setter
+    public static class Auth{
+        private int id;
+        private String username;
+        private String email;
+        private String password;
+        private String roles;
+
+        public Auth(User user) {
+            this.username = user.getUsername();
+            this.email = user.getMailAddress();
+            this.password = user.getPassword();
+//            this.roles = user.getUser_id();
+
+        }
+
+//             public Collection<? extends GrantedAuthority> getAuthorities() {
+//            return authorities;
+//        }
+
+    }
+
 
     @Getter
     public static class Detailed{
