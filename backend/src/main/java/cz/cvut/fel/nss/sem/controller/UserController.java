@@ -8,9 +8,15 @@ import cz.cvut.fel.nss.sem.entities.users.User;
 import cz.cvut.fel.nss.sem.repository.OwnerRepository;
 import cz.cvut.fel.nss.sem.repository.PlayerRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
+import cz.cvut.fel.nss.sem.utilities.AuthRequest;
+import cz.cvut.fel.nss.sem.utilities.JwtService;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,6 +30,12 @@ public class UserController {
 
 //    @Autowired
 //    private PasswordEncoder passwordEncoder;
+    @Autowired
+    private JwtService jwtService;
+
+    @Autowired
+    private AuthenticationManager authenticationManager;
+    
     @Autowired
     private UserRepository userRepository;
 
@@ -168,7 +180,17 @@ public class UserController {
         }
         return ResponseEntity.ok(true);
     }
-
+    @PostMapping("/generateToken")
+        public String authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
+            Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword())
+            );
+            if (authentication.isAuthenticated()) {
+                return jwtService.generateToken(authRequest.getUsername());
+            } else {
+                throw new UsernameNotFoundException("Invalid user request!");
+            }
+    }
 
 
 

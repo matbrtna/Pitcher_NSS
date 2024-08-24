@@ -105,7 +105,7 @@ public class SemApplication implements CommandLineRunner {
         Player player1 = Player.builder()
                 .firstName("John")
                 .lastName("Doe")
-                .username("johndoe")
+                .username("johndoeplayer")
                 .password("password123")
                 .mailAddress("john.doe@example.com")
                 .phoneNumber("123456789")

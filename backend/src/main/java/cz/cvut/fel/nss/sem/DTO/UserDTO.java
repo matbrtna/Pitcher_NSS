@@ -2,7 +2,9 @@ package cz.cvut.fel.nss.sem.DTO;
 
 
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
+import cz.cvut.fel.nss.sem.entities.users.Admin;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
+import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
 import org.springframework.security.core.GrantedAuthority;
 import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.entities.users.User;
@@ -42,14 +44,13 @@ public class UserDTO {
         private String username;
         private String email;
         private String password;
-        private String roles;
+        private Collection<CustomGrantedAuthority> authorities;
 
         public Auth(User user) {
             this.username = user.getUsername();
             this.email = user.getMailAddress();
             this.password = user.getPassword();
-//            this.roles = user.getUser_id();
-
+            this.authorities = user.getAuthorities();
         }
 
 //             public Collection<? extends GrantedAuthority> getAuthorities() {

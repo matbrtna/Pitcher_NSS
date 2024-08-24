@@ -6,14 +6,20 @@ import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import cz.cvut.fel.nss.sem.entities.payments.Payment;
 import cz.cvut.fel.nss.sem.filters.AvailabilityFilter;
+import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Transient;
 import lombok.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.core.GrantedAuthority;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 
 @DiscriminatorValue("PLAYER")
 @NoArgsConstructor
@@ -55,5 +61,14 @@ public class Player extends User {
 
     public void addReservation(Reservation reservation) {
         reservationCalendar.addReservation(reservation);
+    }
+
+
+    @Transient
+    @Override
+    public Collection<CustomGrantedAuthority> getAuthorities() {
+        List<CustomGrantedAuthority> authorities = new ArrayList<>();
+        authorities.add(new CustomGrantedAuthority("ROLE_PAYER"));
+        return authorities;
     }
 }

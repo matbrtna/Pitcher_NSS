@@ -3,10 +3,12 @@ package cz.cvut.fel.nss.sem.entities.users;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.Fields.*;
+import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Entity
@@ -36,4 +38,11 @@ public class Owner extends User{
         center.setOwner(this);
     }
 
+    @Transient
+    @Override
+    public Collection<CustomGrantedAuthority> getAuthorities() {
+        List<CustomGrantedAuthority> authorities = new ArrayList<>();
+        authorities.add(new CustomGrantedAuthority("ROLE_OWNER"));
+        return authorities;
+    }
 }

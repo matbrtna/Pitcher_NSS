@@ -1,11 +1,15 @@
 package cz.cvut.fel.nss.sem.entities.users;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import cz.cvut.fel.nss.sem.DTO.UserDTO;
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
+import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.security.core.GrantedAuthority;
 
 import java.io.Serializable;
+import java.util.Collection;
 
 
 //@MappedSuperclass
@@ -64,4 +68,5 @@ abstract public class User {
     })
     private Address billingAddress;
 
+    public abstract Collection<CustomGrantedAuthority> getAuthorities();
 }
