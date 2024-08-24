@@ -2,7 +2,7 @@ options:
   logging: CLOUD_LOGGING_ONLY
 
 steps:
-  #Krok 0: Sestavení projektu v maven
+  # Krok 0: Sestavení projektu v maven
   - name: 'maven:3.8.4-openjdk-17'
     entrypoint: 'mvn'
     args: [ 'clean', 'package', '-DskipTests' ]
@@ -28,31 +28,31 @@ steps:
   - name: 'gcr.io/cloud-builders/gsutil'
     args: ['cp', './docker-compose.yml', 'gs://$PROJECT_ID-bucket/docker-compose.yml']
 
-  - name: 'gcr.io/cloud-builders/gcloud'
-    id: 'Prepare SSH'
-    entrypoint: /bin/sh
-    args:
-      - '-c'
-      - |
-        mkdir -p ~/.ssh && \
-        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/id_rsa && \
-        chmod 600 ~/.ssh/id_rsa && \
-        gcloud secrets versions access latest --secret=cloud-build-ssh-key-pub > ~/.ssh/id_rsa.pub && \
-        chmod 644 ~/.ssh/id_rsa.pub
+#  # Krok 6: Příprava SSH
+#  - name: 'gcr.io/cloud-builders/gcloud'
+#    id: 'Prepare SSH'
+#    entrypoint: /bin/sh
+#    args:
+#      - '-c'
+#      - |
+#        mkdir -p ~/.ssh && \
+#        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/cloud_build_ssh_key && \
+#        chmod 600 ~/.ssh/id_rsa && \
+#        ssh-keyscan -H my-app-instance >> ~/.ssh/known_hosts
 
+  # Krok 7: Nasazení na VM
   - name: 'gcr.io/cloud-builders/gcloud'
     id: 'Deploy on VM'
     args:
       - 'compute'
       - 'ssh'
-      - 'my-app-instance'
+      - 'minarric@my-app-instance'  # Přidán uživatel k názvu instance
       - '--zone'
       - 'europe-west1-b'
-      - '--ssh-key-file=~/.ssh/id_rsa'
+      - '--ssh-key-file=~/.ssh/cloud_build_ssh_key'
       - '--command'
       - |
-        'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/user/docker-compose.yml &&
-         cd /home/user &&
-         docker-compose pull &&
-         docker-compose up -d'
-
+        'gsutil cp gs://$PROJECT_ID-bucket/docker-compose.yml /home/minarric/docker-compose.yml &&
+         cd /home/minarric &&
+         sudo docker compose pull &&
+         sudo docker compose up -d'
