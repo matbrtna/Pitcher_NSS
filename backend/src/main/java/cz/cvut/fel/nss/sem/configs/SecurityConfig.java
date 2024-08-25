@@ -22,7 +22,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
-
     @Autowired
     private JwtAuthFilter authFilter;
 
@@ -39,6 +38,9 @@ public class SecurityConfig {
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(oauth2UserService()) // Použijeme userService pro OAuth2
                         )
+                        .defaultSuccessUrl("http://localhost:8080/") // Nastavte zde cíl, kam chcete přesměrovat
+                        .failureUrl("http://localhost:8080/error")
+
                 );
 
         return http.build();
