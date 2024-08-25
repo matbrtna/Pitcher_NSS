@@ -31,11 +31,8 @@ public class Player extends User {
     @Embedded
     private BankAccount bankAccount;
 
+    @Getter
     private static final Logger logger = LoggerFactory.getLogger(Player.class);
-
-    public static Logger getLogger(){
-        return logger;
-    }
 
     @Embedded
     private ReservationCalendar reservationCalendar;
