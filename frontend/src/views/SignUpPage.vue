@@ -1,7 +1,8 @@
 <template>
   <div class="login-wrapper">
-    <form @submit.prevent="registerUser">
+    <form>
       <div class="p-card form-group flex justify-center">
+        <h1>Registrace</h1>
         <button class="gsi-material-button">
           <div class="gsi-material-button-state"></div>
           <div class="gsi-material-button-content-wrapper">
@@ -28,7 +29,7 @@
           <InputText v-model="email" placeholder="E-mail"></InputText>
         </IconField>
         <Password v-model="password" toggle-mask placeholder="Heslo" weak-label="Slabé heslo" medium-label="Středně silné heslo" strong-label="Silné heslo"></Password>
-        <Button label="Odeslat"></Button>
+        <Button label="Odeslat" @click="registerUser"></Button>
       </div>
     </form>
   </div>
@@ -66,17 +67,29 @@
     },
     methods:{
       registerUser(){
+        alert("Register clicked");
         const user = {
           username: this.username,
           email: this.email,
           password: this.password
         };
 
-        if (this.role == "player"){
-          UserService.registerPlayer(user);
-        }
-        else if (this.role == "owner"){
-          UserService.registerOwner(user);
+        if (this.role == "player") {
+          UserService.registerPlayer(user)
+              .then((response) => {
+                console.log("Player registered successfully!", response);
+              })
+              .catch((error) => {
+                console.error("Error registering player:", error);
+              });
+        } else if (this.role == "owner") {
+          UserService.registerOwner(user)
+              .then((response) => {
+                console.log("Owner registered successfully!", response);
+              })
+              .catch((error) => {
+                console.error("Error registering owner:", error);
+              });
         }
       }
     }

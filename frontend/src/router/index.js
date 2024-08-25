@@ -13,7 +13,7 @@ const routes = [
         component: Home,
     },
     {
-        path: '/fields',
+        path: '/sport-center',
         name: 'Fields',
         component: Fields,
     },
