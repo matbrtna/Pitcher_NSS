@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/sport-centers")
@@ -30,9 +31,18 @@ public class SportCenterController {
 
     @CrossOrigin
     @GetMapping
-    public List<SportCenter> fetchCenters(){
-        return sportCenterRepository.findAll();
+    public ResponseEntity<List<SportCenterDTO.Basic>> fetchAllSportCenters() {
+        // Získání seznamu sportcenterů z repository
+        List<SportCenter> sportCenters = sportCenterRepository.findAll();
+
+        // Převedení seznamu sportcenterů na seznam DTO
+        List<SportCenterDTO.Basic> ret = sportCenters.stream()
+                .map(SportCenterDTO.Basic::new)
+                .collect(Collectors.toList());
+
+        return ResponseEntity.ok(ret);
     }
+
 
 
     @CrossOrigin

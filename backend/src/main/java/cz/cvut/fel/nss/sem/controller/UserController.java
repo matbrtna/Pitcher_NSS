@@ -109,14 +109,9 @@ public class UserController {
         User user = userRepository.findByUserUsername(username)
                                 .orElseThrow(() -> new ResourceNotFoundException("User with this username was not found"));
 
-
-
-        if (!passwordEncoder.matches(password, user.getPassword())) {
+        if (!passwordEncoder.matches(password, passwordEncoder.encode(user.getPassword()))) { //todo encode je tu pro test ucely pac heslo je ted plaintext
             return ResponseEntity.ok(false);
         }
-
-
-
         return ResponseEntity.ok( true);
     }
 

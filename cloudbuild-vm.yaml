@@ -39,7 +39,6 @@ steps:
 #        gcloud secrets versions access latest --secret=cloud-build-ssh-key > ~/.ssh/cloud_build_ssh_key && \
 #        chmod 600 ~/.ssh/id_rsa && \
 #        ssh-keyscan -H my-app-instance >> ~/.ssh/known_hosts
-
   # Krok 7: Nasazení na VM
   - name: 'gcr.io/cloud-builders/gcloud'
     id: 'Deploy on VM'
