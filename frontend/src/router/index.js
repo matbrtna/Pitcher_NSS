@@ -3,8 +3,8 @@ import Home from '../views/HomePage.vue';
 import Fields from '../views/FieldsList.vue';
 import FieldDetail from '../views/FieldDetail.vue';
 import AddField from "../views/AddField.vue";
-import LoginPage from "@/views/LoginPage.vue";
-import RegisterPage from "@/views/RegisterPage.vue";
+import SignUpPage from "@/views/SignUpPage.vue";
+import SignInPage from "@/views/SignInPage.vue";
 
 const routes = [
     {
@@ -29,12 +29,12 @@ const routes = [
         component: AddField
     },
     {
-        path: "/login",
-        component: LoginPage
+        path: "/sign-up",
+        component: SignUpPage
     },
     {
-        path: "/register",
-        component: RegisterPage
+        path: "/sign-in",
+        component: SignInPage
     }
 ];
 
