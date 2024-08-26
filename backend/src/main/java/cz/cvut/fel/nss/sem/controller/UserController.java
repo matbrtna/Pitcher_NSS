@@ -2,6 +2,7 @@ package cz.cvut.fel.nss.sem.controller;
 
 import cz.cvut.fel.nss.sem.DTO.UserDTO;
 import cz.cvut.fel.nss.sem.entities.Address;
+import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.entities.users.User;
@@ -14,9 +15,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -49,6 +52,28 @@ public class UserController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+
+    @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAuthority('ROLE_OWNER')")
+    @CrossOrigin
+    @RequestMapping("/auth/profilePage")
+    public ResponseEntity<Boolean> home() {
+        return ResponseEntity.ok(true);
+    }
+
+
+    @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAuthority('ROLE_OWNER')")
+    @CrossOrigin
+    @RequestMapping("/auth/reservationCalendar")
+    public ResponseEntity<ReservationCalendar> showCalendar(@AuthenticationPrincipal UserDTO.Auth userDetails) {
+        String username = userDetails.getUsername();
+        Player player= playerRepository.findByPlayerUsername(username);
+        // Zde můžete pracovat s username, například pro logiku zobrazení kalendáře
+
+        return ResponseEntity.ok(player.getReservationCalendar());
+    }
+
+
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     @CrossOrigin
     @RequestMapping("/{id}")
     public ResponseEntity<UserDTO.Detailed> getUserById(@PathVariable Long id) {
@@ -85,19 +110,31 @@ public class UserController {
 
     @CrossOrigin
     @PostMapping("/player-registration")
-    public ResponseEntity<Boolean> registerPlayer(@RequestBody Player player) {
+    public ResponseEntity<Boolean> registerPlayer(@RequestParam String username, @RequestParam String password,
+                                                  @RequestParam String email, @RequestParam String firstName,
+                                                  @RequestParam String lastName, @RequestParam String phoneNumber,
+                                                  @RequestParam String city, @RequestParam String street,
+                                                  @RequestParam String postalCode, @RequestParam String houseNumber,
+                                                  @RequestParam String phoneCode, @RequestParam String billingCity,
+                                                  @RequestParam String billingStreet, @RequestParam String billingPostalCode,
+                                                  @RequestParam String billingHouseNumber) {  // tohle se mi fakt nelibi
 
-        Optional<User> collidingUser = userRepository.findByUserUsername(player.getUsername());
+        Optional<User> collidingUser = userRepository.findByUserUsername(username);
         if (collidingUser.isPresent()) {
             throw new IllegalArgumentException("User with this username already exists");
         }
 
 
-        Player collidingPlayer = playerRepository.findByPlayerEmail(player.getMailAddress());
+        Player collidingPlayer = playerRepository.findByPlayerEmail(email);
         if (collidingPlayer != null) {
             throw new IllegalArgumentException("Player with this email already exists");
         }
 
+
+        Address address = new Address(city, street, houseNumber, postalCode);
+        Address billingAddress = new Address(billingCity, billingStreet, billingHouseNumber, billingPostalCode);
+
+        Player player = new Player(Long.valueOf(1), firstName, lastName, username, password, address, email, phoneNumber, phoneCode, billingAddress);
         player.setPassword(passwordEncoder.encode(player.getPassword()));
         playerRepository.save(player);
 
@@ -121,20 +158,31 @@ public class UserController {
 
     @CrossOrigin
     @PostMapping("/owner-registration")
-    public ResponseEntity<Boolean> registerOwner(@RequestBody Owner owner) {
+    public ResponseEntity<Boolean> registerOwner(@RequestParam String username, @RequestParam String password,
+                                                 @RequestParam String email, @RequestParam String firstName,
+                                                 @RequestParam String lastName, @RequestParam String phoneNumber,
+                                                 @RequestParam String city, @RequestParam String street,
+                                                 @RequestParam String postalCode, @RequestParam String houseNumber,
+                                                 @RequestParam String phoneCode, @RequestParam String billingCity,
+                                                 @RequestParam String billingStreet, @RequestParam String billingPostalCode,
+                                                 @RequestParam String billingHouseNumber) {
 
-        Optional<User> collidingUser = userRepository.findByUserUsername(owner.getUsername());
+        Optional<User> collidingUser = userRepository.findByUserUsername(username);
         if (collidingUser.isPresent()) {
             throw new IllegalArgumentException("User with this username already exists");
         }
 
-
-        Owner collidingOwner = ownerRepository.findByOwnerEmail(owner.getMailAddress());
+        Owner collidingOwner = ownerRepository.findByOwnerEmail(email);
         if (collidingOwner != null) {
             throw new IllegalArgumentException("Owner with this email already exists");
         }
 
-        owner.setPassword(passwordEncoder.encode(owner.getPassword()));
+        Address address = new Address(city, street, houseNumber, postalCode);
+        Address billingAddress = new Address(billingCity, billingStreet, billingHouseNumber, billingPostalCode);
+        Owner owner = new Owner(Long.valueOf(1), firstName, lastName, username, passwordEncoder.encode(password), address, email, phoneNumber, phoneCode, billingAddress);
+
+
+//        owner.setPassword(passwordEncoder.encode(owner.getPassword()));
         ownerRepository.save(owner);
 
         return ResponseEntity.ok(true);
@@ -192,20 +240,24 @@ public class UserController {
 
     @PostMapping("/generateToken")
     public String authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
-            log.info("jedeme generateToken");
-            Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword())
-            ); //TODO toto hlasi stackoverflow error takze je nekde nekonecna rekurze
+        User userPre = userRepository.findByUserUsername(authRequest.getUsername()).get();
+//            log.info("jedeme generateToken");
+        log.info("authorities: {}", userPre.getAuthorities().toString());
+        if (passwordEncoder.matches(authRequest.getPassword(), userPre.getPassword())) {
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword(), userPre.getAuthorities());
 
-            log.info("jedeme daaale");
+            log.info(auth.toString());
 
-            if (authentication.isAuthenticated()) {
-                User user = (User) authentication.getPrincipal(); // získání autentizovaného uživatele
-                UserDTO.Auth userDetails = new UserDTO.Auth(user); // vytvoření instance Auth s autoritami
+            if (auth.isAuthenticated()) {
+//                User user = (User) auth.getPrincipal(); // získání autentizovaného uživatele
+                UserDTO.Auth userDetails = new UserDTO.Auth(userPre); // vytvoření instance Auth s autoritami
                 return jwtService.generateToken(userDetails.getUsername()); // token může obsahovat username
             } else {
                 throw new UsernameNotFoundException("Invalid user request!");
             }
+        } else {
+            throw new IllegalArgumentException("Wrong password");
+        }
 
     }
 

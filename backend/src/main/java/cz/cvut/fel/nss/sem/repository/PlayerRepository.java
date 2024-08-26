@@ -18,5 +18,5 @@ public interface PlayerRepository extends JpaRepository<Player, Long> {
 
         @Query("SELECT p FROM Player p WHERE p.mailAddress= :email")
         Player findByPlayerEmail(@Param("email") String email);
-        
+
 }

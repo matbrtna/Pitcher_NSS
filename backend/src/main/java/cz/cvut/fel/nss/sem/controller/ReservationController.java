@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.actuate.autoconfigure.observation.ObservationProperties;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.swing.*;
@@ -28,7 +29,7 @@ import java.util.stream.Collectors;
 
 //@CrossOrigin(allowCredentials = "true")
 @RestController
-@RequestMapping("/api/reservations")
+@RequestMapping("/reservations")
 public class ReservationController {
     private static final Logger logger = LoggerFactory.getLogger(ReservationController.class);
 
@@ -43,9 +44,12 @@ public class ReservationController {
         this.fieldRepository = fieldRepository;
     }
 
+    @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAnyAuthority('ROLE_OWNER')" )
     @CrossOrigin
     @GetMapping("/{reservation_id}")
     public ResponseEntity<ReservationDTO.Detailed> getReservation(@PathVariable Long reservation_id) {
+//        Reservation reservation=reservationRepository.findById(reservation_id).get();
+// if
         return ResponseEntity.ok(
                 new ReservationDTO.Detailed(
                         reservationRepository.findById(reservation_id)
@@ -67,6 +71,8 @@ public class ReservationController {
         return ResponseEntity.ok(ret);
     }
 
+
+    @PreAuthorize("hasAuthority('ROLE_PLAYER')")
     @CrossOrigin
     @PostMapping("/check-availability")
     public ResponseEntity<String> checkReservationAvailability(@RequestBody Reservation reservation) throws Exception {
@@ -85,14 +91,14 @@ public class ReservationController {
 
         Pipe<Reservation> pipe = new Pipe<>(filters, reservation);
 
-        logger.info("jde se na execute");
+        logger.info("Executing filters");
         if (pipe.fire()) {
             return ResponseEntity.ok("Reservation is available. Proceed to payment.");
         }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Reservation is not available.");
     }
 
-
+    @PreAuthorize("hasAuthority('ROLE_PLAYER')")
     @CrossOrigin
     @PostMapping("/confirm-reservation")
     public ResponseEntity<ReservationDTO.Basic> confirmReservation(@RequestBody Reservation reservation) throws Exception {

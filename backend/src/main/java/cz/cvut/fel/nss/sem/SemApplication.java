@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.annotation.EnableCaching;
 
 import java.lang.reflect.Array;
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ import java.util.List;
 import static java.lang.System.Logger.Level.DEBUG;
 
 @SpringBootApplication
+//@EnableCaching
 public class SemApplication implements CommandLineRunner {
 
     public static void main(String[] args) {

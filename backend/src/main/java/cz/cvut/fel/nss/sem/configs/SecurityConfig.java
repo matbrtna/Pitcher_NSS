@@ -30,7 +30,7 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/**", "/auth/welcome", "/auth/addNewUser", "/auth/generateToken").permitAll()
+                        .requestMatchers("/api/**" /*"/users/welcome", "/users/addNewUser", */, "/users/generateToken").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class)
@@ -40,7 +40,6 @@ public class SecurityConfig {
                         )
                         .defaultSuccessUrl("http://localhost:8080/") // Nastavte zde cíl, kam chcete přesměrovat
                         .failureUrl("http://localhost:8080/error")
-
                 );
 
         return http.build();

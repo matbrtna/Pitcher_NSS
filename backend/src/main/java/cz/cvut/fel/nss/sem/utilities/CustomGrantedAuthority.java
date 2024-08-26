@@ -15,5 +15,12 @@ public class CustomGrantedAuthority implements GrantedAuthority {
         return authority;
     }
 
-    // Můžete přidat další metody nebo logiku podle potřeby
+
+
+    @Override
+    public String toString() {
+        return "CustomGrantedAuthority{" +
+                "authority='" + authority + '\'' +
+                '}';
+    }
 }
