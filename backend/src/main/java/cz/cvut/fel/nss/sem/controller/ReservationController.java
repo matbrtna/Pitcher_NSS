@@ -16,6 +16,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.actuate.autoconfigure.observation.ObservationProperties;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -28,6 +30,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 //@CrossOrigin(allowCredentials = "true")
+@EnableCaching
 @RestController
 @RequestMapping("/reservations")
 public class ReservationController {
@@ -45,6 +48,7 @@ public class ReservationController {
     }
 
     @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAnyAuthority('ROLE_OWNER')" )
+    @Cacheable(value = "reservation", key = "#reservation_id")
     @CrossOrigin
     @GetMapping("/{reservation_id}")
     public ResponseEntity<ReservationDTO.Detailed> getReservation(@PathVariable Long reservation_id) {
@@ -57,6 +61,7 @@ public class ReservationController {
                 ));
     }
 
+    @Cacheable("Reservations")
     @CrossOrigin
     @GetMapping
     public ResponseEntity<List<ReservationDTO.Basic>> fetchReservations() {

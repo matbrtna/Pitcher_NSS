@@ -12,6 +12,8 @@ import cz.cvut.fel.nss.sem.repository.SportCenterRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +24,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/sport-centers")
+@EnableCaching
 public class SportCenterController {
 
     @Autowired
@@ -39,6 +42,7 @@ public class SportCenterController {
         this.fieldRepository = fieldRepository;
     }
 
+    @Cacheable("sportCenters")
     @CrossOrigin
     @GetMapping
     public ResponseEntity<List<SportCenterDTO.Basic>> fetchAllSportCenters() {
@@ -113,7 +117,7 @@ public class SportCenterController {
         return ResponseEntity.noContent().build();
     }
 
-
+    @Cacheable(value = "sportCenters", key = "#sport_center_id")
     @CrossOrigin
     @GetMapping("/{sport_center_id}")
     public ResponseEntity<SportCenterDTO.Detailed> getSportCenter(@PathVariable Long sport_center_id) {
@@ -122,49 +126,49 @@ public class SportCenterController {
                         sportCenterRepository.findBySportCenterId(sport_center_id)
                 ));
     }
-    
+
     @CrossOrigin
     @PostMapping("/fill")
     public ResponseEntity<Boolean> fillField(){
+        for (int i = 1; i < 40; i++) {
+            Owner owner1 = Owner.builder()
+                    .firstName("Jane")
+                    .lastName("Smith")
+                    .username("janesmith" + i)
+                    .password("password456")
+                    .mailAddress("jane.smith@example.com")
+                    .phoneNumber("987654321")
+                    .phoneCode("5678")
+                    .address(Address.builder()
+                            .street("Broadway")
+                            .houseNumber("456")
+                            .city("Los Angeles")
+                            .postalCode("90001")
+                            .build())
+                    .build();
+            userRepository.save(owner1);
+            SportCenter sportCenter = SportCenter.builder()
+                    .fields(new ArrayList<>())
+                    .address(Address.builder()
+                            .street("Main Street")
+                            .houseNumber("123")
+                            .city("New York")
+                            .postalCode("10001")
+                            .build())
+                    .owner(owner1).build();
 
-                Owner owner1 = Owner.builder()
-                .firstName("Jane")
-                .lastName("Smith")
-                .username("janesmith")
-                .password("password456")
-                .mailAddress("jane.smith@example.com")
-                .phoneNumber("987654321")
-                .phoneCode("5678")
-                .address(Address.builder()
-                        .street("Broadway")
-                        .houseNumber("456")
-                        .city("Los Angeles")
-                        .postalCode("90001")
-                        .build())
-                .build();
-                userRepository.save(owner1);
-                SportCenter sportCenter = SportCenter.builder()
-                .fields(new ArrayList<>())
-                .address(Address.builder()
-                        .street("Main Street")
-                        .houseNumber("123")
-                        .city("New York")
-                        .postalCode("10001")
-                        .build())
-                .owner(owner1).build();
+            sportCenterRepository.save(sportCenter);
+            owner1.addSportCenter(sportCenter);
+            userRepository.save(owner1);
 
-                sportCenterRepository.save(sportCenter);
-                owner1.addSportCenter(sportCenter);
-                userRepository.save(owner1);
+            Field field1 = Field.builder().width(250).length(250).sportCenter(sportCenter).build();
+            Field field2 = Field.builder().width(200).length(220).sportCenter(sportCenter).build();
+            Field field3 = Field.builder().width(150).length(200).sportCenter(sportCenter).build();
 
-                Field field1 = Field.builder().width(250).length(250).sportCenter(sportCenter).build();
-                Field field2 = Field.builder().width(200).length(220).sportCenter(sportCenter).build();
-                Field field3 = Field.builder().width(150).length(200).sportCenter(sportCenter).build();
-
-                fieldRepository.save(field1);
-                fieldRepository.save(field2);
-                fieldRepository.save(field3);
-
+            fieldRepository.save(field1);
+            fieldRepository.save(field2);
+            fieldRepository.save(field3);
+        }
                 return ResponseEntity.ok(true);
 
     }

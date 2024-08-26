@@ -1,4 +1,4 @@
-package cz.cvut.fel.nss.sem.config;
+package cz.cvut.fel.nss.sem.configs;
 
 import com.hazelcast.config.Config;
 import com.hazelcast.config.MapConfig;
@@ -15,13 +15,20 @@ public class HazelcastConfig {
         Config config = new Config();
         config.setInstanceName("hazelcast-instance");
 
-        // Konfigurace mapy pro session
-        MapConfig mapConfig = new MapConfig();
-        mapConfig.setName("spring-session");
-        mapConfig.setTimeToLiveSeconds(3600); // Nastavení času života session v sekundách
+        // Konfigurace mapy pro session management
+        MapConfig sessionMapConfig = new MapConfig();
+        sessionMapConfig.setName("spring-session");
+        sessionMapConfig.setTimeToLiveSeconds(3600); // TTL pro session mapu
 
-        config.addMapConfig(mapConfig);
+        // Konfigurace mapy pro caching
+        MapConfig cacheMapConfig = new MapConfig();
+        cacheMapConfig.setName("cache");
+        cacheMapConfig.setTimeToLiveSeconds(600); // TTL pro cache mapu
+
+        config.addMapConfig(sessionMapConfig);
+        config.addMapConfig(cacheMapConfig);
 
         return Hazelcast.newHazelcastInstance(config);
     }
+
 }

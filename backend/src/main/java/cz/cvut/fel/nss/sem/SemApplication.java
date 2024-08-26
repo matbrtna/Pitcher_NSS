@@ -22,7 +22,7 @@ import java.util.List;
 import static java.lang.System.Logger.Level.DEBUG;
 
 @SpringBootApplication
-//@EnableCaching
+@EnableCaching
 public class SemApplication implements CommandLineRunner {
 
     public static void main(String[] args) {
