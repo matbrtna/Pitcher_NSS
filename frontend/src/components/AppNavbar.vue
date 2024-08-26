@@ -42,7 +42,7 @@ export default {
       {
         label: 'Sportovní centra',
         icon: 'pi pi-map-marker',
-        command: () => router.push('/fields'),
+        command: () => router.push('/sport-centers'),
       },
     ];
 

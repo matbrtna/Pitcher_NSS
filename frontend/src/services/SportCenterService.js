@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const SPORT_CENTER_API_BASE_URL = 'http://localhost:8081/api/sport-center'
+const SPORT_CENTER_API_BASE_URL = 'http://localhost:8081/api/sport-centers'
 
 class SportCenterService{
     getAllSportCenters(){

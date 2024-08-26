@@ -42,7 +42,7 @@ export default {
 
 body{
   margin:0;
-  background-image: linear-gradient(131deg, #22C55EDE 0%, #4CD07DDE 100%), url("./assets/images/pexels-mike-468229-1171084.jpg");
+  background-image: linear-gradient(131deg, rgba(247, 250, 247, 0.93) 0%, rgba(245, 255, 249, 0.96) 100%), url("./assets/images/pexels-mike-468229-1171084.jpg");
 }
 
 </style>

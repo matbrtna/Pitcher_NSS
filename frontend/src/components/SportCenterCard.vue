@@ -1,15 +1,16 @@
 <template>
   <div class="card">
     <div class="card-header">
-      <h4>Nějakej field</h4>
+      <h4>Nějakej sport center</h4>
     </div>
     <div class="card-body">
-      <p>ID: {{ field.field_id }}</p>
-      <p>Width: {{ field.width }}</p>
-      <p>Length: {{ field.length }}</p>
+      <p>ID: {{ sport_center.sportCenterId }}</p>
+      <p>Hodnocení: Nejde fetchnout zatím</p>
+      <p>Počet hřišť: {{ sport_center.fields.length }}</p>
+      <p>Chtělo by to ukládat i název centra</p>
     </div>
     <div class="card-footer">
-      <button @click="reserveField">Reserve</button>
+      <button>Zobrazit</button>
     </div>
   </div>
 </template>
@@ -17,14 +18,7 @@
 <script>
 export default {
   props: {
-    field: Object,
-  },
-  methods: {
-    reserveField() {
-      // Metoda pro rezervaci hřiště
-      // Tady by měla být logika pro rezervaci hřiště, pravděpodobně nějaký api call
-      alert(`Reservation requested for ${this.field.field_id}`);
-    },
+    sport_center: Object,
   },
 };
 </script>

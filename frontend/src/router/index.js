@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Home from '../views/HomePage.vue';
-import Fields from '../views/FieldsList.vue';
+import Fields from '../views/SportCenterList.vue';
 import FieldDetail from '../views/FieldDetail.vue';
 import AddField from "../views/AddField.vue";
 import SignUpPage from "@/views/SignUpPage.vue";
@@ -13,7 +13,7 @@ const routes = [
         component: Home,
     },
     {
-        path: '/sport-center',
+        path: '/sport-centers',
         name: 'Fields',
         component: Fields,
     },

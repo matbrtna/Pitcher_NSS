@@ -11,37 +11,37 @@
       </div>
     </div>
     <div class="p-card sport-center-list">
-      <div class="p-card-body">
-        <p>Obsah</p>
-      </div>
+      <SportCenterCard v-for="sport_center in sport_centers" :key="sport_center.sportCenterId" :sport_center="sport_center"/>
     </div>
   </div>
 </template>
 
 <script>
-// import FieldCard from '@/components/FieldCard.vue';
-import FieldService from "@/services/FieldService";
+// import FieldCard from '@/components/SportCenterCard.vue';
+import SportCenterService from "@/services/SportCenterService";
+import SportCenterCard from "@/components/SportCenterCard.vue";
 
 export default {
   components: {
+    SportCenterCard
   },
   data() {
     return {
-      fields: [],
+      sport_centers: [],
     };
   },
   methods: {
-    fetchFields(){
-      FieldService.getAllFields().then(response => {
-        this.fields = response.data;
-        console.log(this.fields);
+    fetchSportCenters(){
+      SportCenterService.getAllSportCenters().then(response => {
+        this.sport_centers = response.data;
+        console.log(this.sport_centers);
       }).catch(error => {
             console.error("Error při fetchování dat: ", error)
         });
     },
   },
   created() {
-    this.fetchFields();
+    this.fetchSportCenters();
   }
 };
 </script>
@@ -49,7 +49,9 @@ export default {
 <style scoped>
 
 .sport-center-list-wrapper{
-  margin:60px;
+  padding-left:60px;
+  padding-right:60px;
+  padding-top:30px;
   display:flex;
   flex-direction:column;
   gap:40px
@@ -57,7 +59,8 @@ export default {
 
 .sport-center-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding:30px;
 }
 </style>
