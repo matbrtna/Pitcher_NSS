@@ -12,6 +12,7 @@ public class SportCenterDTO {
 
     @Data
     public static final class Basic {
+        private String name;
         private Long sportCenterId;
         private Address address;
         private Long owner; // Assuming you only want owner's ID here
@@ -24,11 +25,13 @@ public class SportCenterDTO {
             fields = sportCenter.getFields().stream()
                     .map(FieldDTO.Basic::new)
                     .collect(Collectors.toList());
+            name = sportCenter.getName();
         }
     }
 
     @Data
     public static final class Detailed {
+        private String name;
         private Long sportCenterId;
         private Address address;
         private UserDTO.Detailed owner;
@@ -41,6 +44,7 @@ public class SportCenterDTO {
             fields = sportCenter.getFields().stream()
                     .map(FieldDTO.Detailed::new)
                     .collect(Collectors.toList());
+            name=sportCenter.getName();
         }
     }
 }

@@ -61,11 +61,6 @@ public class SportCenterController {
     }
 
 
-    @CrossOrigin
-    @PostMapping()
-    public SportCenter addNewSportCenter(@RequestBody SportCenter sportCenter) {
-        return sportCenterRepository.save(sportCenter);
-    }
 
 
     @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
@@ -97,6 +92,37 @@ public class SportCenterController {
 
         return ResponseEntity.ok(savedField);
     }
+
+    @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
+    @CrossOrigin
+    @PostMapping("/addSportCenter")
+    public ResponseEntity<Boolean> addSportCenter(@RequestBody SportCenter sportCenter) {
+        sportCenterRepository.save(sportCenter);
+        return ResponseEntity.ok(true); //todo nevim jestli kuba zvladne poslat sportCenter
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
+    @CrossOrigin
+    @DeleteMapping("/removeSportCenter")
+    public ResponseEntity<Boolean> addSportCenter(@RequestParam Long sport_center_id,@AuthenticationPrincipal UserDTO.Auth userDetails) throws ResourceNotFoundException {
+        User user = userRepository.findById(Long.valueOf(userDetails.getId())).get();
+        SportCenter sportCenter=sportCenterRepository.getById(sport_center_id);
+
+        if (user.getClass()==Owner.class){
+            Owner owner = (Owner) user;
+            if(owner.getSportCenters().contains(sportCenter)){
+                sportCenterRepository.deleteById(sport_center_id);
+                sportCenterRepository.flush();
+                return ResponseEntity.ok(true);
+            }
+        }else {
+            sportCenterRepository.deleteById(sport_center_id);
+            sportCenterRepository.flush();
+            return ResponseEntity.ok(true);
+        }
+        return ResponseEntity.badRequest().build();
+    }
+
 
 
     @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
@@ -177,6 +203,7 @@ public class SportCenterController {
                     .build();
             userRepository.save(owner1);
             SportCenter sportCenter = SportCenter.builder()
+                    .name("Luzanky")
                     .fields(new ArrayList<>())
                     .address(Address.builder()
                             .street("Main Street")

@@ -13,7 +13,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class PaymentFilter implements Filter<Reservation>{
 
-    private final PlayerRepository playerRepository;
+    @Autowired
+    PlayerRepository playerRepository;
 
     @Autowired
     public PaymentFilter(PlayerRepository playerRepository) {

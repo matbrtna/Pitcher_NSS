@@ -21,6 +21,8 @@ public class SportCenter {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long sport_center_id;
 
+    @Column(name = "name")
+    private String name;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "sport_center_id")
