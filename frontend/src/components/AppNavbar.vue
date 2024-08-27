@@ -39,7 +39,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import {inject} from 'vue';
 import { useRouter } from 'vue-router';
 import Button from 'primevue/button';
 
@@ -47,10 +47,10 @@ import Button from 'primevue/button';
 const router = useRouter();
 
 // Reaktivní proměnné
-const loggedIn = ref(true); // Tento stav by měl být řízen podle skutečného stavu přihlášení
-const userId = '123';
-const userName = 'John Doe';
-const userRole = 'Owner';
+const loggedIn = inject('loggedIn');
+const userId = inject('userId');
+const userName = inject('userName');
+const userRole = inject('userRole');
 const userProfileImage = require('@/assets/logo.png');
 
 // Funkce pro přihlášení

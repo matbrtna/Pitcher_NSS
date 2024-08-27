@@ -72,8 +72,9 @@
         alert("Register clicked");
         const user = {
           username: this.username,
-          email: this.email,
-          password: this.password
+          password: this.password,
+          email: this.email
+
         };
 
         if (this.role == "player") {

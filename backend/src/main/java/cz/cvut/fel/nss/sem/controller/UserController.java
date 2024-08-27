@@ -26,6 +26,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -118,8 +119,10 @@ public class UserController {
 
     @CrossOrigin
     @PostMapping("/player-registration")
-    public ResponseEntity<Boolean> registerPlayer(@RequestParam String username, @RequestParam String password,
-                                                  @RequestParam String email) {
+    public ResponseEntity<Boolean> registerPlayer(@RequestBody Map<String, String> requestData) {
+        String username = requestData.get("username");
+        String password = requestData.get("password");
+        String email = requestData.get("email");
 
         Optional<User> collidingUser = userRepository.findByUserUsername(username);
         if (collidingUser.isPresent()) {
@@ -255,7 +258,8 @@ public class UserController {
         return ResponseEntity.ok(true);
     }
 
-    @PostMapping("/generateToken")
+    @CrossOrigin
+    @PostMapping("/generate-token")
     public String authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
         User userPre = userRepository.findByUserUsername(authRequest.getUsername()).get();
 //            log.info("jedeme generateToken");

@@ -20,7 +20,11 @@ class UserService{
 
     generateJWTToken(user){
         const url = `${USERS_API_BASE_URL}/generate-token`;
-        return axios.post(url, user)
+        return axios.post(url, user, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
     }
 }
 
