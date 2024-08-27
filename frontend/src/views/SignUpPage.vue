@@ -3,8 +3,7 @@
     <form>
       <div class="p-card form-group flex justify-center">
         <h1>Registrace</h1>
-        <a href="http://localhost:8081/oauth2/authorization/google">
-          <button class="gsi-material-button">
+          <button class="gsi-material-button" @click.prevent="redirectToGoogle">
             <div class="gsi-material-button-state"></div>
             <div class="gsi-material-button-content-wrapper">
               <div class="gsi-material-button-icon">
@@ -25,7 +24,6 @@
               <span style="display: none;">Registrovat přes Google</span>
             </div>
           </button>
-        </a>
         <SelectButton v-model="role" :options="options" option-value="role" option-label="name"
                       aria-labelledby="basic"></SelectButton>
         <IconField>
@@ -77,7 +75,9 @@ export default {
     }
   },
   methods: {
-    registerUser() {
+    redirectToGoogle() {
+      window.location.href = "http://localhost:8081/oauth/authorization/google";
+    }, registerUser() {
       alert("Register clicked");
       const user = {
         username: this.username,
