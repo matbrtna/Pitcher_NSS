@@ -1,7 +1,5 @@
 package cz.cvut.fel.nss.sem.controller;
 
-import com.nimbusds.oauth2.sdk.Response;
-import cz.cvut.fel.nss.sem.DTO.ReservationDTO;
 import cz.cvut.fel.nss.sem.DTO.SportCenterDTO;
 import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
@@ -14,7 +12,6 @@ import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

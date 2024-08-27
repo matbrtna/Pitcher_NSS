@@ -30,7 +30,7 @@ public class SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/**" /*"/users/welcome", "/users/addNewUser", */, "/users/generateToken").permitAll()
+                        .requestMatchers("/api/users/generateToken", "/api/users/player-registration", "/api/users/owner-registration", "/api/sport-centers/*").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class)
