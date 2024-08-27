@@ -3,19 +3,26 @@
   <div id="app">
     <Navbar />
     <router-view />
+    <AppFooter />
   </div>
 </template>
 
 <script>
 import Navbar from './components/AppNavbar.vue';
+import AppFooter from "@/components/AppFooter.vue";
 
 export default {
   name: 'App',
   components: {
+    AppFooter,
     Navbar,
   },
 };
 </script>
+
+<style lang="scss">
+  @import "~primeflex/primeflex.css";
+</style>
 
 <style scoped>
 :deep(.p-selectbutton .p-button.p-highlight::before){
@@ -42,7 +49,6 @@ export default {
 
 body{
   margin:0;
-  background-image: linear-gradient(131deg, rgba(247, 250, 247, 0.93) 0%, rgba(245, 255, 249, 0.96) 100%), url("./assets/images/pexels-mike-468229-1171084.jpg");
 }
 
 </style>

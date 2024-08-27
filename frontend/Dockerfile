@@ -8,9 +8,9 @@ RUN npm install
 
 RUN npm install @vue/cli
 
-RUN npm install primevue primeicons vue-router axios
+RUN npm install primevue primeicons vue-router axios primeflex
 
-RUN npm i tailwindcss-primeui
+RUN npm install -D sass-loader sass
 
 COPY . .
 

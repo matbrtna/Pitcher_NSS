@@ -111,13 +111,7 @@ public class UserController {
     @CrossOrigin
     @PostMapping("/player-registration")
     public ResponseEntity<Boolean> registerPlayer(@RequestParam String username, @RequestParam String password,
-                                                  @RequestParam String email, @RequestParam String firstName,
-                                                  @RequestParam String lastName, @RequestParam String phoneNumber,
-                                                  @RequestParam String city, @RequestParam String street,
-                                                  @RequestParam String postalCode, @RequestParam String houseNumber,
-                                                  @RequestParam String phoneCode, @RequestParam String billingCity,
-                                                  @RequestParam String billingStreet, @RequestParam String billingPostalCode,
-                                                  @RequestParam String billingHouseNumber) {  // tohle se mi fakt nelibi
+                                                  @RequestParam String email) {
 
         Optional<User> collidingUser = userRepository.findByUserUsername(username);
         if (collidingUser.isPresent()) {
@@ -131,10 +125,10 @@ public class UserController {
         }
 
 
-        Address address = new Address(city, street, houseNumber, postalCode);
-        Address billingAddress = new Address(billingCity, billingStreet, billingHouseNumber, billingPostalCode);
+        Address address = new Address(null, null, null, null);
+        Address billingAddress = new Address(null, null, null, null);
 
-        Player player = new Player(Long.valueOf(1), firstName, lastName, username, password, address, email, phoneNumber, phoneCode, billingAddress);
+        Player player = new Player(Long.valueOf(1), null, null, username, password, address, email, null, null, billingAddress);
         player.setPassword(passwordEncoder.encode(player.getPassword()));
         playerRepository.save(player);
 

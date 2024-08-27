@@ -1,48 +1,39 @@
 <template>
-  <div class="card">
-    <div class="card-header">
-      <h4>Nějakej sport center</h4>
+  <div class="shadow-2 p-4 surface-card border-round">
+    <img src="../assets/images/pexels-mike-468229-1171084.jpg" alt="thumbnail" class="w-full mb-3">
+    <div class="flex justify-content-between mb-3">
+      <span class="font-bold text-xl text-primary uppercase">Sportovní centrum Juliska</span>
+      <span>
+        <i class="pi pi-star-fill text-yellow-500 mr-1"></i>
+        <span class="font-medium">5.0</span>
+      </span>
     </div>
-    <div class="card-body">
-      <p>ID: {{ sport_center.sportCenterId }}</p>
-      <p>Hodnocení: Nejde fetchnout zatím</p>
-      <p>Počet hřišť: {{ sport_center.fields.length }}</p>
-      <p>Chtělo by to ukládat i název centra</p>
+    <div class="mb-3">
+        <i class="pi pi-map-marker mr-1"></i>
+        <span class="font-medium">Na Julisce 341</span>
     </div>
-    <div class="card-footer">
-      <button>Zobrazit</button>
+    <div class="flex justify-content-between mb-3">
+      <span class="font-medium">Počet hřišť: {{sport_center.fields.length}}</span>
+      <span class="font-medium">Od 150 Kč / hod</span>
+    </div>
+    <div>
+      <Button class="w-full" label="Zobrazit více"/>
     </div>
   </div>
 </template>
 
 <script>
+import Button from "primevue/button";
+
 export default {
   props: {
     sport_center: Object,
+  },
+  components: {
+    Button
   },
 };
 </script>
 
 <style scoped>
-.card {
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 10px;
-  margin-bottom: 10px;
-  background-color: #f0f0f0;
-}
-
-.card-header {
-  font-size: 1.2rem;
-  font-weight: bold;
-}
-
-.card-body {
-  margin-top: 10px;
-}
-
-.card-footer {
-  margin-top: 10px;
-  text-align: right;
-}
 </style>

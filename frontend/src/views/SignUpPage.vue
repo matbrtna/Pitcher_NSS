@@ -29,6 +29,7 @@
           <InputText v-model="email" placeholder="E-mail"></InputText>
         </IconField>
         <Password v-model="password" toggle-mask placeholder="Heslo" weak-label="Slabé heslo" medium-label="Středně silné heslo" strong-label="Silné heslo"></Password>
+        <Password v-model="repeat_password" toggle-mask placeholder="Heslo znovu"></Password>
         <Button label="Odeslat" @click="registerUser"></Button>
       </div>
     </form>
@@ -58,6 +59,7 @@
         username: "",
         email:"",
         password: "",
+        repeat_password: "",
         role: "player",
         options: [
           {name: "Hráč", role: "player"},
