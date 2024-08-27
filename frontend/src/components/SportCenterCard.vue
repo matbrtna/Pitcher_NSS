@@ -17,7 +17,12 @@
       <span class="font-medium">Od 150 Kč / hod</span>
     </div>
     <div>
-      <Button class="w-full" label="Zobrazit více"/>
+      <RouterLink
+          :to="`/sport-centers/${sport_center.sportCenterId}`"
+          class="w-full"
+      >
+        <Button label="Zobrazit více" class="w-full" />
+      </RouterLink>
     </div>
   </div>
 </template>
