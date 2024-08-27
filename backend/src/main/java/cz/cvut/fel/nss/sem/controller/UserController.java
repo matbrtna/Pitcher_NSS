@@ -1,5 +1,6 @@
 package cz.cvut.fel.nss.sem.controller;
 
+import cz.cvut.fel.nss.sem.DTO.PlayerDTO;
 import cz.cvut.fel.nss.sem.DTO.UserDTO;
 import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
@@ -26,6 +27,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @RestController
@@ -56,8 +59,13 @@ public class UserController {
     @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAuthority('ROLE_OWNER')")
     @CrossOrigin
     @RequestMapping("/auth/profilePage")
-    public ResponseEntity<Boolean> home() {
-        return ResponseEntity.ok(true);
+    public ResponseEntity<UserDTO.Detailed> home(@AuthenticationPrincipal UserDTO.Auth userDetails) {
+        String username = userDetails.getUsername();
+        User user= userRepository.findByUserUsername(username).orElse(null);
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(new UserDTO.Detailed(user));
     }
 
 
@@ -128,6 +136,20 @@ public class UserController {
         Address address = new Address(null, null, null, null);
         Address billingAddress = new Address(null, null, null, null);
 
+        if (username.length()<5 || username.length()>32) {
+            return ResponseEntity.badRequest().body(false);
+        }
+
+        final String EMAIL_REGEX = "^[\\w._%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+        Pattern pattern = Pattern.compile(EMAIL_REGEX);
+
+
+        Matcher matcher = pattern.matcher(email);
+
+        if (!matcher.matches()) {
+            return ResponseEntity.badRequest().body(false);
+        }
+
         Player player = new Player(Long.valueOf(1), null, null, username, password, address, email, null, null, billingAddress);
         player.setPassword(passwordEncoder.encode(player.getPassword()));
         playerRepository.save(player);
@@ -181,17 +203,18 @@ public class UserController {
 
         return ResponseEntity.ok(true);
     }
-
+//   curl -X POST http://localhost:8081/api/users/generateToken -H "Content-Type: application/json" -d '{"username":"admin", "password":"heslo123"}'
+//curl -X GET "http://localhost:8081/users/auth/profilePage" -H "Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTcyNDc1NzgyNCwiZXhwIjoxNzI0NzU5NjI0fQ.NWoj1LrCxpV1iKBvxmrnEiQGTnJDHDJYnLDEI3dHWcY'"
     @CrossOrigin
     @PostMapping("/fill")
     public ResponseEntity<Boolean> fillDB() {
         Address address = new Address("Main Street", "123", "Springfield", "12345");
         Address billingAddress = new Address("Elm Street", "456", "Shelbyville", "54321");
         Player player = new Player(
-                (long) 4,                      // id
+                17L,                      // id
                 "John",                  // firstName
                 "Doe",                   // lastName
-                "peterpan",               // username
+                "admin",               // username
                 passwordEncoder.encode("heslo123"),           // password
                 address,                 // address
                 "john.doe@example.com",  // mailAddress

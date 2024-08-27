@@ -40,6 +40,16 @@ public class SportCenter {
     @JoinColumn(name = "user_id", nullable = false)
     Owner owner;
 
+
+    public Field findField(Long id) {
+        for(Field field : fields) {
+            if (field.getField_id().equals(id)) {
+                return field;
+            }
+        }
+        return null;
+    }
+
     public void addField(Field field) {
         this.fields.add(field);
     }

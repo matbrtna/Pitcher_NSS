@@ -1,10 +1,14 @@
 package cz.cvut.fel.nss.sem.controller;
 
+import cz.cvut.fel.nss.sem.DTO.FieldDTO;
 import cz.cvut.fel.nss.sem.DTO.SportCenterDTO;
+import cz.cvut.fel.nss.sem.DTO.UserDTO;
 import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
+import cz.cvut.fel.nss.sem.entities.users.Admin;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
+import cz.cvut.fel.nss.sem.entities.users.User;
 import cz.cvut.fel.nss.sem.repository.FieldRepository;
 import cz.cvut.fel.nss.sem.repository.SportCenterRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
@@ -13,6 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -55,27 +61,30 @@ public class SportCenterController {
     }
 
 
-
     @CrossOrigin
     @PostMapping()
-    public SportCenter addNewSportCenter(@RequestBody SportCenter sportCenter){
+    public SportCenter addNewSportCenter(@RequestBody SportCenter sportCenter) {
         return sportCenterRepository.save(sportCenter);
     }
 
+
+    @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
     @CrossOrigin
     @PostMapping("/{sport_center_id}/addField")
     public ResponseEntity<Field> addFieldToSportCenter(
             @PathVariable Long sport_center_id,
-//            @RequestParam Long ownerId,
+            @AuthenticationPrincipal UserDTO.Auth userDetails,
             @RequestParam Integer width,
             @RequestParam Integer length) {
 
         SportCenter sportCenter = sportCenterRepository.findById(sport_center_id)
                 .orElseThrow(() -> new ResourceNotFoundException("SportCenter not found"));
 
-//        if(!sportCenter.getOwner().getUser_id().equals(ownerId)){
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-//        }
+        User user = userRepository.findById(Long.valueOf(userDetails.getId())).get();
+
+        if (user.getClass()!=Owner.class && user.getClass()!=Admin.class) {
+            return ResponseEntity.badRequest().build();
+        }
 
         Field newField = Field.builder()
                 .width(width)
@@ -89,29 +98,39 @@ public class SportCenterController {
         return ResponseEntity.ok(savedField);
     }
 
+
+    @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
     @CrossOrigin
     @DeleteMapping("/{sport_center_id}/removeField/{field_id}")
     public ResponseEntity<Void> removeFieldFromSportCenter(
             @PathVariable Long sport_center_id,
-            @PathVariable Long field_id
-//            @RequestParam Long ownerId
-           ) {
+            @PathVariable Long field_id,
+            @AuthenticationPrincipal UserDTO.Auth userDetails
+    ) {
 
         SportCenter sportCenter = sportCenterRepository.findById(sport_center_id)
                 .orElseThrow(() -> new ResourceNotFoundException("SportCenter not found"));
 
-//        if(!sportCenter.getOwner().getUser_id().equals(ownerId)){
-//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-//        }
 
-        boolean removed = sportCenter.getFields().removeIf(field -> field.getField_id().equals(field_id));
+        User user = userRepository.findById(Long.valueOf(userDetails.getId())).get();
 
-        if(!removed){
-            return ResponseEntity.notFound().build();
+
+        if (user.getClass()==Owner.class){
+            Owner owner = (Owner) user;
+            if(sportCenter.getOwner().equals(owner)){
+                sportCenter.getFields().removeIf(field -> field.getField_id().equals(field_id));
+                sportCenterRepository.save(sportCenter);
+                return ResponseEntity.ok().build();
+            }else{
+                sportCenterRepository.save(sportCenter);
+                return ResponseEntity.badRequest().build();
+            }
+        } else {
+            sportCenter.getFields().removeIf(field -> field.getField_id().equals(field_id));
+            sportCenterRepository.save(sportCenter);
+            return ResponseEntity.ok().build();
         }
 
-        sportCenterRepository.save(sportCenter);
-        return ResponseEntity.noContent().build();
     }
 
     @Cacheable(value = "sportCenters", key = "#sport_center_id")
@@ -120,13 +139,26 @@ public class SportCenterController {
     public ResponseEntity<SportCenterDTO.Detailed> getSportCenter(@PathVariable Long sport_center_id) {
         return ResponseEntity.ok(
                 new SportCenterDTO.Detailed(
-                        sportCenterRepository.findBySportCenterId(sport_center_id)
+                        sportCenterRepository.findBySportCenterId(sport_center_id).get()
                 ));
     }
 
     @CrossOrigin
+    @GetMapping("/{sport_center_id}/{field_id}")
+    public ResponseEntity<FieldDTO.Basic> getFieldFromSportCenter(@PathVariable Long sport_center_id, @PathVariable Long field_id) {
+        SportCenter sportCenter=sportCenterRepository.findBySportCenterId(sport_center_id).get();
+        Field field=sportCenter.findField(field_id);
+        if (field!=null) {
+            return ResponseEntity.ok(new FieldDTO.Basic(field));
+        }else{
+            return ResponseEntity.notFound().build();
+        }
+
+    }
+
+    @CrossOrigin
     @PostMapping("/fill")
-    public ResponseEntity<Boolean> fillField(){
+    public ResponseEntity<Boolean> fillField() {
         for (int i = 1; i < 40; i++) {
             Owner owner1 = Owner.builder()
                     .firstName("Jane")
@@ -166,7 +198,7 @@ public class SportCenterController {
             fieldRepository.save(field2);
             fieldRepository.save(field3);
         }
-                return ResponseEntity.ok(true);
+        return ResponseEntity.ok(true);
 
     }
 }
