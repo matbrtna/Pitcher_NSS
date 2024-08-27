@@ -3,8 +3,9 @@ import axios from 'axios'
 const USERS_API_BASE_URL = 'http://localhost:8081/api/users'
 
 class UserService{
-    login(){
-        return axios.get(USERS_API_BASE_URL)
+    login(user){
+        const url = `${USERS_API_BASE_URL}/user-login`;
+        return axios.post(url, user)
     }
 
     registerOwner(owner){
@@ -17,9 +18,9 @@ class UserService{
         return axios.post(url, player)
     }
 
-    generateJWTToken(){
+    generateJWTToken(user){
         const url = `${USERS_API_BASE_URL}/generate-token`;
-        return axios.post(url)
+        return axios.post(url, user)
     }
 }
 
