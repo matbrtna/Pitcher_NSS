@@ -261,7 +261,7 @@ public class UserController {
 
     @CrossOrigin
     @PostMapping("/generate-token")
-    public UserDTO.Authorized authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
+    public String authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
         User userPre = userRepository.findByUserUsername(authRequest.getUsername()).get();
 //            log.info("jedeme generateToken");
         log.info("authorities: {}", userPre.getAuthorities().toString());
@@ -273,9 +273,8 @@ public class UserController {
             if (auth.isAuthenticated()) {
 //                User user = (User) auth.getPrincipal(); // získání autentizovaného uživatele
                 UserDTO.Auth userDetails = new UserDTO.Auth(userPre); // vytvoření instance Auth s autoritami
-                String token= jwtService.generateToken(userDetails.getUsername(), userDetails.getId()); // token může obsahovat username
-                UserDTO.Authorized user = new UserDTO.Authorized(userPre, token);
-                return user;
+                return jwtService.generateToken(userDetails.getUsername(), userDetails.getId()); // token může obsahovat username
+
             } else {
                 throw new UsernameNotFoundException("Invalid user request!");
             }

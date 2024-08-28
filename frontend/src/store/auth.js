@@ -1,5 +1,5 @@
-import jwtDecode from 'jwt-decode';
 import UserService from "@/services/UserService";
+import {jwtDecode} from "jwt-decode";
 
 const state = {
     token: localStorage.getItem('token') || '',
@@ -20,16 +20,7 @@ const actions = {
             const response = await UserService.generateJWTToken(user);
             console.log("Server response:", response);
 
-            const token = response.data; // Přístup k tokenu přímo z data
-
-            // Přidání logování pro kontrolu tokenu
-            console.log("Received token:", token);
-
-            // Ověření, že token je definovaný a je typu string
-            if (typeof token !== 'string' || !token) {
-                throw new Error("Invalid token: Token is not a valid string.");
-            }
-
+            const token = response.data.token;
             const decoded = jwtDecode(token); // Decode the JWT token
 
             const userData = {
@@ -43,7 +34,6 @@ const actions = {
 
             commit('auth_success', { token, user: userData });
         } catch (error) {
-            console.error("Login failed:", error);
             commit('auth_error');
             localStorage.removeItem('token');
             localStorage.removeItem('user');
