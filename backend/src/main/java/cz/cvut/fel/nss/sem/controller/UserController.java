@@ -13,6 +13,7 @@ import cz.cvut.fel.nss.sem.repository.UserRepository;
 import cz.cvut.fel.nss.sem.utilities.AuthRequest;
 import cz.cvut.fel.nss.sem.utilities.JwtService;
 import lombok.extern.slf4j.Slf4j;
+import netscape.javascript.JSObject;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -260,7 +261,7 @@ public class UserController {
 
     @CrossOrigin
     @PostMapping("/generate-token")
-    public String authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
+    public UserDTO.Authorized authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
         User userPre = userRepository.findByUserUsername(authRequest.getUsername()).get();
 //            log.info("jedeme generateToken");
         log.info("authorities: {}", userPre.getAuthorities().toString());
@@ -272,7 +273,9 @@ public class UserController {
             if (auth.isAuthenticated()) {
 //                User user = (User) auth.getPrincipal(); // získání autentizovaného uživatele
                 UserDTO.Auth userDetails = new UserDTO.Auth(userPre); // vytvoření instance Auth s autoritami
-                return jwtService.generateToken(userDetails.getUsername()); // token může obsahovat username
+                String token= jwtService.generateToken(userDetails.getUsername()); // token může obsahovat username
+                UserDTO.Authorized user = new UserDTO.Authorized(userPre, token);
+                return user;
             } else {
                 throw new UsernameNotFoundException("Invalid user request!");
             }
