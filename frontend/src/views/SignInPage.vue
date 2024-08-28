@@ -1,6 +1,6 @@
 <template>
   <div class="login-wrapper">
-    <form>
+    <form @submit.prevent="submitForm">
       <div class="p-card form-group flex justify-center">
         <h1>Přihlášení</h1>
         <button class="gsi-material-button">
@@ -29,26 +29,26 @@
           <InputText v-model="username" placeholder="Uživatelské jméno"></InputText>
         </IconField>
         <Password v-model="password" toggle-mask placeholder="Heslo"></Password>
-        <Button label="Odeslat" @click="loginUser"></Button>
+        <Button label="Odeslat" type="submit"/>
       </div>
     </form>
   </div>
 </template>
 
 <script>
-import Password from "primevue/password";
+import { mapActions } from 'vuex';
 import IconField from "primevue/iconfield";
 import InputIcon from "primevue/inputicon";
-import InputText from "primevue/inputtext";
 import Button from "primevue/button";
-import UserService from "@/services/UserService";
+import InputText from "primevue/inputtext";
+import Password from "primevue/password";
 
 export default {
   components: {
+    InputText,
     Password,
     IconField,
     InputIcon,
-    InputText,
     Button
   },
   data() {
@@ -58,22 +58,22 @@ export default {
     }
   },
   methods: {
-    loginUser() {
-      alert("Login clicked");
+    ...mapActions(['loginUser']),
+    async submitForm(event) {
+      event.preventDefault(); // Prevence defaultní akce formuláře
       const user = {
         username: this.username,
         password: this.password
       };
-
-      UserService.generateJWTToken(user)
-          .then((response) => {
-            console.log("User logged-in successfully! Token:", response);
-          })
-          .catch((error) => {
-            console.error("Error logging-in player:", error);
-          })
+      try {
+        await this.loginUser(user);
+        console.log("User logged in successfully!");
+        await this.$router.push({ name: 'Home' });
+      } catch (error) {
+        console.error("Login failed:", error);
+      }
     }
-  },
+  }
 };
 </script>
 
