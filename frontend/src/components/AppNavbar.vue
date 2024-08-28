@@ -39,18 +39,20 @@
 </template>
 
 <script setup>
-import {inject} from 'vue';
+import { computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { useStore } from 'vuex';
 import Button from 'primevue/button';
 
 // Inicializace routeru
 const router = useRouter();
+const store = useStore();
 
 // Reaktivní proměnné
-const loggedIn = inject('loggedIn');
-const userId = inject('userId');
-const userName = inject('userName');
-const userRole = inject('userRole');
+const loggedIn = computed(() => store.getters['auth/isAuthenticated']);
+const userId = computed(() => store.getters['auth/getUser']?.id);
+const userName = computed(() => store.getters['auth/getUser']?.username);
+const userRole = computed(() => store.getters['auth/getUser']?.role);
 const userProfileImage = require('@/assets/logo.png');
 
 // Funkce pro přihlášení
@@ -65,15 +67,11 @@ const register = () => {
 
 // Funkce pro odhlášení
 const logout = () => {
-  // Vymazat autentizační data (tokeny, uživatelská data)
-  // localStorage.removeItem('authToken');
-  // sessionStorage.removeItem('authToken');
-
-  // Nastavit stav přihlášení na false (to by mělo být řízeno nějakým state managementem)
-  loggedIn.value = false;
-
-  // Přesměrovat na domovskou stránku
-  router.push('/');
+  store.dispatch('auth/logoutUser').then(() => {
+    router.push('/');
+  }).catch((error) => {
+    console.error("Logout failed:", error)
+  });
 };
 </script>
 
