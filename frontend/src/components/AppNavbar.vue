@@ -17,7 +17,7 @@
     </ul>
     <ul class="list-none p-0 m-0 flex select-none flex-column lg:flex-row border-top-1 surface-border lg:border-top-none align-items-center">
       <li v-if="loggedIn" class="border-top-1 surface-border lg:border-top-none mr-2">
-        <router-link :to="`/profile/${userId}`" class="flex px-6 p-3 h-full lg:px-3 lg:py-2 align-items-center text-600 font-medium cursor-pointer p-ripple no-underline">
+        <router-link :to="profileUrl" class="flex px-6 p-3 h-full lg:px-3 lg:py-2 align-items-center text-600 font-medium cursor-pointer p-ripple no-underline">
           <div class="block">
             <div class="text-900 font-medium">{{userName}}</div>
             <div class="text-600 font-medium text-sm text-right">{{userRole}}</div>
@@ -83,6 +83,16 @@ const logout = () => {
     console.error("Logout failed:", error);
   });
 };
+
+const profileUrl = computed(() => {
+  // Ensure userId is available and not undefined
+  if (userId.value) {
+    return `/profile/player/${userId.value}`;
+  } else {
+    return '#'; // Default fallback if userId is not available
+  }
+});
+
 </script>
 
 <style scoped>

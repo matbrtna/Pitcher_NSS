@@ -6,6 +6,7 @@ import AddField from "../views/AddField.vue";
 import SignUpPage from "@/views/SignUpPage.vue";
 import SignInPage from "@/views/SignInPage.vue";
 import SportCenterDetail from "@/views/SportCenterDetail.vue";
+import PlayerDetail from "@/views/PlayerDetail.vue";
 
 const routes = [
     {
@@ -36,11 +37,18 @@ const routes = [
     },
     {
         path: "/sign-up",
+        name: 'SignUp',
         component: SignUpPage
     },
     {
         path: "/sign-in",
+        name: 'SignIn',
         component: SignInPage
+    },
+    {
+        path: "/profile/player/:id",
+        name: 'PlayerDetail',
+        component: PlayerDetail
     }
 ];
 
