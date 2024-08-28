@@ -41,13 +41,14 @@ public class UserDTO {
     @Getter
     @Setter
     public static class Auth {
-        private int id;
+        private Long id;
         private String username;
         private String email;
         private String password;
         private Collection<CustomGrantedAuthority> authorities;
 
         public Auth(User user) {
+            this.id = user.getUser_id();
             this.username = user.getUsername();
             this.email = user.getMailAddress();
             this.password = user.getPassword();

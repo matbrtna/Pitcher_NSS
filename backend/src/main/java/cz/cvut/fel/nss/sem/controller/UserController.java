@@ -273,7 +273,7 @@ public class UserController {
             if (auth.isAuthenticated()) {
 //                User user = (User) auth.getPrincipal(); // získání autentizovaného uživatele
                 UserDTO.Auth userDetails = new UserDTO.Auth(userPre); // vytvoření instance Auth s autoritami
-                String token= jwtService.generateToken(userDetails.getUsername()); // token může obsahovat username
+                String token= jwtService.generateToken(userDetails.getUsername(), userDetails.getId()); // token může obsahovat username
                 UserDTO.Authorized user = new UserDTO.Authorized(userPre, token);
                 return user;
             } else {
