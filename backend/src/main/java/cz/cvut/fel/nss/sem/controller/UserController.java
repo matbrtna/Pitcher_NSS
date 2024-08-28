@@ -1,6 +1,5 @@
 package cz.cvut.fel.nss.sem.controller;
 
-import cz.cvut.fel.nss.sem.DTO.PlayerDTO;
 import cz.cvut.fel.nss.sem.DTO.UserDTO;
 import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
@@ -11,23 +10,17 @@ import cz.cvut.fel.nss.sem.repository.OwnerRepository;
 import cz.cvut.fel.nss.sem.repository.PlayerRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
 import cz.cvut.fel.nss.sem.utilities.AuthRequest;
-import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
 import cz.cvut.fel.nss.sem.utilities.JwtService;
 import lombok.extern.slf4j.Slf4j;
-import netscape.javascript.JSObject;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -40,13 +33,8 @@ import java.util.stream.Collectors;
 @Slf4j
 public class UserController {
 
-    //    @Autowired
-//    private PasswordEncoder passwordEncoder;
     @Autowired
     private JwtService jwtService;
-
-    @Autowired
-    private AuthenticationManager authenticationManager;
 
     @Autowired
     private UserRepository userRepository;
@@ -65,7 +53,7 @@ public class UserController {
     @RequestMapping("/auth/profilePage")
     public ResponseEntity<UserDTO.Detailed> home(@AuthenticationPrincipal UserDTO.Auth userDetails) {
         String username = userDetails.getUsername();
-        User user= userRepository.findByUserUsername(username).orElse(null);
+        User user = userRepository.findByUserUsername(username).orElse(null);
         if (user == null) {
             return ResponseEntity.notFound().build();
         }
@@ -78,7 +66,7 @@ public class UserController {
     @RequestMapping("/auth/reservationCalendar")
     public ResponseEntity<ReservationCalendar> showCalendar(@AuthenticationPrincipal UserDTO.Auth userDetails) {
         String username = userDetails.getUsername();
-        Player player= playerRepository.findByPlayerUsername(username);
+        Player player = playerRepository.findByPlayerUsername(username);
         // Zde můžete pracovat s username, například pro logiku zobrazení kalendáře
 
         return ResponseEntity.ok(player.getReservationCalendar());
@@ -111,7 +99,6 @@ public class UserController {
     public ResponseEntity<List<UserDTO.Basic>> fetchUsers() {
         // Získání seznamu rezervací z repository
         List<User> users = userRepository.findAll();
-        ;
 
         // Převedení seznamu rezervací na seznam DTO
         List<UserDTO.Basic> ret = users.stream()
@@ -120,6 +107,7 @@ public class UserController {
         return ResponseEntity.ok(ret);
     }
 
+
     @CrossOrigin
     @PostMapping("/player-registration")
     public ResponseEntity<Boolean> registerPlayer(@RequestBody Map<String, String> requestData) {
@@ -127,90 +115,59 @@ public class UserController {
         String password = requestData.get("password");
         String email = requestData.get("email");
 
-        Optional<User> collidingUser = userRepository.findByUserUsername(username);
-        if (collidingUser.isPresent()) {
-            throw new IllegalArgumentException("User with this username already exists");
-        }
+        checkCollidingUser(username);
+        checkCollidingPlayerEmail(email);
+        checkUserDetailsRegex(username, email);
 
-
-        Player collidingPlayer = playerRepository.findByPlayerEmail(email);
-        if (collidingPlayer != null) {
-            throw new IllegalArgumentException("Player with this email already exists");
-        }
-
-
-        Address address = new Address(null, null, null, null);
-        Address billingAddress = new Address(null, null, null, null);
-
-        if (username.length()<5 || username.length()>32) {
-            return ResponseEntity.badRequest().body(false);
-        }
-
-        final String EMAIL_REGEX = "^[\\w._%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
-        Pattern pattern = Pattern.compile(EMAIL_REGEX);
-
-
-        Matcher matcher = pattern.matcher(email);
-
-        if (!matcher.matches()) {
-            return ResponseEntity.badRequest().body(false);
-        }
-
-        Player player = new Player(Long.valueOf(1), null, null, username, password, address, email, null, null, billingAddress);
-        player.setPassword(passwordEncoder.encode(player.getPassword()));
+        Player player = new Player(1L, null, null, username, passwordEncoder.encode(password), null, email, null, null, null);
         playerRepository.save(player);
-
-        return ResponseEntity.ok(true);
-    }
-
-
-    @CrossOrigin
-    @PostMapping("/user-login")
-    public ResponseEntity<Boolean> userLogin(@RequestParam String username, @RequestParam String password) {
-
-        User user = userRepository.findByUserUsername(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User with this username was not found"));
-
-        if (!passwordEncoder.matches(password, user.getPassword())) {
-            return ResponseEntity.ok(false);
-        }
         return ResponseEntity.ok(true);
     }
 
 
     @CrossOrigin
     @PostMapping("/owner-registration")
-    public ResponseEntity<Boolean> registerOwner(@RequestParam String username, @RequestParam String password,
-                                                 @RequestParam String email, @RequestParam String firstName,
-                                                 @RequestParam String lastName, @RequestParam String phoneNumber,
-                                                 @RequestParam String city, @RequestParam String street,
-                                                 @RequestParam String postalCode, @RequestParam String houseNumber,
-                                                 @RequestParam String phoneCode, @RequestParam String billingCity,
-                                                 @RequestParam String billingStreet, @RequestParam String billingPostalCode,
-                                                 @RequestParam String billingHouseNumber) {
+    public ResponseEntity<Boolean> registerOwner(@RequestBody Map<String, String> requestData) {
+        String username = requestData.get("username");
+        String password = requestData.get("password");
+        String email = requestData.get("email");
 
-        Optional<User> collidingUser = userRepository.findByUserUsername(username);
-        if (collidingUser.isPresent()) {
-            throw new IllegalArgumentException("User with this username already exists");
-        }
+        checkCollidingUser(username);
+        checkCollidingOwnerEmail(email);
+        checkUserDetailsRegex(username, email);
 
-        Owner collidingOwner = ownerRepository.findByOwnerEmail(email);
-        if (collidingOwner != null) {
-            throw new IllegalArgumentException("Owner with this email already exists");
-        }
-
-        Address address = new Address(city, street, houseNumber, postalCode);
-        Address billingAddress = new Address(billingCity, billingStreet, billingHouseNumber, billingPostalCode);
-        Owner owner = new Owner(Long.valueOf(1), firstName, lastName, username, passwordEncoder.encode(password), address, email, phoneNumber, phoneCode, billingAddress);
-
-
-//        owner.setPassword(passwordEncoder.encode(owner.getPassword()));
+        Owner owner = new Owner(1L, null, null, username, passwordEncoder.encode(password), null, email, null, null, null);
         ownerRepository.save(owner);
 
         return ResponseEntity.ok(true);
     }
-//   curl -X POST http://localhost:8081/api/users/generateToken -H "Content-Type: application/json" -d '{"username":"admin", "password":"heslo123"}'
+
+    //   curl -X POST http://localhost:8081/api/users/generateToken -H "Content-Type: application/json" -d '{"username":"admin", "password":"heslo123"}'
 //curl -X GET "http://localhost:8081/users/auth/profilePage" -H "Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTcyNDc1NzgyNCwiZXhwIjoxNzI0NzU5NjI0fQ.NWoj1LrCxpV1iKBvxmrnEiQGTnJDHDJYnLDEI3dHWcY'"
+
+    @CrossOrigin
+    @PostMapping("/generate-token")
+    public String authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
+        User userPre = userRepository.findByUserUsername(authRequest.getUsername()).get();
+//            log.info("jedeme generateToken");
+        log.info("authorities: {}", userPre.getAuthorities().toString());
+        if (passwordEncoder.matches(authRequest.getPassword(), userPre.getPassword())) {
+            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword(), userPre.getAuthorities());
+
+            log.info(auth.toString());
+
+            if (auth.isAuthenticated()) {
+                UserDTO.Auth userDetails = new UserDTO.Auth(userPre); // vytvoření instance Auth s autoritami
+                return jwtService.generateToken(userDetails.getUsername(), userDetails.getId(), userDetails.getAuthorities()); // token může obsahovat username
+            } else {
+                throw new UsernameNotFoundException("Invalid user request!");
+            }
+        } else {
+            throw new IllegalArgumentException("Wrong password");
+        }
+
+    }
+
     @CrossOrigin
     @PostMapping("/fill")
     public ResponseEntity<Boolean> fillDB() {
@@ -261,42 +218,39 @@ public class UserController {
         return ResponseEntity.ok(true);
     }
 
-    @CrossOrigin
-    @PostMapping("/generate-token")
-    public String authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
-        User userPre = userRepository.findByUserUsername(authRequest.getUsername()).get();
-//            log.info("jedeme generateToken");
-        log.info("authorities: {}", userPre.getAuthorities().toString());
-        if (passwordEncoder.matches(authRequest.getPassword(), userPre.getPassword())) {
-            UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(authRequest.getUsername(), authRequest.getPassword(), userPre.getAuthorities());
-
-            log.info(auth.toString());
-
-            if (auth.isAuthenticated()) {
-//                User user = (User) auth.getPrincipal(); // získání autentizovaného uživatele
-                UserDTO.Auth userDetails = new UserDTO.Auth(userPre); // vytvoření instance Auth s autoritami
-                return jwtService.generateToken(userDetails.getUsername(), userDetails.getId(), userDetails.getAuthorities()); // token může obsahovat username
-
-            } else {
-                throw new UsernameNotFoundException("Invalid user request!");
-            }
-        } else {
-            throw new IllegalArgumentException("Wrong password");
+    void checkCollidingUser(String username) throws IllegalArgumentException {
+        Optional<User> collidingUser = userRepository.findByUserUsername(username);
+        if (collidingUser.isPresent()) {
+            throw new IllegalArgumentException("User with this username already exists");
         }
-
     }
 
+    void checkCollidingOwnerEmail(String email) throws IllegalArgumentException {
+        Owner collidingOwner = ownerRepository.findByOwnerEmail(email);
+        if (collidingOwner != null) {
+            throw new IllegalArgumentException("Owner with this email already exists");
+        }
+    }
 
-//    @PostMapping("/register")
-//    public ResponseEntity<?> register(@RequestBody UserRegistrationRequestDto registrationRequest){
-//        if(userRepository.existsByUsername(registrationRequest.getUsername())){
-//            return ResponseEntity.badRequest().body(new MessageResponse("Error: Username is already taken"));
-//        }
-//    }
-//
-//    public User createUser(UserRegistrationRequestDto registrationRequest, UserRole role){
-//        User newUser = new User();
-//        newUser.setFirstName(registrationRequest.getFirstName());
-//
-//    }
+    void checkCollidingPlayerEmail(String email) throws IllegalArgumentException {
+        Player collidingPlayer = playerRepository.findByPlayerEmail(email);
+        if (collidingPlayer != null) {
+            throw new IllegalArgumentException("Player with this email already exists");
+        }
+    }
+
+    void checkUserDetailsRegex(String username, String email) throws IllegalArgumentException {
+        if (username.length() < 5 || username.length() > 32) {
+            throw new IllegalArgumentException("Username is shorter than 5 or longer than 32 characters");
+        }
+
+        final String EMAIL_REGEX = "^[\\w._%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+        Pattern pattern = Pattern.compile(EMAIL_REGEX);
+
+        Matcher matcher = pattern.matcher(email);
+        if (!matcher.matches()) {
+            throw new IllegalArgumentException("Email is in the wrong format");
+        }
+    }
+
 }

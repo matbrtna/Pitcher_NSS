@@ -76,7 +76,7 @@ export default {
   },
   methods: {
     redirectToGoogle() {
-      window.location.href = "http://localhost:8081/oauth/authorization/google";
+      window.location.href = "http://localhost:8081/oauth2/authorization/google";
     },
     async registerUser() {
       const user = {
