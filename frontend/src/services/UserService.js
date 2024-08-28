@@ -18,13 +18,14 @@ class UserService{
         return axios.post(url, player)
     }
 
-    generateJWTToken(user){
-        const url = `${USERS_API_BASE_URL}/generate-token`;
-        return axios.post(url, user, {
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        });
+    async generateJWTToken(user) {
+        try {
+            const response = await axios.post(`${USERS_API_BASE_URL}/generate-token`, user);
+            return response;
+        } catch (error) {
+            console.error("Error in generateJWTToken:", error);
+            throw error;
+        }
     }
 }
 

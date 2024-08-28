@@ -39,21 +39,31 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
-import { useStore } from 'vuex';
 import Button from 'primevue/button';
+import {useAuthStore} from "@/store/auth";
 
 // Inicializace routeru
 const router = useRouter();
-const store = useStore();
+const authStore = useAuthStore(); // Create Pinia store instance
 
-// Reaktivní proměnné
-const loggedIn = computed(() => store.getters['auth/isAuthenticated']);
-const userId = computed(() => store.getters['auth/getUser']?.id);
-const userName = computed(() => store.getters['auth/getUser']?.username);
-const userRole = computed(() => store.getters['auth/getUser']?.role);
+const loggedIn = computed(() => authStore.isAuthenticated);
+const userName = computed(() => authStore.getUser?.username);
+const userId = computed(() => authStore.getUser?.id)
 const userProfileImage = require('@/assets/logo.png');
+// Reaktivní proměnné
+
+// const userRole = computed(() => store.getters['auth/getUser']?.role);
+
+
+console.log('loggedIn:', loggedIn.value);
+console.log('userId:', userId.value);
+console.log('userName:', userName.value);
+
+watch(loggedIn, (newVal) => {
+  console.log('Logged In status changed:', newVal);
+});
 
 // Funkce pro přihlášení
 const login = () => {
@@ -67,10 +77,10 @@ const register = () => {
 
 // Funkce pro odhlášení
 const logout = () => {
-  store.dispatch('auth/logoutUser').then(() => {
+  authStore.logoutUser().then(() => {
     router.push('/');
-  }).catch((error) => {
-    console.error("Logout failed:", error)
+  }).catch(error => {
+    console.error("Logout failed:", error);
   });
 };
 </script>

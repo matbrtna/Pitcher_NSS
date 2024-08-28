@@ -36,7 +36,9 @@
 </template>
 
 <script>
-import { mapActions } from 'vuex';
+import { ref } from 'vue'; // Import ref from Vue
+import { useRouter } from 'vue-router'; // Import useRouter from vue-router
+import { useAuthStore } from '@/store/auth'; // Import Pinia store
 import IconField from "primevue/iconfield";
 import InputIcon from "primevue/inputicon";
 import Button from "primevue/button";
@@ -51,28 +53,29 @@ export default {
     InputIcon,
     Button
   },
-  data() {
-    return {
-      username: "",
-      password: ""
-    }
-  },
-  methods: {
-    ...mapActions(['loginUser']),
-    async submitForm(event) {
-      event.preventDefault(); // Prevence defaultní akce formuláře
+  setup() {
+    const authStore = useAuthStore(); // Access Pinia store
+    const router = useRouter(); // Access Vue Router
+
+    // Reactive variables for username and password
+    const username = ref('');
+    const password = ref('');
+
+    const submitForm = async () => {
       const user = {
-        username: this.username,
-        password: this.password
+        username: username.value,
+        password: password.value
       };
       try {
-        await this.loginUser(user);
+        await authStore.loginUser(user);
         console.log("User logged in successfully!");
-        await this.$router.push({ name: 'Home' });
+        await router.push({ name: 'Home' });
       } catch (error) {
         console.error("Login failed:", error);
       }
-    }
+    };
+
+    return { username, password, submitForm };
   }
 };
 </script>

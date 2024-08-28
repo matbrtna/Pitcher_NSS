@@ -8,7 +8,7 @@ RUN npm install
 
 RUN npm install @vue/cli
 
-RUN npm install primevue primeicons vue-router axios primeflex vuex jwt-decode
+RUN npm install primevue primeicons vue-router axios primeflex pinia jwt-decode
 
 RUN npm install -D sass-loader sass
 
