@@ -11,6 +11,7 @@ import cz.cvut.fel.nss.sem.repository.OwnerRepository;
 import cz.cvut.fel.nss.sem.repository.PlayerRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
 import cz.cvut.fel.nss.sem.utilities.AuthRequest;
+import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
 import cz.cvut.fel.nss.sem.utilities.JwtService;
 import lombok.extern.slf4j.Slf4j;
 import netscape.javascript.JSObject;
@@ -26,6 +27,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -273,7 +275,7 @@ public class UserController {
             if (auth.isAuthenticated()) {
 //                User user = (User) auth.getPrincipal(); // získání autentizovaného uživatele
                 UserDTO.Auth userDetails = new UserDTO.Auth(userPre); // vytvoření instance Auth s autoritami
-                return jwtService.generateToken(userDetails.getUsername(), userDetails.getId()); // token může obsahovat username
+                return jwtService.generateToken(userDetails.getUsername(), userDetails.getId(), userDetails.getAuthorities()); // token může obsahovat username
 
             } else {
                 throw new UsernameNotFoundException("Invalid user request!");
