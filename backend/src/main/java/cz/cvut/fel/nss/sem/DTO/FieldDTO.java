@@ -30,11 +30,13 @@ public class FieldDTO {
         private Long fieldId;
         private Integer width;
         private Integer length;
+        private Integer hourRate;
 
         public Basic(Field field) {
             this.fieldId = field.getField_id();
             this.width = field.getWidth();
             this.length = field.getLength();
+            this.hourRate = field.getHourRate();
         }
     }
 
@@ -45,17 +47,19 @@ public class FieldDTO {
         private Long fieldId;
         private Integer width;
         private Integer length;
-        private List<RatingDTO> ratings;
+        private Integer hourRate;
+//        private List<RatingDTO> ratings;
         private ReservationCalendarDTO reservationCalendar;
 
         public Detailed(Field field) {
             this.fieldId = field.getField_id();
             this.width = field.getWidth();
             this.length = field.getLength();
-            this.ratings = field.getRatings().stream()
-                    .map(RatingDTO::new)
-                    .collect(Collectors.toList());
+//            this.ratings = field.getRatings().stream()
+//                    .map(RatingDTO::new)
+//                    .collect(Collectors.toList());
             this.reservationCalendar = new ReservationCalendarDTO(field.getReservationCalendar());
+            this.hourRate = field.getHourRate();
         }
     }
 }

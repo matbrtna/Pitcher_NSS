@@ -3,6 +3,7 @@ package cz.cvut.fel.nss.sem.controller;
 import cz.cvut.fel.nss.sem.DTO.ReservationDTO;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
+import cz.cvut.fel.nss.sem.entities.payments.Payment;
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.filters.*;
@@ -32,7 +33,7 @@ import java.util.stream.Collectors;
 //@CrossOrigin(allowCredentials = "true")
 @EnableCaching
 @RestController
-@RequestMapping("/reservations")
+@RequestMapping("api/reservations")
 public class ReservationController {
     private static final Logger logger = LoggerFactory.getLogger(ReservationController.class);
 
@@ -77,10 +78,21 @@ public class ReservationController {
     }
 
 
+    private Reservation generateReservationFromInput(ReservationDTO.Creating input){
+        return new Reservation(
+                playerRepository.findByPlayerId(input.getPlayer_id()),
+                fieldRepository.findByFieldId(input.getField_id()),
+                new Payment(),
+                input.getStartDateHour(),
+                input.getEndDateHour()
+        );
+
+    }
+
     @PreAuthorize("hasAuthority('ROLE_PLAYER')")
     @CrossOrigin
     @PostMapping("/check-availability")
-    public ResponseEntity<String> checkReservationAvailability(@RequestBody Reservation reservation) throws Exception {
+    public ResponseEntity<String> checkReservationAvailability(@RequestBody ReservationDTO.Creating input) throws Exception {
 
 //        if(reservation.getPayment() != null){
 //            throw new Exception("Payment cant be added when checking avaibility.");
@@ -94,6 +106,8 @@ public class ReservationController {
                 new AvailabilityFilter(reservationRepository)
         );
 
+        Reservation reservation = generateReservationFromInput(input);
+
         Pipe<Reservation> pipe = new Pipe<>(filters, reservation);
 
         logger.info("Executing filters");
@@ -106,22 +120,15 @@ public class ReservationController {
     @PreAuthorize("hasAuthority('ROLE_PLAYER')")
     @CrossOrigin
     @PostMapping("/confirm-reservation")
-    public ResponseEntity<ReservationDTO.Basic> confirmReservation(@RequestBody Reservation reservation) throws Exception {
+    public ResponseEntity<ReservationDTO.Basic> confirmReservation(@RequestBody ReservationDTO.Creating input) throws Exception {
 
-        checkReservationAvailability(reservation);
-
-        // Načtení hráče podle ID
-        Player player = playerRepository.findByPlayerId(reservation.getReservatingPlayer().getUser_id());
-        reservation.setReservatingPlayer(player);
-
-        // Načtení pole podle ID
-        Field field = fieldRepository.findByFieldId(reservation.getReservatedField().getField_id());
-        reservation.setReservatedField(field);
+        checkReservationAvailability(input);
+        Reservation reservation = generateReservationFromInput(input);
 
         PaymentFilter paymentFilter = new PaymentFilter(playerRepository);
         paymentFilter.execute(reservation);
 
-        player.addReservation(reservation);
+        reservation.getReservatingPlayer().addReservation(reservation);
         reservation.getReservatedField().addReservation(reservation);
 
         Reservation savedReservation = reservationRepository.save(reservation); // Uložení rezervace

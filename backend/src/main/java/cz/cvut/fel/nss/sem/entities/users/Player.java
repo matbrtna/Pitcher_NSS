@@ -65,7 +65,7 @@ public class Player extends User {
     @Override
     public Collection<CustomGrantedAuthority> getAuthorities() {
         List<CustomGrantedAuthority> authorities = new ArrayList<>();
-        authorities.add(new CustomGrantedAuthority("ROLE_PAYER"));
+        authorities.add(new CustomGrantedAuthority("ROLE_PLAYER"));
         return authorities;
     }
 }

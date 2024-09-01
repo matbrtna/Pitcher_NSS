@@ -25,25 +25,33 @@ public class SecurityConfig {
     @Autowired
     private JwtAuthFilter authFilter;
 
+    final String frontendUrl = "http://localhost:8080";
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/users/generate-token", "/api/users/player-registration","/api/users/fill", "/api/users/owner-registration", "/api/sport-centers/*",  "/api/sport-centers", "/api/users/*").permitAll()
+                        .requestMatchers("/api/users/generate-token", "/api/users/player-registration", "/api/users/fill", "/api/users/owner-registration", "/api/users/*", "/oauth2/authorization/google", "/api/fields/getReservations/*", "/api/sport-centers/*",  "/api/sport-centers").permitAll()
                         .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                        .loginPage(frontendUrl + "/sign-in") // Nastavení přihlašovací stránky na /sign-in
+                        .permitAll()
                 )
                 .addFilterBefore(authFilter, UsernamePasswordAuthenticationFilter.class)
                 .oauth2Login(oauth2 -> oauth2
+                        .loginPage(frontendUrl + "/sign-in") // Používáme stejnou stránku pro přihlášení pomocí OAuth2
                         .userInfoEndpoint(userInfo -> userInfo
-                                .userService(oauth2UserService()) // Použijeme userService pro OAuth2
+                                .userService(oauth2UserService())
                         )
-                        .defaultSuccessUrl("http://localhost:8080/") // Nastavte zde cíl, kam chcete přesměrovat
-                        .failureUrl("http://localhost:8080/error")
+                        .defaultSuccessUrl(frontendUrl) // Nastavení úspěšného přihlášení
+                        .failureUrl(frontendUrl + "/error")
                 );
 
         return http.build();
     }
+
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -54,6 +62,7 @@ public class SecurityConfig {
     public OAuth2UserService<OAuth2UserRequest, OAuth2User> oauth2UserService() {
         return new DefaultOAuth2UserService();
     }
+
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();

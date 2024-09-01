@@ -106,7 +106,7 @@ public class SportCenterController {
     @DeleteMapping("/removeSportCenter")
     public ResponseEntity<Boolean> addSportCenter(@RequestParam Long sport_center_id,@AuthenticationPrincipal UserDTO.Auth userDetails) throws ResourceNotFoundException {
         User user = userRepository.findById(Long.valueOf(userDetails.getId())).get();
-        SportCenter sportCenter=sportCenterRepository.getById(sport_center_id);
+        SportCenter sportCenter=sportCenterRepository.findBySportCenterId(sport_center_id).orElseThrow(() -> new ResourceNotFoundException("SportCenter not found"));
 
         if (user.getClass()==Owner.class){
             Owner owner = (Owner) user;
@@ -167,19 +167,6 @@ public class SportCenterController {
                 new SportCenterDTO.Basic(
                         sportCenterRepository.findBySportCenterId(sport_center_id).get()
                 ));
-    }
-
-    @CrossOrigin
-    @GetMapping("/{sport_center_id}/{field_id}")
-    public ResponseEntity<FieldDTO.Basic> getFieldFromSportCenter(@PathVariable Long sport_center_id, @PathVariable Long field_id) {
-        SportCenter sportCenter=sportCenterRepository.findBySportCenterId(sport_center_id).get();
-        Field field=sportCenter.findField(field_id);
-        if (field!=null) {
-            return ResponseEntity.ok(new FieldDTO.Basic(field));
-        }else{
-            return ResponseEntity.notFound().build();
-        }
-
     }
 
     @CrossOrigin

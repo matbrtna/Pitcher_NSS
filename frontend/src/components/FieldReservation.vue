@@ -149,6 +149,8 @@ import ToggleButton from "primevue/togglebutton";
 import Calendar from "primevue/calendar";
 import Button from "primevue/button";
 import {useAuthStore} from "@/store/auth";
+import FieldService from "@/services/FieldService";
+import ReservationService from "@/services/ReservationService";
 // import ReservationService from "@/services/ReservationService";
 
 export default {
@@ -173,7 +175,8 @@ export default {
     return {
       selectedFieldId: null,
       date: null,
-      selectedTimes: {}// Uchovává vybraný fieldId
+      selectedTimes: {},
+      blockedTimes: {}// Uchovává vybraný fieldId
     };
   },
   methods: {
@@ -187,27 +190,80 @@ export default {
         return;
       }
 
-      const reservations = Object.keys(this.selectedTimes)
+      // Get all selected time blocks as an array and sort them
+      const selectedTimeBlocks = Object.keys(this.selectedTimes)
           .filter(timeBlock => this.selectedTimes[timeBlock])
-          .map(timeBlock => {
-            const [startTime, endTime] = timeBlock.split('-');
-            return {
-              playerId: 1, // Uložení ID hráče (nahraďte skutečným ID)
-              fieldId: this.selectedFieldId,
-              startDateTime: `${this.date.toISOString().split('T')[0]}T${startTime}:00`,
-              endDateTime: `${this.date.toISOString().split('T')[0]}T${endTime}:00`
-            };
-          });
+          .sort();
 
-      if (reservations.length === 0) {
+      if (selectedTimeBlocks.length === 0) {
         alert("Vyberte alespoň jeden časový blok.");
         return;
       }
 
-      console.log("Rezervace:", reservations)
+      const reservations = [];
+      let startBlock = selectedTimeBlocks[0];
+      let lastBlock = startBlock;
+
+      for (let i = 1; i < selectedTimeBlocks.length; i++) {
+        const currentBlock = selectedTimeBlocks[i];
+
+        // Check if the current block is consecutive to the last block
+        if (this.isConsecutive(lastBlock, currentBlock)) {
+          lastBlock = currentBlock; // Extend the current reservation
+        } else {
+          // If not consecutive, push the current reservation and start a new one
+          reservations.push(this.createReservationObject(startBlock, lastBlock));
+          startBlock = currentBlock;
+          lastBlock = currentBlock;
+        }
+      }
+
+      // Push the last reservation group
+      reservations.push(this.createReservationObject(startBlock, lastBlock));
+
+      // Send the reservations to the server
+      reservations.forEach((reservation) => {
+        ReservationService.confirmReservation(reservation)
+            .then(response => {
+              console.log("Response from reservation service:", response.data);
+            })
+            .catch(error => {
+              console.log("Error from reservation service:", error);
+            });
+      });
+
+      console.log("Reservations:", reservations);
+    },
+    isConsecutive(lastBlock, currentBlock) {
+      // Convert time blocks to hours for comparison
+      const [lastStart] = lastBlock.split('-');
+      const [currentStart] = currentBlock.split('-');
+
+      const lastHour = parseInt(lastStart.split(':')[0], 10);
+      const currentHour = parseInt(currentStart.split(':')[0], 10);
+
+      return currentHour === lastHour + 1; // Check if current block is exactly one hour after the last
+    },
+    createReservationObject(startBlock, endBlock) {
+      const [startTime] = startBlock.split('-');
+      const [, endTime] = endBlock.split('-');
+
+      return {
+        player_id: 5,
+        field_id: this.selectedFieldId,
+        startDateHour: `${this.date.toISOString().split('T')[0]}T${startTime}:00`,
+        endDateHour: `${this.date.toISOString().split('T')[0]}T${endTime}:00`
+      };
     },
     formatDate(date) {
       return date ? date.toLocaleDateString() : ''; // Upravte formát podle potřeby
+    },
+    fetchReservation(fieldId){
+      FieldService.getReservations(fieldId).then(response => {
+        this.blockedTimes = response.data;
+        console.log("Rezervace pro field:", response.data)
+      })
+
     }
   }
 };

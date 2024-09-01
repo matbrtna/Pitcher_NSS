@@ -25,6 +25,9 @@ public class Field {
     @Column(name = "width")
     private Integer width;
 
+    @Column(name="hour_rate")
+    private Integer hourRate;
+
     @ManyToOne
     @JoinColumn(name = "sport_center_id", nullable = false)
     private SportCenter sportCenter;

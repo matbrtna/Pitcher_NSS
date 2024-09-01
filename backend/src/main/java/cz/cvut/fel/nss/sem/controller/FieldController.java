@@ -1,8 +1,11 @@
 package cz.cvut.fel.nss.sem.controller;
 
 import com.nimbusds.oauth2.sdk.Response;
+import cz.cvut.fel.nss.sem.DTO.ReservationCalendarDTO;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
+import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
+import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import cz.cvut.fel.nss.sem.repository.FieldRepository;
 import cz.cvut.fel.nss.sem.repository.SportCenterRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,13 +27,10 @@ public class FieldController {
         this.sportCenterRepository = sportCenterRepository;
     }
 
-    @CrossOrigin
-    @GetMapping("/getByDimensions")
-    public List<Field> getFieldsByDimensions(@RequestParam Integer length, @RequestParam Integer width){
-        return fieldRepository.findByWidthAndLength(length, width);
+    @GetMapping(path = "getReservations/{field_id}")
+    public ResponseEntity<ReservationCalendarDTO> getField(@PathVariable Long field_id) {
+        ReservationCalendar resCal = fieldRepository.findByFieldId(field_id).getReservationCalendar();
+        return ResponseEntity.ok(new ReservationCalendarDTO(resCal));
     }
-
-
-
 
 }

@@ -3,6 +3,7 @@ import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.payments.Payment;
 import cz.cvut.fel.nss.sem.entities.payments.PaymentType;
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
+import cz.cvut.fel.nss.sem.repository.UserRepository;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -49,4 +50,20 @@ public class ReservationDTO {
             endDateHour = reservation.getEndDateHour();
         }
     }
+
+    @Data
+    public static final class Creating {
+        private Long player_id;
+        private Long field_id;
+        private LocalDateTime startDateHour;
+        private LocalDateTime endDateHour;
+
+        public Creating(Long player_id, Long field_id,LocalDateTime startDateHour, LocalDateTime endDateHour){
+            this.player_id = player_id;
+            this.field_id = field_id;
+            this.startDateHour = startDateHour;
+            this.endDateHour = endDateHour;
+        }
+    }
+
 }
