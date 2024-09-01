@@ -7,6 +7,7 @@ import SignUpPage from "@/views/SignUpPage.vue";
 import SignInPage from "@/views/SignInPage.vue";
 import SportCenterDetail from "@/views/SportCenterDetail.vue";
 import PlayerDetail from "@/views/PlayerDetail.vue";
+import OwnerDetail from "@/views/OwnerDetail.vue";
 
 const routes = [
     {
@@ -33,7 +34,8 @@ const routes = [
     {
         path: '/sport-centers/:id',
         name: 'SportCenterDetail',
-        component: SportCenterDetail
+        component: SportCenterDetail,
+        props: true
     },
     {
         path: "/sign-up",
@@ -49,6 +51,11 @@ const routes = [
         path: "/profile/player/:id",
         name: 'PlayerDetail',
         component: PlayerDetail
+    },
+    {
+        path: "/profile/owner/:id",
+        name: 'OwnerDetail',
+        component: OwnerDetail
     }
 ];
 

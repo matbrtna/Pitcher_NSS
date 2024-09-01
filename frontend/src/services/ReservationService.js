@@ -1,18 +1,19 @@
-import axios from 'axios'
+
+import apiClient from "@/services/apiClient";
 
 const RESERVATION_API_BASE_URL = 'http://localhost:8081/api/reservations'
 
 class ReservationService{
     getAllReservations(){
-        return axios.get(RESERVATION_API_BASE_URL)
+        return apiClient.get(RESERVATION_API_BASE_URL)
     }
 
     checkAvailability(reservation){
-        return axios.post(RESERVATION_API_BASE_URL + "/check-availability", reservation)
+        return apiClient.post(RESERVATION_API_BASE_URL + "/check-availability", reservation)
     }
 
     confirmReservation(reservation){
-        return axios.post(RESERVATION_API_BASE_URL + "/confirm-reservation", reservation)
+        return apiClient.post(RESERVATION_API_BASE_URL + "/confirm-reservation", reservation)
     }
 
 }

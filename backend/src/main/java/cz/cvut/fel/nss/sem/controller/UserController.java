@@ -73,7 +73,7 @@ public class UserController {
     }
 
 
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN') || hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_PLAYER')")
     @CrossOrigin
     @RequestMapping("/{id}")
     public ResponseEntity<UserDTO.Detailed> getUserById(@PathVariable Long id) {

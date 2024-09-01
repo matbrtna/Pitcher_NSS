@@ -26,7 +26,7 @@ export const useAuthStore = defineStore('auth', {
                 const userData = {
                     id: decoded.userId,
                     username: decoded.sub,  // Assuming "sub" is the username
-                    role: decoded.role      // Assuming "role" is part of the token
+                    role: decoded.authorities[0].authority,      // Assuming "role" is part of the token
                 };
                 this.setAuthData(token, userData);
                 this.status = 'success';

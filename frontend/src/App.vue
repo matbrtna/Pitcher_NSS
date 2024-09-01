@@ -34,6 +34,15 @@ export default {
   color:#ffffff;
 }
 
+:deep(.p-togglebutton.p-highlight .p-button::before){
+  background: #10b981;
+  border-color: #10b981;
+}
+
+:deep(.p-togglebutton.p-highlight .p-button > .p-button-label){
+  color:#ffffff;
+}
+
 :deep(.p-menubar-end){
   display:flex;
   flex-direction:row;

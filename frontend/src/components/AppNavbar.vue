@@ -20,7 +20,10 @@
         <router-link :to="profileUrl" class="flex px-6 p-3 h-full lg:px-3 lg:py-2 align-items-center text-600 font-medium cursor-pointer p-ripple no-underline">
           <div class="block">
             <div class="text-900 font-medium">{{userName}}</div>
-            <div class="text-600 font-medium text-sm text-right">{{userRole}}</div>
+            <div class="text-600 font-medium text-sm text-right">
+              <div v-if="userRole === 'ROLE_PLAYER'">Hráč</div>
+              <div v-else>Majitel</div>
+            </div>
           </div>
           <img :src="userProfileImage" alt="profile_picture" class="mr-3 ml-3 lg:mr-0 border-circle w-2rem h-2rem border-1 border-primary">
         </router-link>
@@ -50,7 +53,8 @@ const authStore = useAuthStore(); // Create Pinia store instance
 
 const loggedIn = computed(() => authStore.isAuthenticated);
 const userName = computed(() => authStore.getUser?.username);
-const userId = computed(() => authStore.getUser?.id)
+const userId = computed(() => authStore.getUser?.id);
+const userRole = computed(() => authStore.getUser?.role);
 const userProfileImage = require('@/assets/logo.png');
 // Reaktivní proměnné
 
@@ -85,11 +89,11 @@ const logout = () => {
 };
 
 const profileUrl = computed(() => {
-  // Ensure userId is available and not undefined
+  // Vytvoření URL na základě role uživatele
   if (userId.value) {
-    return `/profile/player/${userId.value}`;
+    return userRole.value === 'ROLE_PLAYER' ? `/profile/player/${userId.value}` : `/profile/owner/${userId.value}`;
   } else {
-    return '#'; // Default fallback if userId is not available
+    return '#'; // Výchozí hodnota, pokud není userId dostupné
   }
 });
 

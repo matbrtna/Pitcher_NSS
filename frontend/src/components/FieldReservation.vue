@@ -1,0 +1,258 @@
+<template>
+  <div class="reservation-container">
+    <Stepper linear>
+      <StepperPanel header="Hřiště">
+        <template #content="{ nextCallback }">
+          <div v-if="fields && fields.length" class="px-4 py-5 md:px-6 lg:px-8">
+            <div class="field-list">
+              <div
+                  v-for="field in fields"
+                  :key="field.fieldId"
+                  @click="selectField(field.fieldId)"
+                  :class="['shadow-2 p-4 surface-card border-round flex flex-col', { 'selected-card': field.fieldId === selectedFieldId }]"
+                  class="relative cursor-pointer"
+              >
+                <div class="flex justify-content-between mb3">
+                  <div>
+                    <span class="block text-900 font-medium text-xl text-primary mb-3">Fotbalové hřiště</span>
+                    <div class="text-500 font-medium">Rozměry: {{ field.width }} x {{ field.length }} m</div>
+                  </div>
+                  <div v-if="field.fieldId === selectedFieldId"
+                       class="flex align-items-center justify-content-center border-round">
+                    <i class="pi pi-check-circle text-green-500 text-3xl"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div v-else>
+            <p>Žádná hřiště nejsou dostupná.</p>
+          </div>
+          <div class="flex justify-content-end w-full">
+            <Button label="Dále" icon="pi pi-arrow-right" iconPos="right" @click="nextCallback"/>
+          </div>
+        </template>
+      </StepperPanel>
+      <StepperPanel header="Datum a čas">
+        <template #content="{ prevCallback, nextCallback }">
+          <div class="grid">
+            <div class="col-6 flex justify-content-center align-items-center">
+              <Calendar v-model="date" inline class="w-30rem"/>
+            </div>
+            <div class="col-6 flex justify-content-center align-items-center">
+              <div class="col-3">
+                <ToggleButton v-model="selectedTimes['00:00-01:00']" onLabel="00:00 - 01:00" offLabel="00:00 - 01:00"
+                              disabled class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['01:00-02:00']" onLabel="01:00 - 02:00" offLabel="01:00 - 02:00"
+                              disabled class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['02:00-03:00']" onLabel="02:00 - 03:00" offLabel="02:00 - 03:00"
+                              disabled class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['03:00-04:00']" onLabel="03:00 - 04:00" offLabel="03:00 - 04:00"
+                              disabled class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['04:00-05:00']" onLabel="04:00 - 05:00" offLabel="04:00 - 05:00"
+                              disabled class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['05:00-06:00']" onLabel="05:00 - 06:00" offLabel="05:00 - 06:00"
+                              disabled class="time-toggle"/>
+              </div>
+              <div class="col-3">
+                <ToggleButton v-model="selectedTimes['06:00-07:00']" onLabel="06:00 - 07:00" offLabel="06:00 - 07:00"
+                              disabled class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['07:00-08:00']" onLabel="07:00 - 08:00" offLabel="07:00 - 08:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['08:00-09:00']" onLabel="08:00 - 09:00" offLabel="08:00 - 09:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['09:00-10:00']" onLabel="09:00 - 10:00" offLabel="09:00 - 10:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['10:00-11:00']" onLabel="10:00 - 11:00" offLabel="10:00 - 11:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['11:00-12:00']" onLabel="11:00 - 12:00" offLabel="11:00 - 12:00"
+                              class="time-toggle"/>
+              </div>
+              <div class="col-3">
+                <ToggleButton v-model="selectedTimes['12:00-13:00']" onLabel="12:00 - 13:00" offLabel="12:00 - 13:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['13:00-14:00']" onLabel="13:00 - 14:00" offLabel="13:00 - 14:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['14:00-15:00']" onLabel="14:00 - 15:00" offLabel="14:00 - 15:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['15:00-16:00']" onLabel="15:00 - 16:00" offLabel="15:00 - 16:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['16:00-17:00']" onLabel="16:00 - 17:00" offLabel="16:00 - 17:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['17:00-18:00']" onLabel="17:00 - 18:00" offLabel="17:00 - 18:00"
+                              class="time-toggle"/>
+              </div>
+              <div class="col-3">
+                <ToggleButton v-model="selectedTimes['18:00-19:00']" onLabel="18:00 - 19:00" offLabel="18:00 - 19:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['19:00-20:00']" onLabel="19:00 - 20:00" offLabel="19:00 - 20:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['20:00-21:00']" onLabel="20:00 - 21:00" offLabel="20:00 - 21:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['21:00-22:00']" onLabel="21:00 - 22:00" offLabel="21:00 - 22:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['22:00-23:00']" onLabel="22:00 - 23:00" offLabel="22:00 - 23:00"
+                              disabled class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['23:00-24:00']" onLabel="23:00 - 24:00" offLabel="23:00 - 24:00"
+                              disabled class="time-toggle"/>
+              </div>
+            </div>
+          </div>
+          <div class="flex pt-4 justify-content-between">
+            <Button label="Zpět" severity="secondary" icon="pi pi-arrow-left" @click="prevCallback"/>
+            <Button label="Dále" icon="pi pi-arrow-right" iconPos="right" @click="nextCallback"/>
+          </div>
+        </template>
+      </StepperPanel>
+      <StepperPanel header="Shrnutí">
+        <template #content="{ prevCallback }">
+          <div>
+            <div class="grid">
+              <div v-if="date && selectedFieldId" class="col-8">
+                <h4>Vybrané hřiště:</h4>
+                <p>Fotbalové hřiště {{ fields.find(f => f.fieldId === selectedFieldId)?.width }} x
+                  {{ fields.find(f => f.fieldId === selectedFieldId)?.length }} m</p>
+                <h4>Datum:</h4>
+                <p>{{ formatDate(date) }}</p>
+                <h4>Časové bloky:</h4>
+                <ul>
+                  <li v-for="(selected, timeBlock) in selectedTimes" :key="timeBlock">
+                    <span v-if="selected">{{ timeBlock }}</span>
+                  </li>
+                </ul>
+              </div>
+              <div v-else class="col-8">
+                <p>Vyberte hřiště, datum a časové bloky.</p>
+              </div>
+
+            </div>
+            <div class="flex pt-4 justify-content-between">
+              <Button label="Zpět" severity="secondary" icon="pi pi-arrow-left" @click="prevCallback"/>
+              <Button
+                  label="Rezervovat"
+                  :disabled="!authStore.isAuthenticated"
+                  @click="createReservations"
+              />
+            </div>
+          </div>
+        </template>
+      </StepperPanel>
+    </Stepper>
+  </div>
+
+</template>
+
+<script>
+import Stepper from 'primevue/stepper';
+import StepperPanel from "primevue/stepperpanel";
+import ToggleButton from "primevue/togglebutton";
+import Calendar from "primevue/calendar";
+import Button from "primevue/button";
+import {useAuthStore} from "@/store/auth";
+// import ReservationService from "@/services/ReservationService";
+
+export default {
+  components: {
+    Stepper,
+    StepperPanel,
+    ToggleButton,
+    Calendar,
+    Button
+  },
+  props: {
+    fields: {
+      type: Array,
+      required: true
+    }
+  },
+  setup() {
+    const authStore = useAuthStore();
+    return {authStore};
+  },
+  data() {
+    return {
+      selectedFieldId: null,
+      date: null,
+      selectedTimes: {}// Uchovává vybraný fieldId
+    };
+  },
+  methods: {
+    selectField(fieldId) {
+      this.selectedFieldId = fieldId;
+      this.$emit('field-selected', fieldId); // Odesílá událost s vybraným fieldId
+    },
+    createReservations() {
+      if (!this.selectedFieldId || !this.date) {
+        alert("Vyberte hřiště a datum.");
+        return;
+      }
+
+      const reservations = Object.keys(this.selectedTimes)
+          .filter(timeBlock => this.selectedTimes[timeBlock])
+          .map(timeBlock => {
+            const [startTime, endTime] = timeBlock.split('-');
+            return {
+              playerId: 1, // Uložení ID hráče (nahraďte skutečným ID)
+              fieldId: this.selectedFieldId,
+              startDateTime: `${this.date.toISOString().split('T')[0]}T${startTime}:00`,
+              endDateTime: `${this.date.toISOString().split('T')[0]}T${endTime}:00`
+            };
+          });
+
+      if (reservations.length === 0) {
+        alert("Vyberte alespoň jeden časový blok.");
+        return;
+      }
+
+      console.log("Rezervace:", reservations)
+    },
+    formatDate(date) {
+      return date ? date.toLocaleDateString() : ''; // Upravte formát podle potřeby
+    }
+  }
+};
+</script>
+
+<style scoped>
+
+/* Stylování karty jako obdélníkové */
+.surface-card {
+  height: 100px; /* Nastavit výšku podle potřeby */
+  display: flex;
+  flex-direction: column;
+}
+
+.selected-card {
+  border: 2px solid #10b981;
+  position: relative;
+}
+
+.selected-card .pi-check-circle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+.reservation-container {
+  max-width: 1400px;
+  min-height: 410px;
+}
+
+.field-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.time-toggle {
+  /* Změna barvy pozadí, když je toggle zapnutý */
+  --toggle-on-color: #10b981;
+  --toggle-off-color: #dcdcdc;
+  /* Mění barvu textu, když je toggle zapnutý */
+  --toggle-on-text-color: #fff;
+  --toggle-off-text-color: #000;
+
+  margin-bottom: 10px;
+  min-width: 140px;
+}
+</style>
