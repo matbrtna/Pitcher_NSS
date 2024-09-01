@@ -182,7 +182,8 @@ export default {
   methods: {
     selectField(fieldId) {
       this.selectedFieldId = fieldId;
-      this.$emit('field-selected', fieldId); // Odesílá událost s vybraným fieldId
+      this.$emit('field-selected', fieldId);
+      this.fetchReservation(fieldId)// Odesílá událost s vybraným fieldId
     },
     createReservations() {
       if (!this.selectedFieldId || !this.date) {
