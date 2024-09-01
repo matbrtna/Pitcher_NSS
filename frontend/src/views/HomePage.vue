@@ -6,8 +6,14 @@
         <div class="text-6xl text-primary font-bold mb-3">fotbalových hřišť</div>
         <p class="mt-0 mb-4 text-700 line-height-3">PITCHER je platforma, která umožňuje rychlé a snadné rezervování fotbalových hřišť online.</p>
 
-        <Button label="Sportovní centra" type="button" class="mr-3 p-button-raised"></Button>
-        <Button label="Registrace" type="button" class="p-button-outlined"></Button>
+        <router-link to="/sport-centers">
+          <Button label="Sportovní centra" type="button" class="mr-3 p-button-raised"/>
+        </router-link>
+        <router-link to="/sign-up">
+          <Button label="Registrace" type="button" class="p-button-outlined"/>
+        </router-link>
+
+
       </section>
     </div>
     <div class="col-12 md:col-6 overflow-hidden hero-banner">

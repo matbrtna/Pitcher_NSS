@@ -1,6 +1,26 @@
 <template>
+  <div class="surface-section px-4 py-5 md:px-6 lg:px-8">
+    <ul class="list-none p-0 m-0 flex align-items-center font-medium mb-3">
+      <li>
+        <router-link to="/" class="no-underline">
+          <a class="text-500 no-underline line-height-3 cursor-pointer">Domů</a>
+        </router-link>
+      </li>
+      <li class="px-2">
+        <i class="pi pi-angle-right text-500 line-height-3"></i>
+      </li>
+      <li>
+        <span class="text-900 line-height-3">Profil</span>
+      </li>
+    </ul>
+    <div class="flex align-items-start flex-column lg:justify-content-between lg:flex-row">
+      <div>
+        <div class="font-medium text-3xl text-900">Profil</div>
+      </div>
+  </div>
+    <Divider/>
+  </div>
   <div class="profile-container">
-    <h2>Profil majitele</h2>
     <div v-if="owner">
       <!-- Username -->
       <div class="field">
@@ -24,23 +44,23 @@
       <span class="p-text-secondary block mb-5">Update your information.</span>
       <div class="flex align-items-center gap-3 mb-3">
         <label for="sc_name" class="font-semibold w-6rem">Název sportovního centra</label>
-        <InputText id="sc_name" class="flex-auto" autocomplete="off" />
+        <InputText id="sc_name" class="flex-auto" autocomplete="off"/>
       </div>
       <div class="flex align-items-center gap-3 mb-5">
         <label for="city" class="font-semibold w-6rem">Město</label>
-        <InputText id="city" class="flex-auto" autocomplete="off" />
+        <InputText id="city" class="flex-auto" autocomplete="off"/>
       </div>
       <div class="flex align-items-center gap-3 mb-5">
         <label for="street" class="font-semibold w-6rem">Ulice</label>
-        <InputText id="street" class="flex-auto" autocomplete="off" />
+        <InputText id="street" class="flex-auto" autocomplete="off"/>
       </div>
       <div class="flex align-items-center gap-3 mb-5">
         <label for="house_number" class="font-semibold w-6rem">Číslo popisné</label>
-        <InputText id="house_number" class="flex-auto" autocomplete="off" />
+        <InputText id="house_number" class="flex-auto" autocomplete="off"/>
       </div>
       <div class="flex align-items-center gap-3 mb-5">
         <label for="zip" class="font-semibold w-6rem">PSČ</label>
-        <InputText id="zip" class="flex-auto" autocomplete="off" />
+        <InputText id="zip" class="flex-auto" autocomplete="off"/>
       </div>
       <div class="flex justify-content-end gap-2">
         <Button type="button" label="Zrušit" severity="secondary" @click="visible = false"></Button>
