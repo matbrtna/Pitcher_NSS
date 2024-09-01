@@ -162,9 +162,9 @@ public class SportCenterController {
     @Cacheable(value = "sportCenters", key = "#sport_center_id")
     @CrossOrigin
     @GetMapping("/{sport_center_id}")
-    public ResponseEntity<SportCenterDTO.Detailed> getSportCenter(@PathVariable Long sport_center_id) {
+    public ResponseEntity<SportCenterDTO.Basic> getSportCenter(@PathVariable Long sport_center_id) {
         return ResponseEntity.ok(
-                new SportCenterDTO.Detailed(
+                new SportCenterDTO.Basic(
                         sportCenterRepository.findBySportCenterId(sport_center_id).get()
                 ));
     }
