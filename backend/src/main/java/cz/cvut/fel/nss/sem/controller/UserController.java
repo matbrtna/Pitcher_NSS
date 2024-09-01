@@ -1,7 +1,9 @@
 package cz.cvut.fel.nss.sem.controller;
 
+import cz.cvut.fel.nss.sem.DTO.PlayerDTO;
 import cz.cvut.fel.nss.sem.DTO.UserDTO;
 import cz.cvut.fel.nss.sem.entities.Address;
+import cz.cvut.fel.nss.sem.entities.BankAccount;
 import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import cz.cvut.fel.nss.sem.entities.users.Player;
@@ -61,13 +63,51 @@ public class UserController {
     }
 
 
+    @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
+    @CrossOrigin
+    @RequestMapping("/auth/updateProfile")
+    public ResponseEntity<UserDTO.Detailed> update(@RequestBody Player playerDetails) {
+        String username = playerDetails.getUsername();
+        User user = userRepository.findByUserUsername(username).orElse(null);
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (!(user instanceof Player)) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        Player player = (Player) user;
+
+        // Aktualizace údajů hráče
+        player.setFirstName(playerDetails.getFirstName());
+        player.setLastName(playerDetails.getLastName());
+        player.setMailAddress(playerDetails.getMailAddress());
+        player.setPhoneNumber(playerDetails.getPhoneNumber());
+
+        // Aktualizace bankovního účtu
+        if (playerDetails.getBankAccount() != null) {
+            player.setBankAccount(playerDetails.getBankAccount());
+        }
+
+        // Aktualizace kalendáře rezervací
+        if (playerDetails.getReservationCalendar() != null) {
+            player.setReservationCalendar(playerDetails.getReservationCalendar());
+        }
+
+        // Uložení změn
+        userRepository.save(player);
+
+        return ResponseEntity.ok(new UserDTO.Detailed(player));
+    }
+
+
     @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAuthority('ROLE_OWNER')")
     @CrossOrigin
     @RequestMapping("/auth/reservationCalendar")
     public ResponseEntity<ReservationCalendar> showCalendar(@AuthenticationPrincipal UserDTO.Auth userDetails) {
         String username = userDetails.getUsername();
         Player player = playerRepository.findByPlayerUsername(username);
-        // Zde můžete pracovat s username, například pro logiku zobrazení kalendáře
 
         return ResponseEntity.ok(player.getReservationCalendar());
     }
