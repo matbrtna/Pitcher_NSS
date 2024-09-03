@@ -18,12 +18,12 @@
         <i class="pi pi-angle-right text-500 line-height-3"></i>
       </li>
       <li>
-        <span class="text-900 line-height-3">Detail</span>
+        <span class="text-900 line-height-3">{{ sport_center.name }}</span>
       </li>
     </ul>
     <div class="flex align-items-start flex-column lg:justify-content-between lg:flex-row">
       <div>
-        <div class="font-medium text-3xl text-900">Sportovní centrum Juliska</div>
+        <div class="font-medium text-3xl text-900">{{ sport_center.name }}</div>
       </div>
     </div>
   </div>
@@ -31,7 +31,7 @@
   <div class="surface-section px-4 md:px-6 lg:px-8 mt-6">
     <div v-if="sport_center">
       <div class="overflow-hidden mb-5 background-image border-round" style="height: 300px"></div>
-      <div class="text-900 font-bold text-4xl">Sportovní centrum Juliska</div>
+      <div class="text-900 font-bold text-4xl">{{ sport_center.name }}</div>
       <div class="flex flex-row align-items-center mb-5">
         <i class="pi pi-map-marker mr-3"></i>
         <div class="flex flex-column">
