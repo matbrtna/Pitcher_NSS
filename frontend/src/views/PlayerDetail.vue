@@ -18,83 +18,110 @@
         <div class="font-medium text-3xl text-900">Profil</div>
       </div>
     </div>
-  </div>
-    <Divider/>
-  <div class="profile-container">
-    <div v-if="player">
-      <!-- Username -->
-      <div class="field">
-        <label>Username:</label>
-        <span>{{ player.username }}</span>
-      </div>
 
-      <!-- Email -->
-      <div class="field">
-        <label>Email:</label>
-        <span>{{ player.email }}</span>
+    <Divider />
+    <div class="mt-5 grid">
+      <div class="surface-section col-1 flex flex-column mr-4" v-if="player">
+        <Avatar icon="pi pi-user" class="mr-2" size="xlarge" shape="circle" />
+        <div class="text-900 font-medium mt-4">{{ player.username }}</div>
+        <div class="text-700 font-medium mt-1">{{ player.email }}</div>
       </div>
-
-      <!-- First Name -->
-      <div class="field">
-        <label>First Name:</label>
-        <div class="editable">
-          <input
-              v-if="editFirstNameMode"
-              v-model="editFirstName"
-              placeholder="Enter first name"
-              @blur="editFirstNameMode = false"
-          />
-          <span v-else>{{ player.firstName || "Nastavit jméno" }}</span>
-          <i v-if="!editFirstNameMode" class="pi pi-pencil" @click="editFirstNameMode = true"></i>
+      <div class="surface-section col-5" v-if="player">
+        <div class="flex flex-row justify-content-between mb-4">
+          <div class="font-medium text-3xl text-900 ">Informace o uživateli</div>
+          <Button label="Uložit" @click="updateProfile" />
         </div>
-      </div>
 
-      <!-- Last Name -->
-      <div class="field">
-        <label>Last Name:</label>
-        <div class="editable">
-          <input
-              v-if="editLastNameMode"
-              v-model="editLastName"
-              placeholder="Enter last name"
-              @blur="editLastNameMode = false"
-          />
-          <span v-else>{{ player.lastName || "Nastavit příjmení" }}</span>
-          <i v-if="!editLastNameMode" class="pi pi-pencil" @click="editLastNameMode = true"></i>
-        </div>
-      </div>
+        <ul class="list-none p-0 m-0">
+          <!-- First Name -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Jméno</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editFirstName"
+                  placeholder="Nastavit jméno"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
 
-      <!-- Save Button -->
-      <Button v-if="editFirstNameMode || editLastNameMode" label="Save" @click="updateProfile" />
+          <!-- Last Name -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Příjmení</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editLastName"
+                  placeholder="Nastavit příjmení"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
 
-      <!-- Reservations -->
-      <div v-if="player.reservations && player.reservations.length">
-        <h3>Rezervace</h3>
-        <ul>
-          <li v-for="reservation in player.reservations" :key="reservation.id">
-            {{ reservation.details }}
+          <!-- Phone Number -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Telefonní číslo</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editPhoneNumber"
+                  placeholder="Nastavit telefon"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
+
+          <!-- Mail Address -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Email</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editMailAddress"
+                  placeholder="Nastavit email"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
+
+          <!-- Bank Account -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Bankovní účet</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editBankAccount"
+                  placeholder="Nastavit účet"
+                  class="borderless-input"
+              />
+            </div>
           </li>
         </ul>
+      </div>
+      <div class="surface-section col-5">
+        <PlayerReservationsList :reservations="player.reservations"/>
       </div>
     </div>
   </div>
 </template>
 
+
 <script>
 import UserService from "@/services/UserService";
 import Button from "primevue/button";
+import Avatar from "primevue/avatar";
+import PlayerReservationsList from "@/components/PlayerReservationsList.vue";
 
 export default {
   components: {
-    Button
+    PlayerReservationsList,
+    Button,
+    Avatar
   },
   data() {
     return {
       player: null,
       editFirstName: '',
       editLastName: '',
-      editFirstNameMode: false,
-      editLastNameMode: false
+      editPhoneNumber: '',
+      editMailAddress: '',
+      editBankAccount: ''
     };
   },
   created() {
@@ -106,8 +133,12 @@ export default {
       try {
         const response = await UserService.getUserById(userId);
         this.player = response.data;
+        console.log("Player profile response:", response.data)
         this.editFirstName = this.player.firstName || '';
         this.editLastName = this.player.lastName || '';
+        this.editPhoneNumber = this.player.phoneNumber || '';
+        this.editMailAddress = this.player.mailAddress || '';
+        this.editBankAccount = this.player.bankAccount || '';
       } catch (error) {
         console.error("Error při fetchování uživatele:", error);
       }
@@ -116,17 +147,21 @@ export default {
       try {
         await UserService.updatePlayerProfile(this.player.user_id, {
           firstName: this.editFirstName,
-          lastName: this.editLastName
+          lastName: this.editLastName,
+          phoneNumber: this.editPhoneNumber,
+          mailAddress: this.editMailAddress,
+          bankAccount: this.editBankAccount
         });
-        this.$toast.add({severity: 'success', summary: 'Success', detail: 'Profile updated.'});
-        this.editFirstNameMode = false;
-        this.editLastNameMode = false;
+        this.$toast.add({ severity: 'success', summary: 'Success', detail: 'Profile updated.' });
         // Update the player data in local state
         this.player.firstName = this.editFirstName;
         this.player.lastName = this.editLastName;
+        this.player.phoneNumber = this.editPhoneNumber;
+        this.player.mailAddress = this.editMailAddress;
+        this.player.bankAccount = this.editBankAccount;
       } catch (error) {
         console.error("Error při aktualizaci profilu:", error);
-        this.$toast.add({severity: 'error', summary: 'Error', detail: 'Failed to update profile.'});
+        this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Failed to update profile.' });
       }
     }
   }
@@ -134,26 +169,23 @@ export default {
 </script>
 
 <style scoped>
-.profile-container {
-  max-width: 600px;
-  margin: auto;
-}
-
 .field {
   margin-bottom: 1em;
 }
 
-.editable {
-  display: flex;
-  align-items: center;
+.borderless-input {
+  border: none;
+  background-color: transparent;
+  width: 100%;
+  padding: 0;
+  font-size: 1em;
 }
 
-.editable input {
-  margin-right: 0.5em;
+.borderless-input:focus {
+  outline: none;
 }
 
-.pi-pencil {
-  cursor: pointer;
-  color: #007bff;
+.borderless-input::placeholder {
+  color: #999;
 }
 </style>

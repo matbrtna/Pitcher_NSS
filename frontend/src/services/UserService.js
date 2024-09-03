@@ -31,6 +31,11 @@ class UserService{
     getUserById(userId){
         return apiClient.get(`${USERS_API_BASE_URL}/${userId}`);
     }
+
+    updatePlayerProfile(userId, updatedDetails) {
+        const url = `${USERS_API_BASE_URL}/auth/updateProfile`;
+        return apiClient.post(url, { user_id: userId, ...updatedDetails });
+    }
 }
 
 export default new UserService()
