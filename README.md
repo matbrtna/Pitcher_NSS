@@ -12,6 +12,8 @@ Tento projekt je systém rezervace sportovišť postavený v Java a Spring Boot.
 - **Hazelcast**: Je v tomto projektu použit na cachování určitých dat z API endpointů. 
 - **Docker**: Používá se pro kontejnerizaci aplikace a jejích závislostí.
 - **Docker Compose**: Spravuje multi-kontejnerové Docker aplikace, včetně služeb jako backend, databáze a další.
+- **Interceptor**: Zachytává příchozí požadavky a jejich zpracování, které následně zapisuje do souboru "interceptor.log"
+
 
 ## Nepoužité Technologie
 

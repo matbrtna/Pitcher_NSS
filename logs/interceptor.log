@@ -1,0 +1,6 @@
+2024-09-04 21:37:15 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/sport-centers/1 from IP: 0:0:0:0:0:0:0:1
+2024-09-04 21:37:15 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/sport-centers/1
+2024-09-04 21:37:15 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-04 21:37:38 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/sport-centers/1 from IP: 0:0:0:0:0:0:0:1
+2024-09-04 21:37:38 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/sport-centers/1
+2024-09-04 21:37:38 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
