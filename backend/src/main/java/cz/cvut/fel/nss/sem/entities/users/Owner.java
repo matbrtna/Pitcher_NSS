@@ -1,6 +1,7 @@
 package cz.cvut.fel.nss.sem.entities.users;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import cz.cvut.fel.nss.sem.DTO.UserDTO;
 import cz.cvut.fel.nss.sem.entities.*;
 import cz.cvut.fel.nss.sem.entities.Fields.*;
 import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
@@ -44,5 +45,19 @@ public class Owner extends User{
         List<CustomGrantedAuthority> authorities = new ArrayList<>();
         authorities.add(new CustomGrantedAuthority("ROLE_OWNER"));
         return authorities;
+    }
+
+    public void updateFromDTO(UserDTO.Detailed dto) {
+        this.setFirstName(dto.getFirstName());
+        this.setLastName(dto.getLastName());
+        this.setMailAddress(dto.getEmail());
+        this.setPhoneNumber(dto.getPhoneNumber());
+        this.setPhoneCode(dto.getPhoneCode());
+        if (dto.getBankAccount() != null) {
+            this.setBankAccount(dto.getBankAccount());
+        }
+        if (dto.getAddress() != null) {
+            this.setAddress(dto.getAddress().toAddress()); // Přidání metody
+        }
     }
 }

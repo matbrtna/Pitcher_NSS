@@ -1,6 +1,7 @@
 package cz.cvut.fel.nss.sem.DTO;
 
 
+import cz.cvut.fel.nss.sem.entities.BankAccount;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
 import cz.cvut.fel.nss.sem.entities.users.Admin;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
@@ -72,13 +73,13 @@ public class UserDTO {
         private final String type;
         private final String token;
 
-        public Authorized(User user, String  token) {
+        public Authorized(User user, String token) {
             this.username = user.getUsername();
             this.firstName = user.getFirstName();
             this.lastName = user.getLastName();
             this.user_id = user.getUser_id();
-            this.type=user.getClass().getSimpleName();
-            this.token=token;
+            this.type = user.getClass().getSimpleName();
+            this.token = token;
         }
 
     }

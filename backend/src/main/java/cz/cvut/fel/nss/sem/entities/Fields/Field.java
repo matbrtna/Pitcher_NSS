@@ -29,7 +29,7 @@ public class Field {
     private Integer hourRate;
 
     @ManyToOne
-    @JoinColumn(name = "sport_center_id", nullable = false)
+    @JoinColumn(name = "sport_center_id")
     private SportCenter sportCenter;
 
     @Column(name = "length")
