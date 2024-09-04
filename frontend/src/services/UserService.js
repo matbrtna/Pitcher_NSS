@@ -3,10 +3,6 @@ import apiClient from "@/services/apiClient";
 const USERS_API_BASE_URL = 'http://localhost:8081/api/users'
 
 class UserService{
-    login(user){
-        const url = `${USERS_API_BASE_URL}/user-login`;
-        return apiClient.post(url, user)
-    }
 
     registerOwner(owner){
         const url = `${USERS_API_BASE_URL}/owner-registration`;

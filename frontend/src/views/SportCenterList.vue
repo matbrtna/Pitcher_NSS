@@ -26,25 +26,18 @@
         <div
             class="filter-container col-12">
           <div class="flex flex-row gap-4">
-            <!-- Vyhledávací pole pro název sportovního centra -->
             <IconField>
               <InputIcon class="pi pi-search"/>
               <InputText v-model="filters.name" placeholder="Hledat podle názvu"/>
             </IconField>
-
-            <!-- Filtrování podle počtu hřišť -->
             <IconField>
               <InputIcon class="pi pi-sitemap"/>
               <InputText v-model.number="filters.fieldsCount" placeholder="Počet hřišť"/>
             </IconField>
-
-            <!-- Filtrování podle vzdálenosti -->
             <IconField>
               <InputIcon class="pi pi-map-marker"/>
               <InputText v-model.number="filters.distance" placeholder="Vzdálenost (km)"/>
             </IconField>
-
-            <!-- Filtrování podle hodnocení -->
             <IconField>
               <InputIcon class="pi pi-star"/>
               <InputText v-model.number="filters.rating" placeholder="Hodnocení (0-5)" min="0" max="5"/>
@@ -76,7 +69,7 @@ import Button from "primevue/button";
 import IconField from "primevue/iconfield";
 import InputText from "primevue/inputtext";
 import InputIcon from "primevue/inputicon";
-
+//TODO: Dynamicky načítat nejnižší cenu pro centrum
 export default {
   components: {
     SportCenterCard,

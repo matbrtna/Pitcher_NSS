@@ -1,6 +1,6 @@
 <template>
   <div class="login-wrapper">
-    <form>
+    <form @submit.prevent="validateForm">
       <div class="p-card form-group flex justify-center">
         <h1>Registrace</h1>
         <!-- Google Button -->
@@ -23,17 +23,22 @@
 
         <!-- Registration Form -->
         <SelectButton v-model="role" :options="options" option-value="role" option-label="name" aria-labelledby="basic"></SelectButton>
+        <div v-if="errors.role" class="error">{{ errors.role }}</div>
         <IconField>
           <InputIcon class="pi pi-user"></InputIcon>
           <InputText v-model="username" placeholder="Uživatelské jméno"></InputText>
         </IconField>
+        <div v-if="errors.username" class="error">{{ errors.username }}</div>
         <IconField>
           <InputIcon class="pi pi-envelope"></InputIcon>
           <InputText v-model="email" placeholder="E-mail"></InputText>
         </IconField>
+        <div v-if="errors.email" class="error">{{ errors.email }}</div>
         <Password v-model="password" toggle-mask placeholder="Heslo" weak-label="Slabé heslo" medium-label="Středně silné heslo" strong-label="Silné heslo"></Password>
-        <Password v-model="repeat_password" toggle-mask placeholder="Heslo znovu"></Password>
-        <Button label="Odeslat" @click="registerUser"></Button>
+        <div v-if="errors.password" class="error">{{ errors.password }}</div>
+        <Password v-model="confirmPassword" toggle-mask weak-label="Slabé heslo" medium-label="Středně silné heslo" strong-label="Silné heslo" placeholder="Heslo znovu"></Password>
+        <div v-if="errors.confirmPassword" class="error">{{ errors.confirmPassword }}</div>
+        <Button label="Odeslat" @click="validateForm"></Button>
 
         <!-- Success Message -->
         <Message icon="pi pi-check" v-if="showSuccessMessage" severity="success">Registrace proběhla úspěšně</Message>
@@ -65,23 +70,80 @@ export default {
       username: "",
       email: "",
       password: "",
-      repeat_password: "",
+      confirmPassword: "",
       role: "player",
       options: [
         {name: "Hráč", role: "player"},
         {name: "Majitel", role: "owner"}
       ],
-      showSuccessMessage: false // State for showing the success message
+      showSuccessMessage: false,
+      errors: {
+        username: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+        role: ""
+      }// State for showing the success message
     }
   },
   methods: {
     redirectToGoogle() {
       window.location.href = "http://localhost:8081/oauth2/authorization/google";
     },
+    validateUsername() {
+      const USERNAME_REGEX = /^[A-Za-z0-9]{5,32}$/;
+      if (!USERNAME_REGEX.test(this.username)) {
+        this.errors.username = "Uživatelské jméno musí mít 5 až 32 znaků a může obsahovat pouze písmena a čísla.";
+      } else {
+        this.errors.username = ""; // Remove error if valid
+      }
+    },
+    validateEmail() {
+      const EMAIL_REGEX = /^[\w._%+-]+@[\w.-]+\.[a-zA-Z]{2,}$/;
+      if (!EMAIL_REGEX.test(this.email)) {
+        this.errors.email = "Neplatný e-mail.";
+      } else {
+        this.errors.email = ""; // Remove error if valid
+      }
+    },
+    validatePassword() {
+      const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,32}$/;
+      if (!PASSWORD_REGEX.test(this.password)) {
+        this.errors.password = "Heslo musí být v délce 8 až 32 znaků a musí obsahovat alespoň jedno velké písmeno, jedno malé písmeno a jednu číslici.";
+      } else {
+        this.errors.password = ""; // Remove error if valid
+      }
+    },
+    validateRepeatPassword() {
+      if (this.confirmPassword !== this.password) {
+        this.errors.confirmPassword = "Hesla se neshodují.";
+      } else {
+        this.errors.confirmPassword = ""; // Remove error if valid
+      }
+    },
+    validateRole() {
+      if (!this.role) {
+        this.errors.role = "Musíte zvolit roli.";
+      } else {
+        this.errors.role = ""; // Remove error if valid
+      }
+    },
+    validateForm() {
+      this.validateUsername();
+      this.validateEmail();
+      this.validatePassword();
+      this.validateRepeatPassword();
+      this.validateRole();
+
+      if (Object.values(this.errors).every(error => error === "")) {
+        this.registerUser();
+      }
+    },
     async registerUser() {
       const user = {
         username: this.username,
         password: this.password,
+        confirmPassword: this.confirmPassword,
         email: this.email
       };
 
@@ -100,10 +162,28 @@ export default {
         // Redirect after a short delay
         setTimeout(() => {
           this.$router.push({ name: 'SignIn' }); // Adjust route name as needed
-        }, 3000); // Delay of 3 second
+        }, 3000); // Delay of 3 seconds
 
       } catch (error) {
         console.error("Error registering user:", error);
+      }
+    },
+    watch: {
+      username() {
+        this.validateUsername();
+      },
+      email() {
+        this.validateEmail();
+      },
+      password() {
+        this.validatePassword();
+        this.validateRepeatPassword(); // Also validate repeat_password when password changes
+      },
+      confirmPassword() {
+        this.validateRepeatPassword();
+      },
+      role() {
+        this.validateRole();
       }
     }
   }
@@ -232,6 +312,13 @@ export default {
 .gsi-material-button:not(:disabled):hover .gsi-material-button-state {
   background-color: #001d35;
   opacity: 8%;
+}
+
+.error {
+  color: #e04646;
+  font-size: 0.85em;
+  margin-top: -10px;
+  margin-bottom: 10px;
 }
 
 

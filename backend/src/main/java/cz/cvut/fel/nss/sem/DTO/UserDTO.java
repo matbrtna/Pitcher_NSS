@@ -81,45 +81,43 @@ public class UserDTO {
 
     }
 
-        @Getter
-        public static class Detailed {
-            private final String username;
-            private final String firstName;
-            private final String lastName;
-            private final Long user_id;
-            private final String email;
-            private final String type;
-            private ReservationCalendarDTO calendar = null;
-            private List<SportCenter> sportCenters = null;
+    @Getter
+    @Data
+    public static class Detailed {
+        private final String username;
+        private final String firstName;
+        private final String lastName;
+        private final Long user_id;
+        private final String email;
+        private final String type;
+        private final String phoneNumber;
+        private final String phoneCode;
+        private ReservationCalendarDTO calendar = null;
+        private List<SportCenter> sportCenters = null;
+        private BankAccount bankAccount = null;
+        private AddressDTO address = null; // Přidání adresy, pokud je potřeba
 
-            public Detailed(User user) {
-                this.username = user.getUsername();
-                this.firstName = user.getFirstName();
-                this.lastName = user.getLastName();
-                this.user_id = user.getUser_id();
-                this.email = user.getMailAddress();
-                this.type = user.getClass().getSimpleName();
-            }
-
-            private Detailed(Player player) {
-                this.username = player.getUsername();
-                this.firstName = player.getFirstName();
-                this.lastName = player.getLastName();
-                this.user_id = player.getUser_id();
-                this.email = player.getMailAddress();
-                this.type = player.getClass().getSimpleName();
+        // Konstruktor pro generického User
+        public Detailed(User user) {
+            this.username = user.getUsername();
+            this.firstName = user.getFirstName();
+            this.lastName = user.getLastName();
+            this.user_id = user.getUser_id();
+            this.email = user.getMailAddress();
+            this.type = user.getClass().getSimpleName();
+            this.phoneNumber = user.getPhoneNumber();
+            this.phoneCode = user.getPhoneCode();
+            if (user instanceof Player) {
+                Player player = (Player) user;
                 this.calendar = new ReservationCalendarDTO(player.getReservationCalendar());
-            }
-
-            public Detailed(Owner owner) {
-                this.firstName = owner.getFirstName();
-                this.username = owner.getUsername();
-                this.lastName = owner.getLastName();
-                this.user_id = owner.getUser_id();
-                this.email = owner.getMailAddress();
-                this.type = owner.getClass().getSimpleName();
+                this.address = new AddressDTO(player.getAddress()); // Přidáno
+                this.bankAccount = player.getBankAccount(); // Přidáno
+            } else if (user instanceof Owner) {
+                Owner owner = (Owner) user;
                 this.sportCenters = owner.getSportCenters();
+                this.address = new AddressDTO(owner.getAddress()); // Přidáno
+                this.bankAccount = owner.getBankAccount(); // Přidáno
             }
         }
     }
-
+}

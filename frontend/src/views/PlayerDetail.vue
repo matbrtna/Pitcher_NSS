@@ -95,7 +95,7 @@
         </ul>
       </div>
       <div class="surface-section col-5">
-        <PlayerReservationsList :reservations="player.reservations"/>
+        <PlayerReservationsList :reservations="player.calendar.reservation"/>
       </div>
     </div>
   </div>
@@ -133,12 +133,22 @@ export default {
       try {
         const response = await UserService.getUserById(userId);
         this.player = response.data;
-        console.log("Player profile response:", response.data)
+
+        // Initialize edit fields with player data
         this.editFirstName = this.player.firstName || '';
         this.editLastName = this.player.lastName || '';
         this.editPhoneNumber = this.player.phoneNumber || '';
-        this.editMailAddress = this.player.mailAddress || '';
+        this.editMailAddress = this.player.email || ''; // Opravený název pole na "email"
         this.editBankAccount = this.player.bankAccount || '';
+
+        // Pokud hráč má rezervace, připojte je do player objektu
+        if (this.player.calendar && this.player.calendar.reservations) {
+          this.player.calendar.reservations = response.data.calendar.reservations;
+        } else {
+          this.player.calendar = { reservations: [] };
+        }
+
+        console.log("Player profile response:", response.data);
       } catch (error) {
         console.error("Error při fetchování uživatele:", error);
       }
