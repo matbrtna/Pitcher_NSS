@@ -9,6 +9,7 @@ Tento projekt je systém rezervace sportovišť postavený v Java a Spring Boot.
 - **Java 17**: Projekt je postaven na Java 17, což zajišťuje kompatibilitu s moderními funkcemi a vylepšeními.
 - **Spring Boot**: Poskytuje framework pro budování RESTful API a správu konfigurace aplikace.
 - **PostgreSQL**: Relace databáze používaná pro ukládání dat aplikace.
+- **Hazelcast**: Je v tomto projektu použit na cachování určitých dat z API endpointů. 
 - **Docker**: Používá se pro kontejnerizaci aplikace a jejích závislostí.
 - **Docker Compose**: Spravuje multi-kontejnerové Docker aplikace, včetně služeb jako backend, databáze a další.
 
@@ -48,9 +49,6 @@ To spustí následující služby:
 - **frontend**: Frontendová služba běžící na portu 8080.
 - **backend**: Backendová služba běžící na portu 8081.
 - **db**: PostgreSQL databáze běžící na portu 5432.
-- **elasticsearch**: Elasticsearch služba (nepoužívá se v tomto projektu) běžící na portu 9200.
-- **zookeeper**: Zookeeper služba (požadovaná pro Kafka) běžící na portu 2181.
-- **kafka**: Kafka služba (nepoužívá se v tomto projektu) běžící na portu 9092.
 
 3. **Přístup k Aplikaci**
 
@@ -73,12 +71,6 @@ API endpointy jsou ve všech třídách v package Controller, níže příklad.
 ### Autentifikace
 
 - JWT autentifikace se používá k zabezpečení API endpointů. Třída `JwtAuthFilter` zpracovává autentifikaci prostřednictvím JWT tokenů.
-
-## Další Poznámky
-
-- **Caching**: Hazelcast není v tomto projektu použit.
-- **Messaging**: Kafka je nastavená v Docker Compose, ale není v aplikaci využívána.
-- **Elasticsearch**: Konfigurováno, ale v projektu není použito.
 
 ## Design Patterny
 
