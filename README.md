@@ -1,0 +1,95 @@
+# Systém Rezervace Sportovišť
+
+## Přehled
+
+Tento projekt je systém rezervace sportovišť postavený v Java a Spring Boot. Zahrnuje backendovou API pro správu rezervací, autentifikaci uživatelů a další funkcionality. Projekt využívá různé architektonické a design patterny a několik technologií k zajištění robustního řešení.
+
+## Použité Technologie
+
+- **Java 17**: Projekt je postaven na Java 17, což zajišťuje kompatibilitu s moderními funkcemi a vylepšeními.
+- **Spring Boot**: Poskytuje framework pro budování RESTful API a správu konfigurace aplikace.
+- **PostgreSQL**: Relace databáze používaná pro ukládání dat aplikace.
+- **Docker**: Používá se pro kontejnerizaci aplikace a jejích závislostí.
+- **Docker Compose**: Spravuje multi-kontejnerové Docker aplikace, včetně služeb jako backend, databáze a další.
+
+## Implementované Design Patterny
+
+1. **Singleton Pattern**: Třída `JwtService` je navržena jako singleton, aby zajistila používání jediného instance ve všech částech aplikace.
+
+2. **Factory Pattern**: `FieldController` používá tovární metody pro vytváření instancí filtrů, které se používají k validaci rezervací.
+
+3. **Strategy Pattern**: Filtry ve třídě `ReservationPipeline` fungují jako strategie aplikované na objekty rezervací.
+
+4. **Decorator Pattern**: Třída `CustomGrantedAuthority` implementuje `GrantedAuthority`, která přidává dodatečné chování k rolím uživatelů.
+
+5. **Template Method Pattern**: Třída `ReservationPipeline` používá šablonovou metodu (`process()`) pro zpracování rezervací prostřednictvím sekvence filtrů.
+
+## Jak Začít
+
+### Požadavky
+
+- Docker
+- Docker Compose
+
+### Spuštění Aplikace
+
+1. **Klonování Repozitáře**
+
+```
+git clone <url-repozitare> cd <adresar-repozitare>
+```
+
+2. **Sestavení a Start Kontejnerů**
+```
+docker-compose up --build
+```
+
+To spustí následující služby:
+- **frontend**: Frontendová služba běžící na portu 8080.
+- **backend**: Backendová služba běžící na portu 8081.
+- **db**: PostgreSQL databáze běžící na portu 5432.
+- **elasticsearch**: Elasticsearch služba (nepoužívá se v tomto projektu) běžící na portu 9200.
+- **zookeeper**: Zookeeper služba (požadovaná pro Kafka) běžící na portu 2181.
+- **kafka**: Kafka služba (nepoužívá se v tomto projektu) běžící na portu 9092.
+
+3. **Přístup k Aplikaci**
+
+- **Frontend**: [http://localhost:8080](http://localhost:8080)
+- **Backend**: [http://localhost:8081](http://localhost:8081)
+
+4. **Zastavení Kontejnerů**
+```
+docker-compose down
+```
+
+## API Endpoints
+
+### Field Controller
+
+- `GET /api/fields/getReservations/{field_id}`: Získá kalendář rezervací pro dané sportoviště.
+
+### Autentifikace
+
+- JWT autentifikace se používá k zabezpečení API endpointů. Třída `JwtAuthFilter` zpracovává autentifikaci prostřednictvím JWT tokenů.
+
+## Další Poznámky
+
+- **Caching**: Hazelcast není v tomto projektu použit.
+- **Messaging**: Kafka je nastavená v Docker Compose, ale není v aplikaci využívána.
+- **Elasticsearch**: Konfigurováno, ale v projektu není použito.
+
+## Design Patterny
+
+- **Singleton Pattern**: Použit v `JwtService`.
+- **Factory Pattern**: Použit pro vytváření instancí filtrů v `FieldController`.
+- **Strategy Pattern**: Filtry v `ReservationPipeline` fungují jako strategie.
+- **Decorator Pattern**: Použit v `CustomGrantedAuthority`.
+- **Template Method Pattern**: Použit v třídě `ReservationPipeline`.
+
+## Nasazení
+
+Pro nasazení na produkční server můžete použít platformy jako Heroku nebo jiné cloudové služby. Ujistěte se, že jsou správně nastavené proměnné prostředí a konfigurace.
+
+## Licence
+
+Tento projekt je licencován pod licencí MIT
