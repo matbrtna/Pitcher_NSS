@@ -1,4 +1,4 @@
-# Systém Rezervace Sportovišť
+# PITCHER, Systém Rezervace Sportovišť
 
 ## Přehled
 
