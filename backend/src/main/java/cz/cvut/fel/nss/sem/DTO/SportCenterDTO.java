@@ -16,14 +16,14 @@ public class SportCenterDTO {
         private Long sportCenterId;
         private Address address;
         private Long owner; // Assuming you only want owner's ID here
-        private List<FieldDTO.Detailed> fields; // Assuming Basic DTO for fields here
+        private List<FieldDTO.Basic> fields; // Assuming Basic DTO for fields here
 
         public Basic(SportCenter sportCenter) {
             sportCenterId = sportCenter.getSport_center_id();
             address = sportCenter.getAddress();
             owner = sportCenter.getOwner().getUser_id();
             fields = sportCenter.getFields().stream()
-                    .map(FieldDTO.Detailed::new)
+                    .map(FieldDTO.Basic::new)
                     .collect(Collectors.toList());
             name = sportCenter.getName();
         }
@@ -34,13 +34,13 @@ public class SportCenterDTO {
         private String name;
         private Long sportCenterId;
         private Address address;
-        private UserDTO.Detailed owner;
+        private UserDTO.Basic owner;
         private List<FieldDTO.Detailed> fields;
 
         public Detailed(SportCenter sportCenter) {
             sportCenterId = sportCenter.getSport_center_id();
             address = sportCenter.getAddress();
-            owner = new UserDTO.Detailed(sportCenter.getOwner());
+            owner = new UserDTO.Basic(sportCenter.getOwner());
             fields = sportCenter.getFields().stream()
                     .map(FieldDTO.Detailed::new)
                     .collect(Collectors.toList());

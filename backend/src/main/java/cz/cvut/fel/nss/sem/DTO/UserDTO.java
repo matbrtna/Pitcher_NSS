@@ -39,6 +39,20 @@ public class UserDTO {
             this.user_id = user.getUser_id();
 
         }
+
+        public Basic(Owner owner) {
+            this.username = owner.getUsername();
+            this.firstName = owner.getFirstName();
+            this.lastName = owner.getLastName();
+            this.user_id = owner.getUser_id();
+        }
+
+        public Basic(Player player) {
+            this.username = player.getUsername();
+            this.firstName = player.getFirstName();
+            this.lastName = player.getLastName();
+            this.user_id = player.getUser_id();
+        }
     }
 
     @Getter
@@ -96,7 +110,7 @@ public class UserDTO {
         private final String phoneNumber;
         private final String phoneCode;
         private ReservationCalendarDTO calendar = null;
-        private List<SportCenter> sportCenters = null;
+        private List<SportCenterDTO.Basic> sportCenters = null;
         private BankAccount bankAccount = null;
         private AddressDTO address = null; // Přidání adresy, pokud je potřeba
 
@@ -110,17 +124,34 @@ public class UserDTO {
             this.type = user.getClass().getSimpleName();
             this.phoneNumber = user.getPhoneNumber();
             this.phoneCode = user.getPhoneCode();
-            if (user instanceof Player) {
-                Player player = (Player) user;
-                this.calendar = new ReservationCalendarDTO(player.getReservationCalendar());
-                this.address = new AddressDTO(player.getAddress()); // Přidáno
-                this.bankAccount = player.getBankAccount(); // Přidáno
-            } else if (user instanceof Owner) {
-                Owner owner = (Owner) user;
-                this.sportCenters = owner.getSportCenters();
-                this.address = new AddressDTO(owner.getAddress()); // Přidáno
-                this.bankAccount = owner.getBankAccount(); // Přidáno
-            }
+        }
+
+        public Detailed(Owner owner) {
+            this.firstName = owner.getFirstName();
+            this.username = owner.getUsername();
+            this.lastName = owner.getLastName();
+            this.user_id = owner.getUser_id();
+            this.email = owner.getMailAddress();
+            this.phoneNumber = owner.getPhoneNumber();
+            log.info("owner");
+            this.phoneCode = owner.getPhoneCode();
+            this.type = owner.getClass().getSimpleName();
+
+            this.sportCenters = owner.getSportCenters().stream()
+                    .map(SportCenterDTO.Basic::new)  // Předpokládáme, že konstruktor Detailed přijímá SportCenter
+                    .collect(Collectors.toList());
+        }
+
+        public Detailed(Player player) {
+            this.username = player.getUsername();
+            this.firstName = player.getFirstName();
+            this.lastName = player.getLastName();
+            this.phoneNumber = player.getPhoneNumber();
+            this.phoneCode = player.getPhoneCode();
+            this.user_id = player.getUser_id();
+            this.email = player.getMailAddress();
+            this.type = player.getClass().getSimpleName();
+            this.calendar = new ReservationCalendarDTO(player.getReservationCalendar());
         }
     }
 }

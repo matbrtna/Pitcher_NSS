@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -57,7 +56,7 @@ public class UserController {
 
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN') || hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_PLAYER')")
     @CrossOrigin
-    @GetMapping("/{id}")
+    @GetMapping("/auth/{id}")
     public ResponseEntity<UserDTO.Detailed> getUserById(@PathVariable Long id) {
         UserDTO.Detailed userDTO = userService.getUserById(id);
         if (userDTO == null) {
@@ -92,9 +91,4 @@ public class UserController {
         return ResponseEntity.ok(token);
     }
 
-    @CrossOrigin
-    @PostMapping("/fill")
-    public ResponseEntity<Boolean> fillDB() {
-        return ResponseEntity.ok(userService.fillDB());
-    }
 }

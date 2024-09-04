@@ -16,7 +16,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/sport-centers")
-@EnableCaching
 public class SportCenterController {
 
     private final SportCenterService sportCenterService;
@@ -75,12 +74,5 @@ public class SportCenterController {
     public ResponseEntity<SportCenterDTO.Basic> getSportCenter(@PathVariable Long sport_center_id) {
         SportCenterDTO.Basic sportCenter = sportCenterService.getSportCenter(sport_center_id);
         return ResponseEntity.ok(sportCenter);
-    }
-
-    @CrossOrigin
-    @PostMapping("/fill")
-    public ResponseEntity<Boolean> fillField() {
-        boolean result = sportCenterService.fillField();
-        return ResponseEntity.ok(result);
     }
 }

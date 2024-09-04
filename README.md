@@ -13,6 +13,11 @@ Tento projekt je systém rezervace sportovišť postavený v Java a Spring Boot.
 - **Docker**: Používá se pro kontejnerizaci aplikace a jejích závislostí.
 - **Docker Compose**: Spravuje multi-kontejnerové Docker aplikace, včetně služeb jako backend, databáze a další.
 
+## Nepoužité Technologie
+
+- **Kafka**: Kafka v našem projektu nebyla použita.
+- **Elastic search**: Elastic search jsme původně použít chtěli, ale nakonec se to nepovedlo.
+
 ## Implementované Design Patterny
 
 1. **Singleton Pattern**: Třída `JwtService` je navržena jako singleton, aby zajistila používání jediného instance ve všech částech aplikace.

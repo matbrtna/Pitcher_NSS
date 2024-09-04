@@ -13,6 +13,7 @@ import cz.cvut.fel.nss.sem.repository.UserRepository;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
+@EnableCaching
 public class SportCenterService {
 
     private final SportCenterRepository sportCenterRepository;
@@ -125,47 +127,4 @@ public class SportCenterService {
         sportCenterRepository.save(sportCenter);
     }
 
-    public boolean fillField() {
-        for (int i = 1; i < 40; i++) {
-            Owner owner = Owner.builder()
-                    .firstName("Jane")
-                    .lastName("Smith")
-                    .username("janesmith" + i)
-                    .password("password456")
-                    .mailAddress("jane.smith@example.com")
-                    .phoneNumber("987654321")
-                    .phoneCode("5678")
-                    .address(Address.builder()
-                            .street("Broadway")
-                            .houseNumber("456")
-                            .city("Los Angeles")
-                            .postalCode("90001")
-                            .build())
-                    .build();
-            userRepository.save(owner);
-            SportCenter sportCenter = SportCenter.builder()
-                    .name("Luzanky")
-                    .fields(new ArrayList<>())
-                    .address(Address.builder()
-                            .street("Main Street")
-                            .houseNumber("123")
-                            .city("New York")
-                            .postalCode("10001")
-                            .build())
-                    .owner(owner).build();
-
-            sportCenterRepository.save(sportCenter);
-            owner.addSportCenter(sportCenter);
-            userRepository.save(owner);
-
-            Field field1 = Field.builder().width(250).length(250).sportCenter(sportCenter).build();
-            Field field2 = Field.builder().width(200).length(220).sportCenter(sportCenter).build();
-            Field field3 = Field.builder().width(150).length(200).sportCenter(sportCenter).build();
-
-            fieldRepository.save(field1);
-            fieldRepository.save(field2);
-            fieldRepository.save(field3);
-        }
-        return true;
-    }
 }

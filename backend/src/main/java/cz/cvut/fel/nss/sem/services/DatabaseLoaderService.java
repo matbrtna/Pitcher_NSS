@@ -1,4 +1,4 @@
-package cz.cvut.fel.nss.sem.utilities;
+package cz.cvut.fel.nss.sem.services;
 
 import cz.cvut.fel.nss.sem.entities.Address;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
@@ -9,6 +9,7 @@ import cz.cvut.fel.nss.sem.entities.users.Owner;
 import cz.cvut.fel.nss.sem.entities.users.Player;
 import cz.cvut.fel.nss.sem.repository.*;
 import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,17 +19,18 @@ import java.util.ArrayList;
 @Service
 public class DatabaseLoaderService {
 
-    private final PlayerRepository playerRepository;
-    private final OwnerRepository ownerRepository;
+    @Autowired
     private final UserRepository userRepository;
+    @Autowired
     private final SportCenterRepository sportCenterRepository;
+    @Autowired
     private final FieldRepository fieldRepository;
+    @Autowired
     private final ReservationRepository reservationRepository;
+
     PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-    public DatabaseLoaderService(PlayerRepository playerRepository, OwnerRepository ownerRepository, ReservationRepository reservationRepository, UserRepository userRepository, SportCenterRepository sportCenterRepository, FieldRepository fieldRepository) {
-        this.playerRepository = playerRepository;
-        this.ownerRepository = ownerRepository;
+    public DatabaseLoaderService( ReservationRepository reservationRepository, UserRepository userRepository, SportCenterRepository sportCenterRepository, FieldRepository fieldRepository) {
         this.sportCenterRepository = sportCenterRepository;
         this.fieldRepository = fieldRepository;
         this.reservationRepository = reservationRepository;

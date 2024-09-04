@@ -16,9 +16,6 @@ import java.util.stream.Collectors;
 public class ReservationCalendarDTO {
 
     private List<ReservationDTO.Basic> reservations;
-    PlayerRepository playerRepository;
-    FieldRepository fieldRepository;
-    ReservationRepository reservationRepository;
 
 
     public ReservationCalendarDTO(ReservationCalendar calendar) {
@@ -30,12 +27,21 @@ public class ReservationCalendarDTO {
         ReservationCalendar calendar = new ReservationCalendar();
 
         List<Reservation> reservationList = this.reservations.stream()
-                .map(reservationDTO -> reservationRepository.findByReservationId(reservationDTO.getReservationId()))
-                .filter(reservation -> reservation != null)  // Odfiltruje případné null hodnoty
+                .map(reservationDTO -> {
+                    Reservation reservation = new Reservation();
+                    reservation.setReservation_id(reservationDTO.getReservationId());
+                    reservation.setReservatingPlayer(reservationDTO.getPlayerRepository().findByPlayerId(reservationDTO.getPlayerId()));
+                    reservation.setReservatedField(reservationDTO.getFieldRepository().findByFieldId(reservationDTO.getFieldId()));
+                    reservation.setStartDateHour(reservationDTO.getStartDateHour());
+                    reservation.setEndDateHour(reservationDTO.getEndDateHour());
+                    return reservation;
+                })
                 .collect(Collectors.toList());
+
         calendar.setReservations(reservationList);
         return calendar;
     }
+
 
 
 }

@@ -166,25 +166,6 @@ public class UserService {
         }
     }
 
-    public boolean fillDB() {
-        Address address = new Address("Main Street", "123", "Springfield", "12345");
-        Address billingAddress = new Address("Elm Street", "456", "Shelbyville", "54321");
-        Player player = new Player(
-                17L,
-                "John",
-                "Doe",
-                "admin",
-                passwordEncoder.encode("heslo123"),
-                address,
-                "john.doe@example.com",
-                "123456789",
-                "001",
-                billingAddress
-        );
-        userRepository.save(player);
-        return true;
-    }
-
     private void checkCollidingUser(String username) {
         Optional<User> collidingUser = userRepository.findByUserUsername(username);
         if (collidingUser.isPresent()) {
