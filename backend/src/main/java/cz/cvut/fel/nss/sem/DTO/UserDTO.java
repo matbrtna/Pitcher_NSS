@@ -5,6 +5,7 @@ import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
 import cz.cvut.fel.nss.sem.entities.users.Admin;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import cz.cvut.fel.nss.sem.entities.users.Player;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Data
 public class UserDTO {
 

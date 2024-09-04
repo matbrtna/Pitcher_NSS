@@ -125,13 +125,19 @@ public class ReservationController {
         checkReservationAvailability(input);
         Reservation reservation = generateReservationFromInput(input);
 
+
         PaymentFilter paymentFilter = new PaymentFilter(playerRepository);
         paymentFilter.execute(reservation);
 
-        reservation.getReservatingPlayer().addReservation(reservation);
+        Player player= reservation.getReservatingPlayer();
+        player.addReservation(reservation);
+        logger.info(player.toString());
         reservation.getReservatedField().addReservation(reservation);
+        Reservation savedReservation = reservationRepository.save(reservation);
+        Player savedPlayer= playerRepository.save(player);
+        logger.info(savedPlayer.toString());
 
-        Reservation savedReservation = reservationRepository.save(reservation); // Uložení rezervace
+         // Uložení rezervace
 
         ReservationDTO.Basic ret = new ReservationDTO.Basic(savedReservation);
         return ResponseEntity.ok(ret);
