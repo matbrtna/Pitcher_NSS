@@ -36,7 +36,7 @@ Tento projekt je systém rezervace sportovišť postavený v Java a Spring Boot.
 1. **Klonování Repozitáře**
 
 ```
-git clone <url-repozitare> cd <adresar-repozitare>
+git clone https://gitlab.fel.cvut.cz/brtnamat/nss && cd nss
 ```
 
 2. **Sestavení a Start Kontejnerů**
@@ -63,6 +63,8 @@ docker-compose down
 ```
 
 ## API Endpoints
+
+API endpointy jsou ve všech třídách v package Controller, níže příklad.
 
 ### Field Controller
 
