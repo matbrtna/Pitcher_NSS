@@ -95,7 +95,7 @@
         </ul>
       </div>
       <div class="surface-section col-5">
-        <PlayerReservationsList :reservations="player.calendar.reservation"/>
+        <PlayerReservationsList :reservations="player.calendar.reservations"/>
       </div>
     </div>
   </div>
@@ -107,7 +107,7 @@ import UserService from "@/services/UserService";
 import Button from "primevue/button";
 import Avatar from "primevue/avatar";
 import PlayerReservationsList from "@/components/PlayerReservationsList.vue";
-
+//TODO:Fix update form
 export default {
   components: {
     PlayerReservationsList,
@@ -134,19 +134,16 @@ export default {
         const response = await UserService.getUserById(userId);
         this.player = response.data;
 
+        // Ensure player.calendar.reservations is an array
+        this.player.calendar = this.player.calendar || {};
+        this.player.calendar.reservations = this.player.calendar.reservations || [];
+
         // Initialize edit fields with player data
         this.editFirstName = this.player.firstName || '';
         this.editLastName = this.player.lastName || '';
         this.editPhoneNumber = this.player.phoneNumber || '';
-        this.editMailAddress = this.player.email || ''; // Opravený název pole na "email"
+        this.editMailAddress = this.player.mailAddress || '';
         this.editBankAccount = this.player.bankAccount || '';
-
-        // Pokud hráč má rezervace, připojte je do player objektu
-        if (this.player.calendar && this.player.calendar.reservations) {
-          this.player.calendar.reservations = response.data.calendar.reservations;
-        } else {
-          this.player.calendar = { reservations: [] };
-        }
 
         console.log("Player profile response:", response.data);
       } catch (error) {
@@ -154,24 +151,29 @@ export default {
       }
     },
     async updateProfile() {
+      const updatedProfile = {
+        firstName: this.editFirstName,
+        lastName: this.editLastName,
+        phoneNumber: this.editPhoneNumber,
+        mailAddress: this.editMailAddress,
+        bankAccount: this.editBankAccount
+      };
+
+      // Log the updated profile JSON to the console
+      console.log("Updated profile JSON:", JSON.stringify(updatedProfile, null, 2));
+
       try {
-        await UserService.updatePlayerProfile(this.player.user_id, {
-          firstName: this.editFirstName,
-          lastName: this.editLastName,
-          phoneNumber: this.editPhoneNumber,
-          mailAddress: this.editMailAddress,
-          bankAccount: this.editBankAccount
-        });
-        this.$toast.add({ severity: 'success', summary: 'Success', detail: 'Profile updated.' });
+        await UserService.updatePlayerProfile(this.player.userId, updatedProfile);
+        this.$toast.add({severity: 'success', summary: 'Success', detail: 'Profile updated.'});
         // Update the player data in local state
         this.player.firstName = this.editFirstName;
         this.player.lastName = this.editLastName;
         this.player.phoneNumber = this.editPhoneNumber;
-        this.player.mailAddress = this.editMailAddress;
+        this.player.email = this.editMailAddress;
         this.player.bankAccount = this.editBankAccount;
       } catch (error) {
         console.error("Error při aktualizaci profilu:", error);
-        this.$toast.add({ severity: 'error', summary: 'Error', detail: 'Failed to update profile.' });
+        this.$toast.add({severity: 'error', summary: 'Error', detail: 'Failed to update profile.'});
       }
     }
   }

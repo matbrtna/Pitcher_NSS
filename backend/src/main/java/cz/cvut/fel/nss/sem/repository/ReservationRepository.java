@@ -10,17 +10,17 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
-    @Query("SELECT r FROM Reservation r WHERE r.reservatedField.field_id=:reservation_field_id AND r.startDateHour=:reservation_start")
-    List<Reservation> findConflictingReservations(@Param("reservation_field_id") Long reservation_field_id, @Param("reservation_start") LocalDateTime reservation_start);
+    @Query("SELECT r FROM Reservation r WHERE r.reservatedField.fieldId=:reservationFieldId AND r.startDateHour=:reservationStart")
+    List<Reservation> findConflictingReservations(@Param("reservationFieldId") Long reservationFieldId, @Param("reservationStart") LocalDateTime reservationStart);
 
 
-    @Query("SELECT r FROM Reservation r WHERE r.reservatedField.field_id = :reservation_field_id " +
-           "AND (r.startDateHour < :reservation_end AND (r.endDateHour > :reservation_start OR r.endDateHour = :reservation_end)) ")
-    List<Reservation> findConflictingReservations(@Param("reservation_field_id") Long reservation_field_id,
-                                                  @Param("reservation_start") LocalDateTime reservation_start,
-                                                  @Param("reservation_end") LocalDateTime reservation_end);
+    @Query("SELECT r FROM Reservation r WHERE r.reservatedField.fieldId = :reservationFieldId " +
+           "AND (r.startDateHour < :reservationEnd AND (r.endDateHour > :reservationStart OR r.endDateHour = :reservationEnd)) ")
+    List<Reservation> findConflictingReservations(@Param("reservationFieldId") Long reservationFieldId,
+                                                  @Param("reservationStart") LocalDateTime reservationStart,
+                                                  @Param("reservationEnd") LocalDateTime reservationEnd);
 
-    @Query("SELECT r FROM Reservation r WHERE r.reservation_id= :reservation_id")
-    Reservation findByReservationId(@Param("reservation_id") Long reservation_id);
+    @Query("SELECT r FROM Reservation r WHERE r.reservationId= :reservationId")
+    Reservation findByReservationId(@Param("reservationId") Long reservationId);
 }
 

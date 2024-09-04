@@ -18,30 +18,30 @@
         <i class="pi pi-angle-right text-500 line-height-3"></i>
       </li>
       <li>
-        <span class="text-900 line-height-3">{{ sport_center.name }}</span>
+        <span class="text-900 line-height-3">{{ sportCenter.name }}</span>
       </li>
     </ul>
     <div class="flex align-items-start flex-column lg:justify-content-between lg:flex-row">
       <div>
-        <div class="font-medium text-3xl text-900">{{ sport_center.name }}</div>
+        <div class="font-medium text-3xl text-900">{{ sportCenter.name }}</div>
       </div>
     </div>
   </div>
     <Divider/>
   <div class="surface-section px-4 md:px-6 lg:px-8 mt-6">
-    <div v-if="sport_center">
+    <div v-if="sportCenter">
       <div class="overflow-hidden mb-5 background-image border-round" style="height: 300px"></div>
-      <div class="text-900 font-bold text-4xl">{{ sport_center.name }}</div>
+      <div class="text-900 font-bold text-4xl">{{ sportCenter.name }}</div>
       <div class="flex flex-row align-items-center mb-5">
         <i class="pi pi-map-marker mr-3"></i>
         <div class="flex flex-column">
-          <p>{{ sport_center.address.street }}, {{ sport_center.address.houseNumber }}
-            {{ sport_center.address.postalCode }} {{ sport_center.address.city }}</p>
+          <p>{{ sportCenter.address.street }}, {{ sportCenter.address.houseNumber }}
+            {{ sportCenter.address.postalCode }} {{ sportCenter.address.city }}</p>
         </div>
       </div>
       <h3>Rezervace</h3>
       <div class="flex align-items-center justify-content-center w-full min-h-full">
-        <FieldReservation class="w-full" :fields="sport_center.fields"></FieldReservation>
+        <FieldReservation class="w-full" :fields="sportCenter.fields"></FieldReservation>
       </div>
     </div>
 
@@ -64,7 +64,7 @@ export default {
   },
   data() {
     return {
-      sport_center: null
+      sportCenter: null
     };
   },
   created() {
@@ -75,7 +75,7 @@ export default {
     fetchSportCenterById(sportCenterId) {
       SportCenterService.getSportCenterById(sportCenterId)
           .then(response => {
-            this.sport_center = response.data;
+            this.sportCenter = response.data;
             console.log("Fetchnuté sportovní centrum:", response.data)
           })
           .catch(error => {

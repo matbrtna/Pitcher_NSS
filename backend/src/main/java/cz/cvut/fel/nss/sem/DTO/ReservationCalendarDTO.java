@@ -29,7 +29,7 @@ public class ReservationCalendarDTO {
         List<Reservation> reservationList = this.reservations.stream()
                 .map(reservationDTO -> {
                     Reservation reservation = new Reservation();
-                    reservation.setReservation_id(reservationDTO.getReservationId());
+                    reservation.setReservationId(reservationDTO.getReservationId());
                     reservation.setReservatingPlayer(reservationDTO.getPlayerRepository().findByPlayerId(reservationDTO.getPlayerId()));
                     reservation.setReservatedField(reservationDTO.getFieldRepository().findByFieldId(reservationDTO.getFieldId()));
                     reservation.setStartDateHour(reservationDTO.getStartDateHour());

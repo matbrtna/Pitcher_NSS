@@ -25,7 +25,7 @@ class UserService{
     }
 
     getUserById(userId){
-        return apiClient.get(`${USERS_API_BASE_URL}/${userId}`);
+        return apiClient.get(`${USERS_API_BASE_URL}/auth/${userId}`);
     }
 
     updatePlayerProfile(userId, updatedDetails) {

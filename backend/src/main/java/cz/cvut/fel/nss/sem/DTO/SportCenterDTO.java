@@ -19,9 +19,9 @@ public class SportCenterDTO {
         private List<FieldDTO.Basic> fields; // Assuming Basic DTO for fields here
 
         public Basic(SportCenter sportCenter) {
-            sportCenterId = sportCenter.getSport_center_id();
+            sportCenterId = sportCenter.getSportCenterId();
             address = sportCenter.getAddress();
-            owner = sportCenter.getOwner().getUser_id();
+            owner = sportCenter.getOwner().getUserId();
             fields = sportCenter.getFields().stream()
                     .map(FieldDTO.Basic::new)
                     .collect(Collectors.toList());
@@ -38,7 +38,7 @@ public class SportCenterDTO {
         private List<FieldDTO.Detailed> fields;
 
         public Detailed(SportCenter sportCenter) {
-            sportCenterId = sportCenter.getSport_center_id();
+            sportCenterId = sportCenter.getSportCenterId();
             address = sportCenter.getAddress();
             owner = new UserDTO.Basic(sportCenter.getOwner());
             fields = sportCenter.getFields().stream()

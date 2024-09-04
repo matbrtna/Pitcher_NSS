@@ -59,6 +59,7 @@ public class Player extends User {
 
     public void addReservation(Reservation reservation) {
         reservationCalendar.addReservation(reservation);
+        System.out.println(reservationCalendar.getReservations());
     }
 
 

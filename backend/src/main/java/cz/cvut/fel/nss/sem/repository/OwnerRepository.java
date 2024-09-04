@@ -8,8 +8,8 @@ import org.springframework.data.repository.query.Param;
 
 
 public interface OwnerRepository extends JpaRepository<Owner, Long> {
-    @Query("SELECT o FROM Owner o WHERE o.user_id= :user_id")
-    Owner findByOwnerId(@Param("user_id") Long user_id);
+    @Query("SELECT o FROM Owner o WHERE o.userId= :userId")
+    Owner findByOwnerId(@Param("userId") Long userId);
 
     @Query("SELECT o FROM Owner o WHERE o.username= :username")
     Owner findByOwnerUsername(@Param("username") String username);

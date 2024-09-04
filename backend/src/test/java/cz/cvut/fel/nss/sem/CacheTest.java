@@ -37,7 +37,7 @@ public class CacheTest {
     public void testCaching() {
         // Vytvoření mock sportovního centra
         SportCenter mockSportCenter = SportCenter.builder()
-                .sport_center_id(1L)
+                .sportCenterId(1L)
                 .address(new Address("Main Street", "123", "New York", "10001"))
                 .build();
 

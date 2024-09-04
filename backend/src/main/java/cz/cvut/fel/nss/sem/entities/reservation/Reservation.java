@@ -18,14 +18,14 @@ import java.time.LocalDateTime;
 public class Reservation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long reservation_id;
+    Long reservationId;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "userId")
     Player reservatingPlayer;
 
     @ManyToOne
-    @JoinColumn(name = "field_id")
+    @JoinColumn(name = "fieldId")
     Field reservatedField;
 
     @Embedded

@@ -11,6 +11,6 @@ public interface FieldRepository extends JpaRepository<Field, Long> {
         @Query("SELECT f FROM Field f WHERE f.length = :length AND f.width = :width")
         List<Field> findByWidthAndLength(@Param("length") Integer length, @Param("width") Integer width);
 
-        @Query("SELECT f FROM Field f WHERE f.field_id= :field_id")
-        Field findByFieldId(@Param("field_id") Long field_id);
+        @Query("SELECT f FROM Field f WHERE f.fieldId= :fieldId")
+        Field findByFieldId(@Param("fieldId") Long fieldId);
 }

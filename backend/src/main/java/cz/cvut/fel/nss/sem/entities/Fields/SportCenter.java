@@ -19,33 +19,33 @@ public class SportCenter {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long sport_center_id;
+    Long sportCenterId;
 
     @Column(name = "name")
     private String name;
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "sport_center_id")
+    @JoinColumn(name = "sportCenterId")
     @Builder.Default
     private List<Field> fields = new ArrayList<>();
 
     @Embedded
     @AttributeOverrides({
-            @AttributeOverride(name = "street", column = @Column(name = "sports_center_street")),
-            @AttributeOverride(name = "houseNumber", column = @Column(name = "sports_center_house_number")),
-            @AttributeOverride(name = "city", column = @Column(name = "sports_center_city")),
-            @AttributeOverride(name = "postalCode", column = @Column(name = "sports_center_postal_code"))
+            @AttributeOverride(name = "street", column = @Column(name = "sportsCenterStreet")),
+            @AttributeOverride(name = "houseNumber", column = @Column(name = "sportsCenterHouseNumber")),
+            @AttributeOverride(name = "city", column = @Column(name = "sportsCenterCity")),
+            @AttributeOverride(name = "postalCode", column = @Column(name = "sportsCenterPostalCode"))
     })
     Address address;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "userId", nullable = false)
     Owner owner;
 
 
     public Field findField(Long id) {
         for(Field field : fields) {
-            if (field.getField_id().equals(id)) {
+            if (field.getFieldId().equals(id)) {
                 return field;
             }
         }

@@ -160,7 +160,7 @@ public class UserService {
     public String authenticateAndGetToken(AuthRequest authRequest) {
         User userPre = userRepository.findByUserUsername(authRequest.getUsername()).orElseThrow(() -> new UsernameNotFoundException("Invalid user request!"));
         if (passwordEncoder.matches(authRequest.getPassword(), userPre.getPassword())) {
-            return jwtService.generateToken(userPre.getUsername(), userPre.getUser_id(), userPre.getAuthorities());
+            return jwtService.generateToken(userPre.getUsername(), userPre.getUserId(), userPre.getAuthorities());
         } else {
             throw new IllegalArgumentException("Wrong password");
         }

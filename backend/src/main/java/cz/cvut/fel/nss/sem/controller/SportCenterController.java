@@ -34,12 +34,12 @@ public class SportCenterController {
 
     @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
     @CrossOrigin
-    @PostMapping("/{sport_center_id}/addField")
+    @PostMapping("/{sportCenterId}/addField")
     public ResponseEntity<Field> addFieldToSportCenter(
-            @PathVariable Long sport_center_id,
+            @PathVariable Long sportCenterId,
             @RequestParam Integer width,
             @RequestParam Integer length) {
-        Field field = sportCenterService.addFieldToSportCenter(sport_center_id, width, length);
+        Field field = sportCenterService.addFieldToSportCenter(sportCenterId, width, length);
         return ResponseEntity.ok(field);
     }
 
@@ -54,25 +54,25 @@ public class SportCenterController {
     @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
     @CrossOrigin
     @DeleteMapping("/removeSportCenter")
-    public ResponseEntity<Boolean> removeSportCenter(@RequestParam Long sport_center_id) throws ResourceNotFoundException {
-        boolean result = sportCenterService.removeSportCenter(sport_center_id);
+    public ResponseEntity<Boolean> removeSportCenter(@RequestParam Long sportCenterId) throws ResourceNotFoundException {
+        boolean result = sportCenterService.removeSportCenter(sportCenterId);
         return ResponseEntity.ok(result);
     }
 
     @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
     @CrossOrigin
-    @DeleteMapping("/{sport_center_id}/removeField/{field_id}")
+    @DeleteMapping("/{sportCenterId}/removeField/{fieldId}")
     public ResponseEntity<Void> removeFieldFromSportCenter(
-            @PathVariable Long sport_center_id,
-            @PathVariable Long field_id) {
-        sportCenterService.removeFieldFromSportCenter(sport_center_id, field_id);
+            @PathVariable Long sportCenterId,
+            @PathVariable Long fieldId) {
+        sportCenterService.removeFieldFromSportCenter(sportCenterId, fieldId);
         return ResponseEntity.ok().build();
     }
 
     @CrossOrigin
-    @GetMapping("/{sport_center_id}")
-    public ResponseEntity<SportCenterDTO.Basic> getSportCenter(@PathVariable Long sport_center_id) {
-        SportCenterDTO.Basic sportCenter = sportCenterService.getSportCenter(sport_center_id);
+    @GetMapping("/{sportCenterId}")
+    public ResponseEntity<SportCenterDTO.Basic> getSportCenter(@PathVariable Long sportCenterId) {
+        SportCenterDTO.Basic sportCenter = sportCenterService.getSportCenter(sportCenterId);
         return ResponseEntity.ok(sportCenter);
     }
 }

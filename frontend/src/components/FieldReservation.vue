@@ -267,8 +267,8 @@ export default {
 
       // Formátování data a času do požadovaného formátu
       return {
-        player_id: this.authStore.getUser?.id,
-        field_id: this.selectedFieldId,
+        playerId: this.authStore.getUser?.id,
+        fieldId: this.selectedFieldId,
         startDateHour: startDateTime.toISOString().slice(0, 19), // ISO string without milliseconds and timezone
         endDateHour: endDateTime.toISOString().slice(0, 19)
       };

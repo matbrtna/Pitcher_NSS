@@ -17,9 +17,9 @@ public class FieldController {
         this.fieldService = fieldService;
     }
 
-    @GetMapping(path = "getReservations/{field_id}")
-    public ResponseEntity<ReservationCalendarDTO> getFieldReservations(@PathVariable Long field_id) {
-        ReservationCalendarDTO reservationCalendarDTO = fieldService.getFieldReservations(field_id);
+    @GetMapping(path = "getReservations/{fieldId}")
+    public ResponseEntity<ReservationCalendarDTO> getFieldReservations(@PathVariable Long fieldId) {
+        ReservationCalendarDTO reservationCalendarDTO = fieldService.getFieldReservations(fieldId);
         return ResponseEntity.ok(reservationCalendarDTO);
     }
 }

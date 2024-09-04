@@ -123,7 +123,7 @@ public class SportCenterService {
             }
         }
 
-        sportCenter.getFields().removeIf(field -> field.getField_id().equals(fieldId));
+        sportCenter.getFields().removeIf(field -> field.getFieldId().equals(fieldId));
         sportCenterRepository.save(sportCenter);
     }
 

@@ -62,6 +62,7 @@ public class UserController {
         if (userDTO == null) {
             return ResponseEntity.notFound().build();
         }
+        System.out.println(userDTO.getCalendar().getReservations());
         return ResponseEntity.ok(userDTO);
     }
 

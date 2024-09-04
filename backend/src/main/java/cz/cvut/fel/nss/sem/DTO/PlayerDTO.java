@@ -25,7 +25,7 @@ public class PlayerDTO {
         private String username;
 
         public Basic(Player player) {
-            this.playerId = player.getUser_id();
+            this.playerId = player.getUserId();
             this.firstName = player.getFirstName();
             this.lastName = player.getLastName();
             this.username = player.getUsername();
@@ -46,7 +46,7 @@ public class PlayerDTO {
         private ReservationCalendarDTO reservationCalendar;
 
         public Detailed(Player player) {
-            this.playerId = player.getUser_id();
+            this.playerId = player.getUserId();
             this.firstName = player.getFirstName();
             this.lastName = player.getLastName();
             this.username = player.getUsername();

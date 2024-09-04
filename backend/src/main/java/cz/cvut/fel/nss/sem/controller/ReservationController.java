@@ -26,9 +26,9 @@ public class ReservationController {
 
     @PreAuthorize("hasAuthority('ROLE_PLAYER') || hasAnyAuthority('ROLE_OWNER')")
     @CrossOrigin
-    @GetMapping("/{reservation_id}")
-    public ResponseEntity<ReservationDTO.Detailed> getReservation(@PathVariable Long reservation_id) {
-        return ResponseEntity.ok(reservationService.getReservation(reservation_id));
+    @GetMapping("/{reservationId}")
+    public ResponseEntity<ReservationDTO.Detailed> getReservation(@PathVariable Long reservationId) {
+        return ResponseEntity.ok(reservationService.getReservation(reservationId));
     }
 
     @CrossOrigin

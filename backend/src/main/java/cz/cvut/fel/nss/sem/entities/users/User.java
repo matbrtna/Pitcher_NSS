@@ -17,7 +17,7 @@ import java.util.Collection;
 @NoArgsConstructor
 @AllArgsConstructor
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
+@DiscriminatorColumn(name = "userType", discriminatorType = DiscriminatorType.STRING)
 @Getter
 @Setter
 @Table(name = "users")
@@ -26,13 +26,13 @@ abstract public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="user_id", unique = true, nullable = false)
-    Long user_id;
+    @Column(name="userId", unique = true, nullable = false)
+    Long userId;
 
-    @Column(columnDefinition = "VARCHAR(50)", name = "first_name")
+    @Column(columnDefinition = "VARCHAR(50)", name = "firstName")
     String firstName;
 
-    @Column(columnDefinition = "VARCHAR(50)", name = "last_name")
+    @Column(columnDefinition = "VARCHAR(50)", name = "lastName")
     String lastName;
     @JsonIgnore
     @Column(columnDefinition = "VARCHAR(100)", name = "username")
@@ -43,28 +43,28 @@ abstract public class User {
     @Column(columnDefinition = "VARCHAR(255)", name = "email")
     String mailAddress;
     @JsonIgnore
-    @Column(columnDefinition = "VARCHAR(9)", name = "phone_number")
+    @Column(columnDefinition = "VARCHAR(9)", name = "phoneNumber")
     String phoneNumber;
     @JsonIgnore
-    @Column(columnDefinition = "VARCHAR(4)", name = "phone_code")
+    @Column(columnDefinition = "VARCHAR(4)", name = "phoneCode")
     String phoneCode;
     @JsonIgnore
     @Embedded
     @AttributeOverrides({
-            @AttributeOverride(name = "street", column = @Column(name = "user_street")),
-            @AttributeOverride(name = "houseNumber", column = @Column(name = "user_house_number")),
-            @AttributeOverride(name = "city", column = @Column(name = "user_city")),
-            @AttributeOverride(name = "postalCode", column = @Column(name = "user_postal_code"))
+            @AttributeOverride(name = "street", column = @Column(name = "userStreet")),
+            @AttributeOverride(name = "houseNumber", column = @Column(name = "userHouseNumber")),
+            @AttributeOverride(name = "city", column = @Column(name = "userCity")),
+            @AttributeOverride(name = "postalCode", column = @Column(name = "userPostalCode"))
     })
     private Address address;
 
     @JsonIgnore
     @Embedded
     @AttributeOverrides({
-            @AttributeOverride(name = "street", column = @Column(name = "billing_street")),
-            @AttributeOverride(name = "houseNumber", column = @Column(name = "billing_house_number")),
-            @AttributeOverride(name = "city", column = @Column(name = "billing_city")),
-            @AttributeOverride(name = "postalCode", column = @Column(name = "billing_postal_code"))
+            @AttributeOverride(name = "street", column = @Column(name = "billingStreet")),
+            @AttributeOverride(name = "houseNumber", column = @Column(name = "billingHouseNumber")),
+            @AttributeOverride(name = "city", column = @Column(name = "billingCity")),
+            @AttributeOverride(name = "postalCode", column = @Column(name = "billingPostalCode"))
     })
     private Address billingAddress;
 

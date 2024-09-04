@@ -40,9 +40,9 @@ public class ReservationService {
         this.fieldRepository = fieldRepository;
     }
 
-    @Cacheable(value = "reservation", key = "#reservation_id")
-    public ReservationDTO.Detailed getReservation(Long reservation_id) {
-        Reservation reservation = reservationRepository.findById(reservation_id)
+    @Cacheable(value = "reservation", key = "#reservationId")
+    public ReservationDTO.Detailed getReservation(Long reservationId) {
+        Reservation reservation = reservationRepository.findById(reservationId)
                 .orElseThrow(() -> new ResourceNotFoundException("Reservation not found"));
         return new ReservationDTO.Detailed(reservation);
     }
@@ -97,8 +97,8 @@ public class ReservationService {
 
     private Reservation generateReservationFromInput(ReservationDTO.Creating input) {
         return new Reservation(
-                playerRepository.findByPlayerId(input.getPlayer_id()),
-                fieldRepository.findByFieldId(input.getField_id()),
+                playerRepository.findByPlayerId(input.getPlayerId()),
+                fieldRepository.findByFieldId(input.getFieldId()),
                 new Payment(),
                 input.getStartDateHour(),
                 input.getEndDateHour()

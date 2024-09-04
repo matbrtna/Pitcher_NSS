@@ -23,10 +23,10 @@ public class FieldValidationFilter implements Filter<Reservation>{
         logger.info("Entering execute method field");
 
         // Find the field by ID
-        Field field = fieldRepository.findByFieldId(input.getReservatedField().getField_id());
+        Field field = fieldRepository.findByFieldId(input.getReservatedField().getFieldId());
         if (field == null) {
-            logger.warn("Field with ID {} not found", input.getReservatedField().getField_id());
-            throw new Exception("Field with ID " + input.getReservatedField().getField_id() + " not found");
+            logger.warn("Field with ID {} not found", input.getReservatedField().getFieldId());
+            throw new Exception("Field with ID " + input.getReservatedField().getFieldId() + " not found");
 
         }
         return input; // 200 OK

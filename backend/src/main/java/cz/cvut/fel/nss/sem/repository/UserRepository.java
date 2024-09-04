@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
-        @Query("SELECT u FROM User u WHERE u.user_id= :user_id")
-        User findByUserId(@Param("user_id") Long user_id);
+        @Query("SELECT u FROM User u WHERE u.userId= :userId")
+        User findByUserId(@Param("userId") Long userId);
 
 
         @Query("SELECT u FROM User u WHERE u.username= :username")

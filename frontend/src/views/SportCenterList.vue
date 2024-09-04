@@ -55,8 +55,8 @@
       </div>
     </div>
     <div class="sport-center-list">
-      <SportCenterCard v-for="sport_center in filteredSportCenters" :key="sport_center.sportCenterId"
-                       :sport_center="sport_center"/>
+      <SportCenterCard v-for="sportCenter in filteredSportCenters" :key="sportCenter.sportCenterId"
+                       :sportCenter="sportCenter"/>
     </div>
   </div>
 </template>
@@ -81,7 +81,7 @@ export default {
   },
   data() {
     return {
-      sport_centers: [],
+      sportCenters: [],
       filters: {
         name: '',
         fieldsCount: null,
@@ -95,27 +95,27 @@ export default {
     fetchSportCenters() {
       SportCenterService.getAllSportCenters()
           .then(response => {
-            this.sport_centers = response.data;
+            this.sportCenters = response.data;
             // Inicializujeme filteredSportCenters po načtení sportovních center
-            this.filteredSportCenters = [...this.sport_centers];
+            this.filteredSportCenters = [...this.sportCenters];
           })
           .catch(error => {
             console.error("Error při fetchování dat: ", error);
           });
     },
     applyFilters() {
-      this.filteredSportCenters = this.sport_centers.filter(sport_center => {
+      this.filteredSportCenters = this.sportCenters.filter(sportCenter => {
         const fieldsCount = this.filters.fieldsCount;
-        const meetsFieldsCount = fieldsCount === null || sport_center.fields.length === fieldsCount;
+        const meetsFieldsCount = fieldsCount === null || sportCenter.fields.length === fieldsCount;
 
         const distance = this.filters.distance;
-        const meetsDistance = distance === null || this.calculateDistance(sport_center.address) <= distance;
+        const meetsDistance = distance === null || this.calculateDistance(sportCenter.address) <= distance;
 
         const rating = this.filters.rating;
-        const meetsRating = rating === null || sport_center.rating >= rating;
+        const meetsRating = rating === null || sportCenter.rating >= rating;
 
         const name = this.filters.name.toLowerCase();
-        const meetsName = !name || sport_center.name.toLowerCase().includes(name);
+        const meetsName = !name || sportCenter.name.toLowerCase().includes(name);
 
         return meetsName && meetsFieldsCount && meetsDistance && meetsRating;
       });
@@ -128,7 +128,7 @@ export default {
         rating: null,
       };
       // Obnovíme filteredSportCenters na základě všech sportovních center
-      this.filteredSportCenters = [...this.sport_centers];
+      this.filteredSportCenters = [...this.sportCenters];
     },
     calculateDistance() {
       // Tady bys měl implementovat reálný výpočet vzdálenosti na základě adresy uživatele.

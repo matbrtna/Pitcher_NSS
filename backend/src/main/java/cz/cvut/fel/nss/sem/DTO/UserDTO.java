@@ -29,14 +29,14 @@ public class UserDTO {
         private final String username;
         private final String firstName;
         private final String lastName;
-        private final Long user_id;
+        private final Long userId;
 
 
         public Basic(User user) {
             this.username = user.getUsername();
             this.firstName = user.getFirstName();
             this.lastName = user.getLastName();
-            this.user_id = user.getUser_id();
+            this.userId = user.getUserId();
 
         }
 
@@ -44,14 +44,14 @@ public class UserDTO {
             this.username = owner.getUsername();
             this.firstName = owner.getFirstName();
             this.lastName = owner.getLastName();
-            this.user_id = owner.getUser_id();
+            this.userId = owner.getUserId();
         }
 
         public Basic(Player player) {
             this.username = player.getUsername();
             this.firstName = player.getFirstName();
             this.lastName = player.getLastName();
-            this.user_id = player.getUser_id();
+            this.userId = player.getUserId();
         }
     }
 
@@ -65,7 +65,7 @@ public class UserDTO {
         private Collection<CustomGrantedAuthority> authorities;
 
         public Auth(User user) {
-            this.id = user.getUser_id();
+            this.id = user.getUserId();
             this.username = user.getUsername();
             this.email = user.getMailAddress();
             this.password = user.getPassword();
@@ -83,7 +83,7 @@ public class UserDTO {
         private final String username;
         private final String firstName;
         private final String lastName;
-        private final Long user_id;
+        private final Long userId;
         private final String type;
         private final String token;
 
@@ -91,7 +91,7 @@ public class UserDTO {
             this.username = user.getUsername();
             this.firstName = user.getFirstName();
             this.lastName = user.getLastName();
-            this.user_id = user.getUser_id();
+            this.userId = user.getUserId();
             this.type = user.getClass().getSimpleName();
             this.token = token;
         }
@@ -104,7 +104,7 @@ public class UserDTO {
         private final String username;
         private final String firstName;
         private final String lastName;
-        private final Long user_id;
+        private final Long userId;
         private final String email;
         private final String type;
         private final String phoneNumber;
@@ -119,7 +119,7 @@ public class UserDTO {
             this.username = user.getUsername();
             this.firstName = user.getFirstName();
             this.lastName = user.getLastName();
-            this.user_id = user.getUser_id();
+            this.userId = user.getUserId();
             this.email = user.getMailAddress();
             this.type = user.getClass().getSimpleName();
             this.phoneNumber = user.getPhoneNumber();
@@ -130,7 +130,7 @@ public class UserDTO {
             this.firstName = owner.getFirstName();
             this.username = owner.getUsername();
             this.lastName = owner.getLastName();
-            this.user_id = owner.getUser_id();
+            this.userId = owner.getUserId();
             this.email = owner.getMailAddress();
             this.phoneNumber = owner.getPhoneNumber();
             log.info("owner");
@@ -148,7 +148,7 @@ public class UserDTO {
             this.lastName = player.getLastName();
             this.phoneNumber = player.getPhoneNumber();
             this.phoneCode = player.getPhoneCode();
-            this.user_id = player.getUser_id();
+            this.userId = player.getUserId();
             this.email = player.getMailAddress();
             this.type = player.getClass().getSimpleName();
             this.calendar = new ReservationCalendarDTO(player.getReservationCalendar());

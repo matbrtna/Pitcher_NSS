@@ -37,6 +37,6 @@ public class AvailabilityFilter implements Filter<Reservation> {
 
     private boolean checkAvailability(Reservation reservation) {
         logger.info("je to ve funkci check availibility");
-        return reservationRepository.findConflictingReservations(reservation.getReservatedField().getField_id(),reservation.getStartDateHour(),reservation.getEndDateHour()).isEmpty();
+        return reservationRepository.findConflictingReservations(reservation.getReservatedField().getFieldId(),reservation.getStartDateHour(),reservation.getEndDateHour()).isEmpty();
     }
 }

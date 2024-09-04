@@ -27,9 +27,9 @@ public class ReservationDTO {
         FieldRepository fieldRepository;
 
         public Basic(Reservation reservation){
-            reservationId = reservation.getReservation_id();
-            playerId = reservation.getReservatingPlayer().getUser_id();
-            fieldId = reservation.getReservatedField().getField_id();
+            reservationId = reservation.getReservationId();
+            playerId = reservation.getReservatingPlayer().getUserId();
+            fieldId = reservation.getReservatedField().getFieldId();
             address = reservation.getReservatedField().getSportCenter().getAddress();
             startDateHour = reservation.getStartDateHour();
             endDateHour = reservation.getEndDateHour();
@@ -51,7 +51,7 @@ public class ReservationDTO {
         FieldRepository fieldRepository;
 
         public Detailed(Reservation reservation){
-            reservationId = reservation.getReservation_id();
+            reservationId = reservation.getReservationId();
             address = reservation.getReservatedField().getSportCenter().getAddress();
             reservatingPlayer = new PlayerDTO.Basic(reservation.getReservatingPlayer());
             reservatedField = new FieldDTO.Basic(reservation.getReservatedField());
@@ -64,14 +64,14 @@ public class ReservationDTO {
 
     @Data
     public static final class Creating {
-        private Long player_id;
-        private Long field_id;
+        private Long playerId;
+        private Long fieldId;
         private LocalDateTime startDateHour;
         private LocalDateTime endDateHour;
 
-        public Creating(Long player_id, Long field_id,LocalDateTime startDateHour, LocalDateTime endDateHour){
-            this.player_id = player_id;
-            this.field_id = field_id;
+        public Creating(Long playerId, Long fieldId,LocalDateTime startDateHour, LocalDateTime endDateHour){
+            this.playerId = playerId;
+            this.fieldId = fieldId;
             this.startDateHour = startDateHour;
             this.endDateHour = endDateHour;
         }

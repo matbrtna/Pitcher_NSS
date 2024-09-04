@@ -20,26 +20,20 @@ public class Field {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long field_id;
+    private Long fieldId;
 
     @Column(name = "width")
     private Integer width;
 
-    @Column(name="hour_rate")
+    @Column(name="hourRate")
     private Integer hourRate;
 
     @ManyToOne
-    @JoinColumn(name = "sport_center_id")
+    @JoinColumn(name = "sportCenterId")
     private SportCenter sportCenter;
 
     @Column(name = "length")
     private Integer length;
-
-    @ElementCollection
-    @CollectionTable(name = "field_ratings", joinColumns = @JoinColumn(name = "field_id"))
-    @Column(name = "rating_value")
-    @Builder.Default
-    private List<Rating> ratings = new ArrayList<>();
 
     @Embedded
     private ReservationCalendar reservationCalendar;
@@ -52,17 +46,6 @@ public class Field {
         this.width = width;
         this.length = length;
         this.reservationCalendar = new ReservationCalendar();
-    }
-
-    public Field(Integer width, Integer length, List<Rating> ratings) {
-        this.width = width;
-        this.length = length;
-        this.ratings = ratings;
-        this.reservationCalendar = new ReservationCalendar();
-    }
-
-    public void addRating(Rating ratingValue) {
-        ratings.add(ratingValue);
     }
 
     public void addReservation(Reservation reservation){
