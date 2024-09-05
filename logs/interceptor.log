@@ -209,3 +209,98 @@
 2024-09-05 18:51:43 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
 2024-09-05 18:51:43 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/reservations/confirm-reservation
 2024-09-05 18:51:43 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 18:58:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/auth/updateProfile from IP: 0:0:0:0:0:0:0:1
+2024-09-05 18:58:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/users/auth/updateProfile
+2024-09-05 18:58:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 19:00:05 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/sport-centers from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:05 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/sport-centers
+2024-09-05 19:00:05 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 19:00:07 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/sport-centers/2 from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:07 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/sport-centers/2
+2024-09-05 19:00:07 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 19:00:12 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/fields/getReservations/4 from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:12 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/fields/getReservations/4
+2024-09-05 19:00:12 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 19:00:26 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:26 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/reservations/confirm-reservation
+2024-09-05 19:00:26 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 19:00:27 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:27 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:27 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:27 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:28 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:29 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:29 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:44 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:45 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:46 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:46 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:46 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:46 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:46 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:46 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 19:00:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/reservations/confirm-reservation from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:00:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/reservations/confirm-reservation
+2024-09-05 19:00:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 19:01:07 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/users/auth/3 from IP: 0:0:0:0:0:0:0:1
+2024-09-05 19:01:07 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/users/auth/3
+2024-09-05 19:01:07 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 22:18:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:18:59 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 22:19:00 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:19:00 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 22:19:35 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:19:35 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 22:19:36 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:19:37 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 22:19:37 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:19:37 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 22:19:47 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:19:47 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/users/generate-token
+2024-09-05 22:19:47 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 22:19:49 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/users/auth/3 from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:19:49 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/users/auth/3
+2024-09-05 22:19:49 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 22:20:31 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/player-registration from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:20:31 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/users/player-registration
+2024-09-05 22:20:31 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 22:20:51 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:20:51 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/users/generate-token
+2024-09-05 22:20:51 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 22:20:53 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/users/auth/6 from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:20:53 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 22:24:49 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: POST /api/users/generate-token from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:24:50 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: POST /api/users/generate-token
+2024-09-05 22:24:50 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
+2024-09-05 22:24:51 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/users/auth/6 from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:24:51 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 400
+2024-09-05 22:28:31 INFO  c.c.f.n.s.u.LoggingInterceptor - Incoming request: GET /api/users/auth/6 from IP: 0:0:0:0:0:0:0:1
+2024-09-05 22:28:31 INFO  c.c.f.n.s.u.LoggingInterceptor - Post-processing request: GET /api/users/auth/6
+2024-09-05 22:28:31 INFO  c.c.f.n.s.u.LoggingInterceptor - Request completed with status: 200
