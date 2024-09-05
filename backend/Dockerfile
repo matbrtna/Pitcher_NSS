@@ -1,13 +1,18 @@
+FROM maven:3.8.7-eclipse-temurin-17 AS build
+
+WORKDIR /app
+
+COPY pom.xml .
+COPY src ./src
+
+RUN mvn clean package -DskipTests
+
 FROM openjdk:17-jdk
 
 WORKDIR /app
 
-COPY target/*.jar application.jar
+COPY --from=build /app/target/*.jar application.jar
 
 EXPOSE 8081
-
-ENV JAVA_HOME=/usr/java/openjdk-17/
-ENV PATH=$JAVA_HOME/bin:$PATH
-ENV JAVA_VERSION=17.0.2
 
 CMD ["java", "-jar", "application.jar"]

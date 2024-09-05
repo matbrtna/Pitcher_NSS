@@ -1,11 +1,17 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
 
-    <!-- Definice appenderu pro logování do souboru specifického loggeru -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
     <appender name="INTERCEPTOR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>logs/interceptor.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <!-- Uchovávání logů po dobu 30 dnů -->
             <fileNamePattern>logs/interceptor-%d{yyyy-MM-dd}.log</fileNamePattern>
             <maxHistory>30</maxHistory>
         </rollingPolicy>
@@ -14,9 +20,7 @@
         </encoder>
     </appender>
 
-    <!-- Specifický logger pro třídu LoggingInterceptor -->
     <logger name="cz.cvut.fel.nss.sem.utilities.LoggingInterceptor" level="INFO" additivity="false">
         <appender-ref ref="INTERCEPTOR_FILE"/>
     </logger>
-
 </configuration>

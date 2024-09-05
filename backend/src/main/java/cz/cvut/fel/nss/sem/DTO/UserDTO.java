@@ -136,7 +136,8 @@ public class UserDTO {
             log.info("owner");
             this.phoneCode = owner.getPhoneCode();
             this.type = owner.getClass().getSimpleName();
-
+            this.bankAccount = owner.getBankAccount();
+            this.address = new AddressDTO(owner.getAddress());
             this.sportCenters = owner.getSportCenters().stream()
                     .map(SportCenterDTO.Basic::new)  // Předpokládáme, že konstruktor Detailed přijímá SportCenter
                     .collect(Collectors.toList());
@@ -151,6 +152,8 @@ public class UserDTO {
             this.userId = player.getUserId();
             this.email = player.getMailAddress();
             this.type = player.getClass().getSimpleName();
+            this.bankAccount = player.getBankAccount();
+            this.address = new AddressDTO(player.getAddress());
             this.calendar = new ReservationCalendarDTO(player.getReservationCalendar());
         }
     }

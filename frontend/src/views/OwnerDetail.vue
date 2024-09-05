@@ -17,56 +17,117 @@
       <div>
         <div class="font-medium text-3xl text-900">Profil</div>
       </div>
-  </div>
-    <Divider/>
-  </div>
-  <div class="profile-container">
-    <div v-if="owner">
-      <!-- Username -->
-      <div class="field">
-        <label>Username:</label>
-        <span>{{ owner.username }}</span>
-      </div>
+    </div>
 
-      <!-- Email -->
-      <div class="field">
-        <label>Email:</label>
-        <span>{{ owner.email }}</span>
+    <Divider />
+    <div class="mt-5 grid">
+      <div class="surface-section col-1 flex flex-column mr-4" v-if="player">
+        <Avatar icon="pi pi-user" class="mr-2" size="xlarge" shape="circle" />
+        <div class="text-900 font-medium mt-4">{{ player.username }}</div>
+        <div class="text-700 font-medium mt-1">{{ player.email }}</div>
+      </div>
+      <div class="surface-section col-5" v-if="player">
+        <div class="flex flex-row justify-content-between mb-4">
+          <div class="font-medium text-3xl text-900 ">Informace o uživateli</div>
+          <Button label="Uložit" @click="updateProfile" />
+        </div>
+
+        <ul class="list-none p-0 m-0">
+          <!-- First Name -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Jméno</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editFirstName"
+                  placeholder="Nastavit jméno"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
+
+          <!-- Last Name -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Příjmení</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editLastName"
+                  placeholder="Nastavit příjmení"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
+
+          <!-- Phone Number -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Telefonní číslo</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editPhoneNumber"
+                  placeholder="Nastavit telefon"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
+
+          <!-- Mail Address -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Email</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editMailAddress"
+                  placeholder="Nastavit email"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
+
+          <!-- Bank Account -->
+          <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
+            <div class="text-500 w-6 md:w-2 font-medium">Bankovní účet</div>
+            <div class="text-900 w-full md:w-8 md:flex-order-0 flex-order-1 ml-8">
+              <input
+                  v-model="editBankAccount"
+                  placeholder="Nastavit účet"
+                  class="borderless-input"
+              />
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="surface-section col-5">
+        <!-- Formulář pro založení sportovního centra a hřiště -->
+        <div class="flex flex-column">
+          <div class="font-medium text-3xl text-900 mb-4">Založit sportovní centrum a hřiště</div>
+
+          <!-- Název sportovního centra -->
+          <div class="field">
+            <label for="centerName" class="block text-500 font-medium mb-2">Název centra</label>
+            <input v-model="centerName" id="centerName" type="text" placeholder="Nastavit název centra" class="borderless-input" />
+          </div>
+
+          <!-- Adresa centra -->
+          <div class="field">
+            <label for="centerAddress" class="block text-500 font-medium mb-2">Adresa centra</label>
+            <input v-model="centerAddress" id="centerAddress" type="text" placeholder="Nastavit adresu centra" class="borderless-input" />
+          </div>
+
+          <!-- Typ sportoviště -->
+          <div class="field">
+            <label for="fieldType" class="block text-500 font-medium mb-2">Typ hřiště</label>
+            <input v-model="fieldType" id="fieldType" type="text" placeholder="Nastavit typ hřiště" class="borderless-input" />
+          </div>
+
+          <!-- Počet hřišť -->
+          <div class="field">
+            <label for="fieldCount" class="block text-500 font-medium mb-2">Počet hřišť</label>
+            <input v-model="fieldCount" id="fieldCount" type="number" placeholder="Nastavit počet hřišť" class="borderless-input" />
+          </div>
+
+          <!-- Tlačítko pro odeslání -->
+          <Button label="Založit centrum" class="mt-4" @click="createCenter" />
+        </div>
       </div>
     </div>
-    <Divider/>
-    <h3>Má sportovní centra:</h3>
-    <div>
-      Tady budou listed jako accordion
-    </div>
-    <Button label="Založit sportovní centrum" icon="pi pi-plus" icon-pos="right" @click="visible = true"/>
-    <Dialog v-model:visible="visible" modal header="Založit sportovní centrum">
-      <span class="p-text-secondary block mb-5">Update your information.</span>
-      <div class="flex align-items-center gap-3 mb-3">
-        <label for="sc_name" class="font-semibold w-6rem">Název sportovního centra</label>
-        <InputText id="sc_name" class="flex-auto" autocomplete="off"/>
-      </div>
-      <div class="flex align-items-center gap-3 mb-5">
-        <label for="city" class="font-semibold w-6rem">Město</label>
-        <InputText id="city" class="flex-auto" autocomplete="off"/>
-      </div>
-      <div class="flex align-items-center gap-3 mb-5">
-        <label for="street" class="font-semibold w-6rem">Ulice</label>
-        <InputText id="street" class="flex-auto" autocomplete="off"/>
-      </div>
-      <div class="flex align-items-center gap-3 mb-5">
-        <label for="house_number" class="font-semibold w-6rem">Číslo popisné</label>
-        <InputText id="house_number" class="flex-auto" autocomplete="off"/>
-      </div>
-      <div class="flex align-items-center gap-3 mb-5">
-        <label for="zip" class="font-semibold w-6rem">PSČ</label>
-        <InputText id="zip" class="flex-auto" autocomplete="off"/>
-      </div>
-      <div class="flex justify-content-end gap-2">
-        <Button type="button" label="Zrušit" severity="secondary" @click="visible = false"></Button>
-        <Button type="button" label="Uložit" @click="visible = false"></Button>
-      </div>
-    </Dialog>
   </div>
 </template>
 
@@ -74,13 +135,11 @@
 import UserService from "@/services/UserService";
 import Button from "primevue/button";
 import Divider from "primevue/divider";
-import Dialog from "primevue/dialog";
 
 export default {
   components: {
     Button,
     Divider,
-    Dialog
   },
   data() {
     return {

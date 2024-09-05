@@ -107,7 +107,7 @@ import UserService from "@/services/UserService";
 import Button from "primevue/button";
 import Avatar from "primevue/avatar";
 import PlayerReservationsList from "@/components/PlayerReservationsList.vue";
-//TODO:Fix update form
+
 export default {
   components: {
     PlayerReservationsList,
@@ -151,13 +151,31 @@ export default {
       }
     },
     async updateProfile() {
-      const updatedProfile = {
-        firstName: this.editFirstName,
-        lastName: this.editLastName,
-        phoneNumber: this.editPhoneNumber,
-        mailAddress: this.editMailAddress,
-        bankAccount: this.editBankAccount
-      };
+      // Create an empty object for the updated fields
+      const updatedProfile = {};
+
+      // Add only the fields that have been modified (not empty)
+      if (this.editFirstName && this.editFirstName !== this.player.firstName) {
+        updatedProfile.firstName = this.editFirstName;
+      }
+      if (this.editLastName && this.editLastName !== this.player.lastName) {
+        updatedProfile.lastName = this.editLastName;
+      }
+      if (this.editPhoneNumber && this.editPhoneNumber !== this.player.phoneNumber) {
+        updatedProfile.phoneNumber = this.editPhoneNumber;
+      }
+      if (this.editMailAddress && this.editMailAddress !== this.player.mailAddress) {
+        updatedProfile.mailAddress = this.editMailAddress;
+      }
+      if (this.editBankAccount && this.editBankAccount !== this.player.bankAccount) {
+        updatedProfile.bankAccount = this.editBankAccount;
+      }
+
+      // Check if there are any updates to send
+      if (Object.keys(updatedProfile).length === 0) {
+        this.$toast.add({severity: 'info', summary: 'Info', detail: 'Žádné změny k uložení.'});
+        return;
+      }
 
       // Log the updated profile JSON to the console
       console.log("Updated profile JSON:", JSON.stringify(updatedProfile, null, 2));
@@ -165,12 +183,13 @@ export default {
       try {
         await UserService.updatePlayerProfile(this.player.userId, updatedProfile);
         this.$toast.add({severity: 'success', summary: 'Success', detail: 'Profile updated.'});
+
         // Update the player data in local state
-        this.player.firstName = this.editFirstName;
-        this.player.lastName = this.editLastName;
-        this.player.phoneNumber = this.editPhoneNumber;
-        this.player.email = this.editMailAddress;
-        this.player.bankAccount = this.editBankAccount;
+        if (updatedProfile.firstName) this.player.firstName = this.editFirstName;
+        if (updatedProfile.lastName) this.player.lastName = this.editLastName;
+        if (updatedProfile.phoneNumber) this.player.phoneNumber = this.editPhoneNumber;
+        if (updatedProfile.mailAddress) this.player.mailAddress = this.editMailAddress;
+        if (updatedProfile.bankAccount) this.player.bankAccount = this.editBankAccount;
       } catch (error) {
         console.error("Error při aktualizaci profilu:", error);
         this.$toast.add({severity: 'error', summary: 'Error', detail: 'Failed to update profile.'});

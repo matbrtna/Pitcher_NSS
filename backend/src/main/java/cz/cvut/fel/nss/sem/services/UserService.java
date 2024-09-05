@@ -61,11 +61,21 @@ public class UserService {
 
         if (user instanceof Player) {
             Player player = (Player) user;
-            player.setFirstName(userDetails.getFirstName());
-            player.setLastName(userDetails.getLastName());
-            player.setMailAddress(userDetails.getEmail());
-            player.setPhoneNumber(userDetails.getPhoneNumber());
-            player.setPhoneCode(userDetails.getPhoneCode());
+            if (userDetails.getFirstName() != null && !userDetails.getFirstName().isEmpty()) {
+                player.setFirstName(userDetails.getFirstName());
+            }
+            if (userDetails.getLastName() != null && !userDetails.getLastName().isEmpty()) {
+                player.setLastName(userDetails.getLastName());
+            }
+            if (userDetails.getEmail() != null && !userDetails.getEmail().isEmpty()) {
+                player.setMailAddress(userDetails.getEmail());
+            }
+            if (userDetails.getPhoneNumber() != null && !userDetails.getPhoneNumber().isEmpty()) {
+                player.setPhoneNumber(userDetails.getPhoneNumber());
+            }
+            if (userDetails.getPhoneCode() != null && !userDetails.getPhoneCode().isEmpty()) {
+                player.setPhoneCode(userDetails.getPhoneCode());
+            }
             if (userDetails.getBankAccount() != null) {
                 player.setBankAccount(userDetails.getBankAccount());
             }
@@ -78,19 +88,31 @@ public class UserService {
             userRepository.save(player);
         } else if (user instanceof Owner) {
             Owner owner = (Owner) user;
-            owner.setFirstName(userDetails.getFirstName());
-            owner.setLastName(userDetails.getLastName());
-            owner.setMailAddress(userDetails.getEmail());
-            owner.setPhoneNumber(userDetails.getPhoneNumber());
-            owner.setPhoneCode(userDetails.getPhoneCode());
+            if (userDetails.getFirstName() != null && !userDetails.getFirstName().isEmpty()) {
+                owner.setFirstName(userDetails.getFirstName());
+            }
+            if (userDetails.getLastName() != null && !userDetails.getLastName().isEmpty()) {
+                owner.setLastName(userDetails.getLastName());
+            }
+            if (userDetails.getEmail() != null && !userDetails.getEmail().isEmpty()) {
+                owner.setMailAddress(userDetails.getEmail());
+            }
+            if (userDetails.getPhoneNumber() != null && !userDetails.getPhoneNumber().isEmpty()) {
+                owner.setPhoneNumber(userDetails.getPhoneNumber());
+            }
+            if (userDetails.getPhoneCode() != null && !userDetails.getPhoneCode().isEmpty()) {
+                owner.setPhoneCode(userDetails.getPhoneCode());
+            }
             if (userDetails.getBankAccount() != null) {
                 owner.setBankAccount(userDetails.getBankAccount());
             }
             if (userDetails.getAddress() != null) {
                 owner.setAddress(userDetails.getAddress().toAddress());
             }
+
             userRepository.save(owner);
-        } else {
+        }
+         else {
             return null;
         }
 
