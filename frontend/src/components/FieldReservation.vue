@@ -15,8 +15,10 @@
                 <div class="flex justify-content-between mb3">
                   <div>
                     <span class="block text-900 font-medium text-xl text-primary mb-3">Fotbalové hřiště</span>
-                    <div class="text-500 font-medium">Rozměry: {{ field.width }} x {{ field.length }} m</div>
-                    <div class="text-500 font-medium">Cena: {{ field.hourRate }} Kč / h </div>
+                    <div class="flex justify-content-between w-full">
+                      <div class="text-500 font-medium mr-8">Rozměry: {{ field.width }} x {{ field.length }} m</div>
+                      <div class="text-500 font-medium">Cena: {{ field.hourRate }} Kč / h</div>
+                    </div>
                   </div>
                   <div v-if="field.fieldId === selectedFieldId"
                        class="flex align-items-center justify-content-center border-round">
@@ -42,59 +44,83 @@
             </div>
             <div class="col-6 flex justify-content-center align-items-center">
               <div class="col-3">
-                <ToggleButton v-model="selectedTimes['00:00-01:00']" :disabled="isTimeBlocked('00:00-01:00')" onLabel="00:00 - 01:00" offLabel="00:00 - 01:00"
+                <ToggleButton v-model="selectedTimes['00:00-01:00']" :disabled="isTimeBlocked('00:00-01:00')"
+                              onLabel="00:00 - 01:00" offLabel="00:00 - 01:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['01:00-02:00']" :disabled="isTimeBlocked('01:00-02:00')" onLabel="01:00 - 02:00" offLabel="01:00 - 02:00"
+                <ToggleButton v-model="selectedTimes['01:00-02:00']" :disabled="isTimeBlocked('01:00-02:00')"
+                              onLabel="01:00 - 02:00" offLabel="01:00 - 02:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['02:00-03:00']" :disabled="isTimeBlocked('02:00-03:00')" onLabel="02:00 - 03:00" offLabel="02:00 - 03:00"
+                <ToggleButton v-model="selectedTimes['02:00-03:00']" :disabled="isTimeBlocked('02:00-03:00')"
+                              onLabel="02:00 - 03:00" offLabel="02:00 - 03:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['03:00-04:00']" :disabled="isTimeBlocked('03:00-04:00')" onLabel="03:00 - 04:00" offLabel="03:00 - 04:00"
+                <ToggleButton v-model="selectedTimes['03:00-04:00']" :disabled="isTimeBlocked('03:00-04:00')"
+                              onLabel="03:00 - 04:00" offLabel="03:00 - 04:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['04:00-05:00']" :disabled="isTimeBlocked('04:00-05:00')" onLabel="04:00 - 05:00" offLabel="04:00 - 05:00"
+                <ToggleButton v-model="selectedTimes['04:00-05:00']" :disabled="isTimeBlocked('04:00-05:00')"
+                              onLabel="04:00 - 05:00" offLabel="04:00 - 05:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['05:00-06:00']" :disabled="isTimeBlocked('05:00-06:00')" onLabel="05:00 - 06:00" offLabel="05:00 - 06:00"
-                              class="time-toggle"/>
-              </div>
-              <div class="col-3">
-                <ToggleButton v-model="selectedTimes['06:00-07:00']" :disabled="isTimeBlocked('06:00-07:00')" onLabel="06:00 - 07:00" offLabel="06:00 - 07:00"
-                              class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['07:00-08:00']" :disabled="isTimeBlocked('07:00-08:00')" onLabel="07:00 - 08:00" offLabel="07:00 - 08:00"
-                              class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['08:00-09:00']" :disabled="isTimeBlocked('08:00-09:00')" onLabel="08:00 - 09:00" offLabel="08:00 - 09:00"
-                              class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['09:00-10:00']" :disabled="isTimeBlocked('09:00-10:00')" onLabel="09:00 - 10:00" offLabel="09:00 - 10:00"
-                              class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['10:00-11:00']" :disabled="isTimeBlocked('10:00-11:00')" onLabel="10:00 - 11:00" offLabel="10:00 - 11:00"
-                              class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['11:00-12:00']" :disabled="isTimeBlocked('11:00-12:00')" onLabel="11:00 - 12:00" offLabel="11:00 - 12:00"
+                <ToggleButton v-model="selectedTimes['05:00-06:00']" :disabled="isTimeBlocked('05:00-06:00')"
+                              onLabel="05:00 - 06:00" offLabel="05:00 - 06:00"
                               class="time-toggle"/>
               </div>
               <div class="col-3">
-                <ToggleButton v-model="selectedTimes['12:00-13:00']" :disabled="isTimeBlocked('12:00-13:00')" nLabel="12:00 - 13:00" offLabel="12:00 - 13:00"
+                <ToggleButton v-model="selectedTimes['06:00-07:00']" :disabled="isTimeBlocked('06:00-07:00')"
+                              onLabel="06:00 - 07:00" offLabel="06:00 - 07:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['13:00-14:00']" :disabled="isTimeBlocked('13:00-14:00')" onLabel="13:00 - 14:00" offLabel="13:00 - 14:00"
+                <ToggleButton v-model="selectedTimes['07:00-08:00']" :disabled="isTimeBlocked('07:00-08:00')"
+                              onLabel="07:00 - 08:00" offLabel="07:00 - 08:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['14:00-15:00']" :disabled="isTimeBlocked('14:00-15:00')" onLabel="14:00 - 15:00" offLabel="14:00 - 15:00"
+                <ToggleButton v-model="selectedTimes['08:00-09:00']" :disabled="isTimeBlocked('08:00-09:00')"
+                              onLabel="08:00 - 09:00" offLabel="08:00 - 09:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['15:00-16:00']" :disabled="isTimeBlocked('15:00-16:00')" onLabel="15:00 - 16:00" offLabel="15:00 - 16:00"
+                <ToggleButton v-model="selectedTimes['09:00-10:00']" :disabled="isTimeBlocked('09:00-10:00')"
+                              onLabel="09:00 - 10:00" offLabel="09:00 - 10:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['16:00-17:00']" :disabled="isTimeBlocked('16:00-17:00')" onLabel="16:00 - 17:00" offLabel="16:00 - 17:00"
+                <ToggleButton v-model="selectedTimes['10:00-11:00']" :disabled="isTimeBlocked('10:00-11:00')"
+                              onLabel="10:00 - 11:00" offLabel="10:00 - 11:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['17:00-18:00']" :disabled="isTimeBlocked('17:00-18:00')" onLabel="17:00 - 18:00" offLabel="17:00 - 18:00"
+                <ToggleButton v-model="selectedTimes['11:00-12:00']" :disabled="isTimeBlocked('11:00-12:00')"
+                              onLabel="11:00 - 12:00" offLabel="11:00 - 12:00"
                               class="time-toggle"/>
               </div>
               <div class="col-3">
-                <ToggleButton v-model="selectedTimes['18:00-19:00']" :disabled="isTimeBlocked('18:00-01:00')" onLabel="18:00 - 19:00" offLabel="18:00 - 19:00"
+                <ToggleButton v-model="selectedTimes['12:00-13:00']" :disabled="isTimeBlocked('12:00-13:00')"
+                              nLabel="12:00 - 13:00" offLabel="12:00 - 13:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['19:00-20:00']" :disabled="isTimeBlocked('19:00-20:00')" onLabel="19:00 - 20:00" offLabel="19:00 - 20:00"
+                <ToggleButton v-model="selectedTimes['13:00-14:00']" :disabled="isTimeBlocked('13:00-14:00')"
+                              onLabel="13:00 - 14:00" offLabel="13:00 - 14:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['20:00-21:00']" :disabled="isTimeBlocked('20:00-21:00')" onLabel="20:00 - 21:00" offLabel="20:00 - 21:00"
+                <ToggleButton v-model="selectedTimes['14:00-15:00']" :disabled="isTimeBlocked('14:00-15:00')"
+                              onLabel="14:00 - 15:00" offLabel="14:00 - 15:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['21:00-22:00']" :disabled="isTimeBlocked('21:00-22:00')" onLabel="21:00 - 22:00" offLabel="21:00 - 22:00"
+                <ToggleButton v-model="selectedTimes['15:00-16:00']" :disabled="isTimeBlocked('15:00-16:00')"
+                              onLabel="15:00 - 16:00" offLabel="15:00 - 16:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['22:00-23:00']" :disabled="isTimeBlocked('22:00-23:00')" onLabel="22:00 - 23:00" offLabel="22:00 - 23:00"
+                <ToggleButton v-model="selectedTimes['16:00-17:00']" :disabled="isTimeBlocked('16:00-17:00')"
+                              onLabel="16:00 - 17:00" offLabel="16:00 - 17:00"
                               class="time-toggle"/>
-                <ToggleButton v-model="selectedTimes['23:00-24:00']" :disabled="isTimeBlocked('23:00-24:00')" onLabel="23:00 - 24:00" offLabel="23:00 - 24:00"
+                <ToggleButton v-model="selectedTimes['17:00-18:00']" :disabled="isTimeBlocked('17:00-18:00')"
+                              onLabel="17:00 - 18:00" offLabel="17:00 - 18:00"
+                              class="time-toggle"/>
+              </div>
+              <div class="col-3">
+                <ToggleButton v-model="selectedTimes['18:00-19:00']" :disabled="isTimeBlocked('18:00-01:00')"
+                              onLabel="18:00 - 19:00" offLabel="18:00 - 19:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['19:00-20:00']" :disabled="isTimeBlocked('19:00-20:00')"
+                              onLabel="19:00 - 20:00" offLabel="19:00 - 20:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['20:00-21:00']" :disabled="isTimeBlocked('20:00-21:00')"
+                              onLabel="20:00 - 21:00" offLabel="20:00 - 21:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['21:00-22:00']" :disabled="isTimeBlocked('21:00-22:00')"
+                              onLabel="21:00 - 22:00" offLabel="21:00 - 22:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['22:00-23:00']" :disabled="isTimeBlocked('22:00-23:00')"
+                              onLabel="22:00 - 23:00" offLabel="22:00 - 23:00"
+                              class="time-toggle"/>
+                <ToggleButton v-model="selectedTimes['23:00-24:00']" :disabled="isTimeBlocked('23:00-24:00')"
+                              onLabel="23:00 - 24:00" offLabel="23:00 - 24:00"
                               class="time-toggle"/>
               </div>
             </div>

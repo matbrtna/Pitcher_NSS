@@ -16,7 +16,7 @@
         <div class="flex align-items-center justify-content-between md:justify-content-end mt-3 md:mt-0">
           <span class="bg-green-400 text-green-900 font-bold text-sm py-1 px-2" style="border-radius: 10px;">ZAPLACENO</span>
           <div class="text-right ml-3">
-            <span class="text-green-700 font-bold">{{ reservation.price }}</span>
+            <span class="text-green-700 font-bold">{{ reservation.totalPrice }}</span>
             <p class="mt-1 mb-0 text-green-700">Kč</p>
           </div>
         </div>
