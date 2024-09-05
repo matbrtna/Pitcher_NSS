@@ -42,9 +42,10 @@ public class Field {
         this.reservationCalendar = new ReservationCalendar();
     }
 
-    public Field(Integer width, Integer length) {
+    public Field(Integer width, Integer length, Integer hourRate) {
         this.width = width;
         this.length = length;
+        this.hourRate=hourRate;
         this.reservationCalendar = new ReservationCalendar();
     }
 
