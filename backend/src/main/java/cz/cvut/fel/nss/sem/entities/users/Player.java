@@ -45,18 +45,6 @@ public class Player extends User {
         this.reservationCalendar = new ReservationCalendar();
     }
 
-
-    public void createReservation(Field reservingField, LocalDateTime start, LocalDateTime end) {
-        Payment payment = new Payment();
-        Reservation reservation = new Reservation(this, reservingField, payment, start, end);
-        // TODO: Potřebujete uložit rezervaci do databáze
-    }
-
-    public boolean isLogged(){
-        // Implementujte logiku pro ověření, zda je uživatel přihlášen
-        return false; // Příklad hodnoty, implementujte skutečnou logiku
-    }
-
     public void addReservation(Reservation reservation) {
         reservationCalendar.addReservation(reservation);
         System.out.println(reservationCalendar.getReservations());
