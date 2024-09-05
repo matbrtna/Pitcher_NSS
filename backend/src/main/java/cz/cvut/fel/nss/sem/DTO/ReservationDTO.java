@@ -1,18 +1,24 @@
 package cz.cvut.fel.nss.sem.DTO;
 import cz.cvut.fel.nss.sem.entities.Address;
+import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
 import cz.cvut.fel.nss.sem.entities.payments.Payment;
 import cz.cvut.fel.nss.sem.entities.payments.PaymentType;
 import cz.cvut.fel.nss.sem.entities.reservation.Reservation;
 import cz.cvut.fel.nss.sem.repository.FieldRepository;
 import cz.cvut.fel.nss.sem.repository.PlayerRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
+import cz.cvut.fel.nss.sem.services.SportCenterService;
 import lombok.*;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
+
+
 
 @Data
 public class ReservationDTO {
+
 
     @Data
     public static final class Basic {
@@ -22,9 +28,8 @@ public class ReservationDTO {
         private Address address;
         private LocalDateTime startDateHour;
         private LocalDateTime endDateHour;
+        private Long totalPrice;
 
-        PlayerRepository playerRepository;
-        FieldRepository fieldRepository;
 
         public Basic(Reservation reservation){
             reservationId = reservation.getReservationId();
@@ -33,6 +38,7 @@ public class ReservationDTO {
             address = reservation.getReservatedField().getSportCenter().getAddress();
             startDateHour = reservation.getStartDateHour();
             endDateHour = reservation.getEndDateHour();
+            totalPrice = reservation.getTotalPrice();
         }
 
     }
@@ -47,8 +53,7 @@ public class ReservationDTO {
         private LocalDateTime startDateHour;
         private LocalDateTime endDateHour;
         private Payment payment;
-        PlayerRepository playerRepository;
-        FieldRepository fieldRepository;
+        private Long totalPrice;
 
         public Detailed(Reservation reservation){
             reservationId = reservation.getReservationId();
@@ -59,6 +64,7 @@ public class ReservationDTO {
             payment = reservation.getPayment();
             startDateHour = reservation.getStartDateHour();
             endDateHour = reservation.getEndDateHour();
+            totalPrice = reservation.getTotalPrice();
         }
     }
 

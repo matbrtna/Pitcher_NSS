@@ -20,18 +20,16 @@ import java.util.List;
 @Setter
 //@Table(name = "owners")
 public class Owner extends User{
-    @JsonIgnore
     @Embedded
     BankAccount bankAccount;
-    @JsonIgnore
-    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<SportCenter> sportCenters;
+
+    @OneToMany(mappedBy = "owner", cascade = CascadeType.ALL)
+    List<SportCenter> sportCenters = new ArrayList<>();;
 
     @Builder
     public Owner(Long id, String firstName, String lastName, String username, String password, Address address, String mailAddress, String phoneNumber, String phoneCode, Address billingAddress) {
         super(id, firstName, lastName, username, password, mailAddress, phoneNumber, phoneCode, address, billingAddress);
         bankAccount = new BankAccount();
-        sportCenters = new ArrayList<>();
     }
 
     public void addSportCenter(SportCenter center) {

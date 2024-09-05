@@ -3,6 +3,7 @@ package cz.cvut.fel.nss.sem.DTO;
 
 import cz.cvut.fel.nss.sem.entities.BankAccount;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
+import cz.cvut.fel.nss.sem.entities.reservation.ReservationCalendar;
 import cz.cvut.fel.nss.sem.entities.users.Admin;
 import cz.cvut.fel.nss.sem.entities.users.Owner;
 import cz.cvut.fel.nss.sem.utilities.CustomGrantedAuthority;
@@ -79,6 +80,24 @@ public class UserDTO {
     }
 
     @Getter
+    @AllArgsConstructor
+    public static class Updating{
+        private final String username;
+        private final String firstName;
+        private final String lastName;
+        private final String emailAddress;
+        private final String password;
+
+        public Updating(User user) {
+            this.username = user.getUsername();
+            this.firstName = user.getFirstName();
+            this.lastName = user.getLastName();
+            this.emailAddress = user.getMailAddress();
+            this.password = user.getPassword();
+        }
+    }
+
+    @Getter
     public static class Authorized {
         private final String username;
         private final String firstName;
@@ -99,7 +118,7 @@ public class UserDTO {
     }
 
     @Getter
-    @Data
+    @AllArgsConstructor
     public static class Detailed {
         private final String username;
         private final String firstName;
@@ -109,6 +128,7 @@ public class UserDTO {
         private final String type;
         private final String phoneNumber;
         private final String phoneCode;
+//        private ReservationCalendarDTO calendar = null;
         private ReservationCalendarDTO calendar = null;
         private List<SportCenterDTO.Basic> sportCenters = null;
         private BankAccount bankAccount = null;

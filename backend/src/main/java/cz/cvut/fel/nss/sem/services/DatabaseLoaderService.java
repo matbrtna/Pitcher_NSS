@@ -72,9 +72,9 @@ public class DatabaseLoaderService {
             owner1.addSportCenter(sportCenter);
             userRepository.save(owner1);
 
-            Field field1 = Field.builder().width(250).length(250).sportCenter(sportCenter).build();
-            Field field2 = Field.builder().width(200).length(220).sportCenter(sportCenter).build();
-            Field field3 = Field.builder().width(150).length(200).sportCenter(sportCenter).build();
+            Field field1 = Field.builder().width(250).length(250).hourRate(250).sportCenter(sportCenter).build();
+            Field field2 = Field.builder().width(200).length(220).hourRate(300).sportCenter(sportCenter).build();
+            Field field3 = Field.builder().width(150).length(200).hourRate(350).sportCenter(sportCenter).build();
 
             fieldRepository.save(field1);
             fieldRepository.save(field2);

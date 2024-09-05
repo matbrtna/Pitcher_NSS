@@ -8,6 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.*;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 @Entity
@@ -35,12 +36,16 @@ public class Reservation {
 
     LocalDateTime endDateHour;
 
+    Long totalPrice;
+
+
     public Reservation(Player player, Field reservatedField, Payment payment, LocalDateTime startDateHour, LocalDateTime endDateHour) {
         this.reservatingPlayer = player;
         this.reservatedField = reservatedField;
         this.payment = payment;
         this.startDateHour = startDateHour;
         this.endDateHour = endDateHour;
+        this.totalPrice = reservatedField.getHourRate() == null ? null : Duration.between(this.startDateHour, this.endDateHour).toHours() * reservatedField.getHourRate();
     }
 
     public Reservation() {

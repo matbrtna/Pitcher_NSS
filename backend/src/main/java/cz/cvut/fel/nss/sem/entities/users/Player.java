@@ -68,9 +68,6 @@ public class Player extends User {
         if (dto.getBankAccount() != null) {
             this.setBankAccount(dto.getBankAccount());
         }
-        if (dto.getCalendar() != null) {
-            this.setReservationCalendar(dto.getCalendar().toReservationCalendar()); // Přidání metody
-        }
         if (dto.getAddress() != null) {
             this.setAddress(dto.getAddress().toAddress()); // Přidání metody
         }

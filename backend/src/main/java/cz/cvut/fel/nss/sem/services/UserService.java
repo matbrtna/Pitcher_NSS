@@ -11,6 +11,7 @@ import cz.cvut.fel.nss.sem.repository.PlayerRepository;
 import cz.cvut.fel.nss.sem.repository.UserRepository;
 import cz.cvut.fel.nss.sem.utilities.AuthRequest;
 import cz.cvut.fel.nss.sem.utilities.JwtService;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
@@ -25,6 +26,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class UserService {
 
@@ -52,15 +54,22 @@ public class UserService {
         return new UserDTO.Detailed(user);
     }
 
+
+
+
     public UserDTO.Detailed updateUserProfile(UserDTO.Detailed userDetails) {
         String username = userDetails.getUsername();
+        log.info("{}", userDetails);
+
         User user = userRepository.findByUserUsername(username).orElse(null);
         if (user == null) {
             return null;
         }
-
+        log.info("here i am");
         if (user instanceof Player) {
             Player player = (Player) user;
+            log.info("player");
+
             if (userDetails.getFirstName() != null && !userDetails.getFirstName().isEmpty()) {
                 player.setFirstName(userDetails.getFirstName());
             }
@@ -79,15 +88,17 @@ public class UserService {
             if (userDetails.getBankAccount() != null) {
                 player.setBankAccount(userDetails.getBankAccount());
             }
-            if (userDetails.getCalendar() != null) {
-                player.setReservationCalendar(userDetails.getCalendar().toReservationCalendar());
-            }
             if (userDetails.getAddress() != null) {
                 player.setAddress(userDetails.getAddress().toAddress());
             }
             userRepository.save(player);
+            log.info("{}", player);
+            return new UserDTO.Detailed(player);
+
         } else if (user instanceof Owner) {
             Owner owner = (Owner) user;
+            log.info("owner");
+
             if (userDetails.getFirstName() != null && !userDetails.getFirstName().isEmpty()) {
                 owner.setFirstName(userDetails.getFirstName());
             }
@@ -111,12 +122,14 @@ public class UserService {
             }
 
             userRepository.save(owner);
+            log.info("{}", owner);
+            return new UserDTO.Detailed(owner);
+
+
         }
          else {
             return null;
         }
-
-        return new UserDTO.Detailed(user);
     }
 
     @Cacheable(value = "reservationCalendars", key = "#username")

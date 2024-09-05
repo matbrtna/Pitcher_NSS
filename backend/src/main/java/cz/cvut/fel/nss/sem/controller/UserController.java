@@ -38,6 +38,8 @@ public class UserController {
     @CrossOrigin
     @PostMapping("/auth/updateProfile")
     public ResponseEntity<UserDTO.Detailed> updateProfile(@RequestBody UserDTO.Detailed userDetails) {
+        log.info("{}", userDetails);
+//        return ResponseEntity.ok(true);
         UserDTO.Detailed updatedUser = userService.updateUserProfile(userDetails);
         if (updatedUser == null) {
             return ResponseEntity.notFound().build();

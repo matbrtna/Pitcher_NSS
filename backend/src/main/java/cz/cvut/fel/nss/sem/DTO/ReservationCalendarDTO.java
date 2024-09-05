@@ -23,24 +23,25 @@ public class ReservationCalendarDTO {
                 .map(ReservationDTO.Basic::new)
                 .collect(Collectors.toList());
     }
-    public ReservationCalendar toReservationCalendar() {
-        ReservationCalendar calendar = new ReservationCalendar();
 
-        List<Reservation> reservationList = this.reservations.stream()
-                .map(reservationDTO -> {
-                    Reservation reservation = new Reservation();
-                    reservation.setReservationId(reservationDTO.getReservationId());
-                    reservation.setReservatingPlayer(reservationDTO.getPlayerRepository().findByPlayerId(reservationDTO.getPlayerId()));
-                    reservation.setReservatedField(reservationDTO.getFieldRepository().findByFieldId(reservationDTO.getFieldId()));
-                    reservation.setStartDateHour(reservationDTO.getStartDateHour());
-                    reservation.setEndDateHour(reservationDTO.getEndDateHour());
-                    return reservation;
-                })
-                .collect(Collectors.toList());
-
-        calendar.setReservations(reservationList);
-        return calendar;
-    }
+//    public ReservationCalendar toReservationCalendar() {
+//        ReservationCalendar calendar = new ReservationCalendar();
+//
+//        List<Reservation> reservationList = this.reservations.stream()
+//                .map(reservationDTO -> {
+//                    Reservation reservation = new Reservation();
+//                    reservation.setReservationId(reservationDTO.getReservationId());
+//                    reservation.setReservatingPlayer(reservationDTO.getPlayerId());
+//                    reservation.setReservatedField(reservationDTO.getFieldId());
+//                    reservation.setStartDateHour(reservationDTO.getStartDateHour());
+//                    reservation.setEndDateHour(reservationDTO.getEndDateHour());
+//                    return reservation;
+//                })
+//                .collect(Collectors.toList());
+//
+//        calendar.setReservations(reservationList);
+//        return calendar;
+//    }
 
 
 

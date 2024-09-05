@@ -34,21 +34,21 @@ abstract public class User {
 
     @Column(columnDefinition = "VARCHAR(50)", name = "lastName")
     String lastName;
-    @JsonIgnore
+//    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(100)", name = "username")
     String username;
-    @JsonIgnore
+//    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(255)", name = "password")
     String password;
     @Column(columnDefinition = "VARCHAR(255)", name = "email")
     String mailAddress;
-    @JsonIgnore
+//    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(9)", name = "phoneNumber")
     String phoneNumber;
-    @JsonIgnore
+//    @JsonIgnore
     @Column(columnDefinition = "VARCHAR(4)", name = "phoneCode")
     String phoneCode;
-    @JsonIgnore
+//    @JsonIgnore
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "street", column = @Column(name = "userStreet")),
@@ -58,7 +58,7 @@ abstract public class User {
     })
     private Address address;
 
-    @JsonIgnore
+//    @JsonIgnore
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "street", column = @Column(name = "billingStreet")),
