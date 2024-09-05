@@ -42,17 +42,17 @@
             <div class="col-6 flex justify-content-center align-items-center">
               <div class="col-3">
                 <ToggleButton v-model="selectedTimes['00:00-01:00']" :disabled="isTimeBlocked('00:00-01:00')" onLabel="00:00 - 01:00" offLabel="00:00 - 01:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
                 <ToggleButton v-model="selectedTimes['01:00-02:00']" :disabled="isTimeBlocked('01:00-02:00')" onLabel="01:00 - 02:00" offLabel="01:00 - 02:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
                 <ToggleButton v-model="selectedTimes['02:00-03:00']" :disabled="isTimeBlocked('02:00-03:00')" onLabel="02:00 - 03:00" offLabel="02:00 - 03:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
                 <ToggleButton v-model="selectedTimes['03:00-04:00']" :disabled="isTimeBlocked('03:00-04:00')" onLabel="03:00 - 04:00" offLabel="03:00 - 04:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
                 <ToggleButton v-model="selectedTimes['04:00-05:00']" :disabled="isTimeBlocked('04:00-05:00')" onLabel="04:00 - 05:00" offLabel="04:00 - 05:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
                 <ToggleButton v-model="selectedTimes['05:00-06:00']" :disabled="isTimeBlocked('05:00-06:00')" onLabel="05:00 - 06:00" offLabel="05:00 - 06:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
               </div>
               <div class="col-3">
                 <ToggleButton v-model="selectedTimes['06:00-07:00']" :disabled="isTimeBlocked('06:00-07:00')" onLabel="06:00 - 07:00" offLabel="06:00 - 07:00"
@@ -92,9 +92,9 @@
                 <ToggleButton v-model="selectedTimes['21:00-22:00']" :disabled="isTimeBlocked('21:00-22:00')" onLabel="21:00 - 22:00" offLabel="21:00 - 22:00"
                               class="time-toggle"/>
                 <ToggleButton v-model="selectedTimes['22:00-23:00']" :disabled="isTimeBlocked('22:00-23:00')" onLabel="22:00 - 23:00" offLabel="22:00 - 23:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
                 <ToggleButton v-model="selectedTimes['23:00-24:00']" :disabled="isTimeBlocked('23:00-24:00')" onLabel="23:00 - 24:00" offLabel="23:00 - 24:00"
-                               class="time-toggle"/>
+                              class="time-toggle"/>
               </div>
             </div>
           </div>
@@ -133,6 +133,12 @@
                   :disabled="!authStore.isAuthenticated"
                   @click="createReservations"
               />
+            </div>
+            <div v-if="serverResponse" class="text-900 text-primary text-bold flex pt-4 justify-content-center">
+              {{ serverResponse }}
+            </div>
+            <div v-if="errorMessage" class="text-900 text-danger text-bold flex pt-4 justify-content-center">
+              Chyba: {{ errorMessage }}
             </div>
           </div>
         </template>
@@ -179,6 +185,8 @@ export default {
       date: null,
       selectedTimes: {},
       blockedTimes: [],
+      errorMessage: null,
+      serverResponse: null
     };
   },
   methods: {
@@ -228,10 +236,18 @@ export default {
       reservations.forEach((reservation) => {
         ReservationService.confirmReservation(reservation)
             .then(response => {
-              console.log("Response from reservation service:", response.data);
+              if (response.status === 200) {
+                this.serverResponse = "Rezervace byla úspěšně vytvořena.";
+                this.errorMessage = null; // Resetovat chybovou zprávu při úspěchu
+              }
             })
             .catch(error => {
-              console.log("Error from reservation service:", error);
+              if (error.response && error.response.status === 400) {
+                this.errorMessage = error.response.data.message || "Něco se pokazilo.";
+                this.serverResponse = null; // Resetovat úspěšnou zprávu při chybě
+              } else {
+                console.error("Error při vytváření rezervace:", error);
+              }
             });
       });
 
@@ -299,7 +315,10 @@ export default {
                 nextHour.setTime(end.getTime());
               }
 
-              blockedTimes.push(`${current.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}-${nextHour.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`);
+              blockedTimes.push(`${current.toLocaleTimeString('en-GB', {
+                hour: '2-digit',
+                minute: '2-digit'
+              })}-${nextHour.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}`);
               current = nextHour;
             }
           });

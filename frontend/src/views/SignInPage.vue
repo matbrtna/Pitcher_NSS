@@ -31,6 +31,7 @@
         <Password v-model="password" toggle-mask placeholder="Heslo"></Password>
         <Button label="Odeslat" type="submit"/>
       </div>
+      <div v-if="message" :class="messageClass" class="message">{{ message }}</div>
     </form>
   </div>
 </template>
@@ -60,6 +61,8 @@ export default {
     // Reactive variables for username and password
     const username = ref('');
     const password = ref('');
+    const message = ref(''); // Reactive variable for message
+    const messageClass = ref(''); // Reactive variable for message class
 
     const submitForm = async () => {
       const user = {
@@ -69,16 +72,21 @@ export default {
       try {
         await authStore.loginUser(user);
         console.log("User logged in successfully!");
+        message.value = 'Přihlášení úspěšné!';
+        messageClass.value = 'success-message'; // Class for success message
         await router.push({ name: 'Home' });
       } catch (error) {
         console.error("Login failed:", error);
+        message.value = 'Přihlášení se nezdařilo. Zkontrolujte uživatelské jméno a heslo.';
+        messageClass.value = 'error-message'; // Class for error message
       }
     };
 
-    return { username, password, submitForm };
+    return { username, password, submitForm, message, messageClass };
   }
 };
 </script>
+
 
 <style scoped>
 .login-wrapper {
@@ -202,6 +210,26 @@ export default {
 .gsi-material-button:not(:disabled):hover .gsi-material-button-state {
   background-color: #001d35;
   opacity: 8%;
+
+  .message {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 4px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .success-message {
+    color: green;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+  }
+
+  .error-message {
+    color: red;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+  }
 }
 
 

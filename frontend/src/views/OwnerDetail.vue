@@ -19,17 +19,22 @@
       </div>
     </div>
 
-    <Divider />
+    <Divider/>
     <div class="mt-5 grid">
-      <div class="surface-section col-1 flex flex-column mr-4" v-if="player">
-        <Avatar icon="pi pi-user" class="mr-2" size="xlarge" shape="circle" />
-        <div class="text-900 font-medium mt-4">{{ player.username }}</div>
-        <div class="text-700 font-medium mt-1">{{ player.email }}</div>
+      <div class="surface-section col-1 flex flex-column mr-4" v-if="owner">
+        <Avatar icon="pi pi-user" class="mr-2" size="xlarge" shape="circle"/>
+        <div class="text-900 font-medium mt-4">{{ owner.username }}</div>
+        <div class="text-700 font-medium mt-1">{{ owner.email }}</div>
       </div>
-      <div class="surface-section col-5" v-if="player">
+      <div class="surface-section col-5" v-if="owner">
         <div class="flex flex-row justify-content-between mb-4">
           <div class="font-medium text-3xl text-900 ">Informace o uživateli</div>
-          <Button label="Uložit" @click="updateProfile" />
+          <Button label="Uložit" @click="updateProfile"/>
+        </div>
+
+        <!-- Zpráva o úspěchu nebo chybě -->
+        <div v-if="profileMessage" :class="profileMessageClass" class="mb-4">
+          {{ profileMessage }}
         </div>
 
         <ul class="list-none p-0 m-0">
@@ -99,32 +104,65 @@
         <div class="flex flex-column">
           <div class="font-medium text-3xl text-900 mb-4">Založit sportovní centrum a hřiště</div>
 
+          <!-- Zpráva o úspěchu nebo chybě pro sportovní centrum -->
+          <div v-if="centerMessage" :class="centerMessageClass" class="mb-4">
+            {{ centerMessage }}
+          </div>
+
           <!-- Název sportovního centra -->
           <div class="field">
             <label for="centerName" class="block text-500 font-medium mb-2">Název centra</label>
-            <input v-model="centerName" id="centerName" type="text" placeholder="Nastavit název centra" class="borderless-input" />
+            <input v-model="centerName" id="centerName" type="text" placeholder="Nastavit název centra"
+                   class="borderless-input"/>
           </div>
 
           <!-- Adresa centra -->
           <div class="field">
-            <label for="centerAddress" class="block text-500 font-medium mb-2">Adresa centra</label>
-            <input v-model="centerAddress" id="centerAddress" type="text" placeholder="Nastavit adresu centra" class="borderless-input" />
+            <label class="block text-500 font-medium mb-2">Adresa centra</label>
+            <div class="flex gap-2">
+              <input v-model="centerStreet" type="text" placeholder="Ulice" class="borderless-input w-full"/>
+              <input v-model="houseNumber" type="text" placeholder="Číslo domu" class="borderless-input w-3"/>
+            </div>
+            <div class="flex gap-2 mt-2">
+              <input v-model="centerCity" type="text" placeholder="Město" class="borderless-input w-full"/>
+              <input v-model="zipCode" type="text" placeholder="PSČ" class="borderless-input w-3"/>
+            </div>
           </div>
 
-          <!-- Typ sportoviště -->
+          <!-- Hřiště 1: Rozměry a hodinová sazba -->
           <div class="field">
-            <label for="fieldType" class="block text-500 font-medium mb-2">Typ hřiště</label>
-            <input v-model="fieldType" id="fieldType" type="text" placeholder="Nastavit typ hřiště" class="borderless-input" />
+            <label class="block text-500 font-medium mb-2">Rozměry hřiště 1</label>
+            <div class="flex gap-2">
+              <input v-model="fields[0].length" type="number" placeholder="Délka (m)" class="borderless-input w-full"/>
+              <input v-model="fields[0].width" type="number" placeholder="Šířka (m)" class="borderless-input w-full"/>
+            </div>
+            <div class="mt-2">
+              <label class="block text-500 font-medium mb-2">Hodinová sazba</label>
+              <input v-model="fields[0].hourRate" type="number" placeholder="Hodinová sazba (Kč)"
+                     class="borderless-input w-full"/>
+            </div>
           </div>
 
-          <!-- Počet hřišť -->
-          <div class="field">
-            <label for="fieldCount" class="block text-500 font-medium mb-2">Počet hřišť</label>
-            <input v-model="fieldCount" id="fieldCount" type="number" placeholder="Nastavit počet hřišť" class="borderless-input" />
+          <!-- Další hřiště -->
+          <div v-for="(field, index) in fields.slice(1)" :key="index" class="field">
+            <label class="block text-500 font-medium mb-2">Rozměry hřiště {{ index + 2 }}</label>
+            <div class="flex gap-2">
+              <input v-model="field.length" type="number" placeholder="Délka (m)" class="borderless-input w-full"/>
+              <input v-model="field.width" type="number" placeholder="Šířka (m)" class="borderless-input w-full"/>
+            </div>
+            <div class="mt-2">
+              <label class="block text-500 font-medium mb-2">Hodinová sazba</label>
+              <input v-model="field.hourRate" type="number" placeholder="Hodinová sazba (Kč)"
+                     class="borderless-input w-full"/>
+            </div>
           </div>
+
+
+          <!-- Přidat další hřiště -->
+          <Button label="Přidat další hřiště" icon="pi pi-plus" class="mt-4" @click="addField"/>
 
           <!-- Tlačítko pro odeslání -->
-          <Button label="Založit centrum" class="mt-4" @click="createCenter" />
+          <Button label="Založit centrum" class="mt-4" @click="createCenter"/>
         </div>
       </div>
     </div>
@@ -134,17 +172,34 @@
 <script>
 import UserService from "@/services/UserService";
 import Button from "primevue/button";
-import Divider from "primevue/divider";
+import Avatar from "primevue/avatar";
+import SportCenterService from "@/services/SportCenterService";
 
 export default {
   components: {
     Button,
-    Divider,
+    Avatar
   },
   data() {
     return {
       owner: null,
-      visible: false
+      editFirstName: '',
+      editLastName: '',
+      editPhoneNumber: '',
+      editMailAddress: '',
+      editBankAccount: '',
+      centerName: "",
+      centerStreet: "",
+      houseNumber: "",
+      centerCity: "",
+      zipCode: "",
+      fields: [
+        {length: "", width: "", hourRate: ""}  // Pole pro první hřiště
+      ],
+      profileMessage: '',
+      profileMessageClass: '',
+      centerMessage: '',
+      centerMessageClass: ''
     };
   },
   created() {
@@ -152,56 +207,131 @@ export default {
     this.fetchUserById(userId);
   },
   methods: {
+    addField() {
+      this.fields.push({length: "", width: "", hourRate: ""});
+    },
+    async createCenter() {
+      const newCenter = {
+        centerName: this.centerName,
+        address: {
+          street: this.centerStreet,
+          houseNumber: this.houseNumber,
+          city: this.centerCity,
+          zipCode: this.zipCode
+        },
+        fields: this.fields,  // Pole hřišť včetně hourRate
+        owner: this.owner.userId  // Přidání userId jako owner
+      };
+
+      try {
+        await SportCenterService.addSportCenter(newCenter);
+        this.centerMessage = 'Sportovní centrum bylo úspěšně založeno.';
+        this.centerMessageClass = 'text-green-500'; // Úspěšná zpráva
+      } catch (error) {
+        console.error("Error při zakládání sportovního centra:", error);
+        this.centerMessage = 'Chyba při zakládání sportovního centra.';
+        this.centerMessageClass = 'text-red-500'; // Chybová zpráva
+      }
+    },
     async fetchUserById(userId) {
       try {
         const response = await UserService.getUserById(userId);
         this.owner = response.data;
+
+        // Initialize edit fields with owner data
+        this.editFirstName = this.owner.firstName || '';
+        this.editLastName = this.owner.lastName || '';
+        this.editPhoneNumber = this.owner.phoneNumber || '';
+        this.editMailAddress = this.owner.mailAddress || '';
+        this.editBankAccount = this.owner.bankAccount || '';
+
+        console.log("Owner profile response:", response.data);
       } catch (error) {
         console.error("Error při fetchování uživatele:", error);
       }
     },
-    // async updateProfile() {
-    //   try {
-    //     await UserService.updatePlayerProfile(this.player.user_id, {
-    //       firstName: this.editFirstName,
-    //       lastName: this.editLastName
-    //     });
-    //     this.$toast.add({severity: 'success', summary: 'Success', detail: 'Profile updated.'});
-    //     this.editFirstNameMode = false;
-    //     this.editLastNameMode = false;
-    //     // Update the player data in local state
-    //     this.player.firstName = this.editFirstName;
-    //     this.player.lastName = this.editLastName;
-    //   } catch (error) {
-    //     console.error("Error při aktualizaci profilu:", error);
-    //     this.$toast.add({severity: 'error', summary: 'Error', detail: 'Failed to update profile.'});
-    //   }
-    // }
+    async updateProfile() {
+      // Create an empty object for the updated fields
+      const updatedProfile = {};
+
+      // Add only the fields that have been modified (not empty)
+      if (this.editFirstName && this.editFirstName !== this.owner.firstName) {
+        updatedProfile.firstName = this.editFirstName;
+      }
+      if (this.editLastName && this.editLastName !== this.owner.lastName) {
+        updatedProfile.lastName = this.editLastName;
+      }
+      if (this.editPhoneNumber && this.editPhoneNumber !== this.owner.phoneNumber) {
+        updatedProfile.phoneNumber = this.editPhoneNumber;
+      }
+      if (this.editMailAddress && this.editMailAddress !== this.owner.mailAddress) {
+        updatedProfile.mailAddress = this.editMailAddress;
+      }
+      if (this.editBankAccount && this.editBankAccount !== this.owner.bankAccount) {
+        updatedProfile.bankAccount = this.editBankAccount;
+      }
+
+      // Check if there are any updates to send
+      if (Object.keys(updatedProfile).length === 0) {
+        this.profileMessage = 'Žádné změny k uložení.';
+        this.profileMessageClass = 'text-info'; // Informativní zpráva
+        return;
+      }
+
+      // Log the updated profile JSON to the console
+      console.log("Updated profile JSON:", JSON.stringify(updatedProfile, null, 2));
+
+      try {
+        await UserService.updatePlayerProfile(this.owner.userId, updatedProfile);
+        this.profileMessage = 'Profil byl úspěšně aktualizován.';
+        this.profileMessageClass = 'text-green-500'; // Úspěšná zpráva
+
+        // Update the owner data in local state
+        if (updatedProfile.firstName) this.owner.firstName = this.editFirstName;
+        if (updatedProfile.lastName) this.owner.lastName = this.editLastName;
+        if (updatedProfile.phoneNumber) this.owner.phoneNumber = this.editPhoneNumber;
+        if (updatedProfile.mailAddress) this.owner.mailAddress = this.editMailAddress;
+        if (updatedProfile.bankAccount) this.owner.bankAccount = this.editBankAccount;
+      } catch (error) {
+        console.error("Error při aktualizaci profilu:", error);
+        this.profileMessage = 'Chyba při aktualizaci profilu.';
+        this.profileMessageClass = 'text-red-500'; // Chybová zpráva
+      }
+    }
   }
 };
 </script>
 
 <style scoped>
-.profile-container {
-  max-width: 600px;
-  margin: auto;
-}
-
 .field {
   margin-bottom: 1em;
 }
 
-.editable {
-  display: flex;
-  align-items: center;
+.borderless-input {
+  border: none;
+  background-color: transparent;
+  width: 100%;
+  padding: 0;
+  font-size: 1em;
 }
 
-.editable input {
-  margin-right: 0.5em;
+.borderless-input:focus {
+  outline: none;
 }
 
-.pi-pencil {
-  cursor: pointer;
-  color: #007bff;
+.borderless-input::placeholder {
+  color: #999;
+}
+
+.text-green-500 {
+  color: #38a169;
+}
+
+.text-red-500 {
+  color: #e53e3e;
+}
+
+.text-info {
+  color: #3182ce;
 }
 </style>

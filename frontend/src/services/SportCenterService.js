@@ -12,7 +12,7 @@ class SportCenterService{
     }
 
     addSportCenter(newSportCenter){
-        return apiClient.post(SPORT_CENTER_API_BASE_URL, newSportCenter)
+        return apiClient.post(SPORT_CENTER_API_BASE_URL + "/addSportCenter", newSportCenter)
     }
 
     addFieldToSportCenter(sportCenterId, width, length){

@@ -21,7 +21,7 @@
 
     <Divider />
     <div class="mt-5 grid">
-      <div class="surface-section col-1 flex flex-column mr-4" v-if="player">
+      <div class="surface-section col-1 flex flex-column mr-4" v-if="player && player.calendar">
         <Avatar icon="pi pi-user" class="mr-2" size="xlarge" shape="circle" />
         <div class="text-900 font-medium mt-4">{{ player.username }}</div>
         <div class="text-700 font-medium mt-1">{{ player.email }}</div>
@@ -94,7 +94,7 @@
           </li>
         </ul>
       </div>
-      <div class="surface-section col-5">
+      <div class="surface-section col-5" v-if="player && player.calendar">
         <PlayerReservationsList :reservations="player.calendar.reservations"/>
       </div>
     </div>
