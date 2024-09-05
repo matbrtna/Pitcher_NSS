@@ -4,6 +4,7 @@ import cz.cvut.fel.nss.sem.DTO.SportCenterDTO;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
 import cz.cvut.fel.nss.sem.services.SportCenterService;
+import cz.cvut.fel.nss.sem.utilities.SportCenterWrapper;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.EnableCaching;
@@ -13,6 +14,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api/sport-centers")
@@ -46,8 +49,8 @@ public class SportCenterController {
     @PreAuthorize("hasAuthority('ROLE_OWNER') || hasAuthority('ROLE_ADMIN')")
     @CrossOrigin
     @PostMapping("/addSportCenter")
-    public ResponseEntity<Boolean> addSportCenter(@RequestBody SportCenter sportCenter) {
-        boolean result = sportCenterService.addSportCenter(sportCenter);
+    public ResponseEntity<Boolean> addSportCenter(@RequestBody SportCenterWrapper requestData) {
+        boolean result = sportCenterService.addSportCenter(requestData);
         return ResponseEntity.ok(result);
     }
 

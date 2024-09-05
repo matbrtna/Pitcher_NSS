@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 public class SportCenterDTO {
 
     @Data
+    @AllArgsConstructor
     public static final class Basic {
         private String name;
         private Long sportCenterId;
