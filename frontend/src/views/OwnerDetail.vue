@@ -194,7 +194,7 @@ export default {
       centerCity: "",
       zipCode: "",
       fields: [
-        {length: "", width: "", hourRate: ""}  // Pole pro první hřiště
+        { length: "", width: "", hourRate: "" }  // Přidání hourRate k prvním hřišti
       ],
       profileMessage: '',
       profileMessageClass: '',
@@ -211,16 +211,25 @@ export default {
       this.fields.push({length: "", width: "", hourRate: ""});
     },
     async createCenter() {
+      const sportCenterParams = {
+        name: this.centerName.toString(),
+        ownerId: this.owner.userId.toString(), // Použití userId pro ownerId
+        street: this.centerStreet.toString(),
+        city: this.centerCity.toString(),
+        houseNumber: this.houseNumber.toString(),
+        postalCode: this.zipCode.toString()
+      };
+
+      const sportCenterFields = this.fields.map(field => ({
+        id: 1,  // ID hřiště, které je 1 pro všechny
+        length: field.length, // Převod na string
+        width: field.width,   // Převod na string
+        hourRate: field.hourRate // Převod na string
+      }));
+
       const newCenter = {
-        centerName: this.centerName,
-        address: {
-          street: this.centerStreet,
-          houseNumber: this.houseNumber,
-          city: this.centerCity,
-          zipCode: this.zipCode
-        },
-        fields: this.fields,  // Pole hřišť včetně hourRate
-        owner: this.owner.userId  // Přidání userId jako owner
+        sportCenterParams,
+        sportCenterFields
       };
 
       try {
@@ -251,28 +260,37 @@ export default {
       }
     },
     async updateProfile() {
-      // Create an empty object for the updated fields
-      const updatedProfile = {};
+      // Create an object for the updated fields
+      const updatedProfile = {
+        username: this.owner.username // Ensure username is included
+      };
 
       // Add only the fields that have been modified (not empty)
+      let hasChanges = false;
+
       if (this.editFirstName && this.editFirstName !== this.owner.firstName) {
         updatedProfile.firstName = this.editFirstName;
+        hasChanges = true;
       }
       if (this.editLastName && this.editLastName !== this.owner.lastName) {
         updatedProfile.lastName = this.editLastName;
+        hasChanges = true;
       }
       if (this.editPhoneNumber && this.editPhoneNumber !== this.owner.phoneNumber) {
         updatedProfile.phoneNumber = this.editPhoneNumber;
+        hasChanges = true;
       }
       if (this.editMailAddress && this.editMailAddress !== this.owner.mailAddress) {
         updatedProfile.mailAddress = this.editMailAddress;
+        hasChanges = true;
       }
       if (this.editBankAccount && this.editBankAccount !== this.owner.bankAccount) {
         updatedProfile.bankAccount = this.editBankAccount;
+        hasChanges = true;
       }
 
-      // Check if there are any updates to send
-      if (Object.keys(updatedProfile).length === 0) {
+      // Check if there are any changes to send
+      if (!hasChanges && Object.keys(updatedProfile).length === 1) {
         this.profileMessage = 'Žádné změny k uložení.';
         this.profileMessageClass = 'text-info'; // Informativní zpráva
         return;
