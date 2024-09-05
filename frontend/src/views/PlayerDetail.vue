@@ -32,6 +32,11 @@
           <Button label="Uložit" @click="updateProfile" />
         </div>
 
+        <!-- Zpráva o úspěchu nebo chybě -->
+        <div v-if="profileMessage" :class="profileMessageClass" class="mb-4">
+          {{ profileMessage }}
+        </div>
+
         <ul class="list-none p-0 m-0">
           <!-- First Name -->
           <li class="flex align-items-center py-3 px-2 border-top-1 surface-border flex-wrap">
@@ -101,7 +106,6 @@
   </div>
 </template>
 
-
 <script>
 import UserService from "@/services/UserService";
 import Button from "primevue/button";
@@ -121,7 +125,9 @@ export default {
       editLastName: '',
       editPhoneNumber: '',
       editMailAddress: '',
-      editBankAccount: ''
+      editBankAccount: '',
+      profileMessage: '',
+      profileMessageClass: ''
     };
   },
   created() {
@@ -230,5 +236,17 @@ export default {
 
 .borderless-input::placeholder {
   color: #999;
+}
+
+.text-info {
+  color: #17a2b8;
+}
+
+.text-green-500 {
+  color: #28a745;
+}
+
+.text-red-500 {
+  color: #dc3545;
 }
 </style>
