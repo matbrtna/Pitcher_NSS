@@ -1,5 +1,6 @@
 # PITCHER, Systém Rezervace Sportovišť
 
+<a href="https://docs.google.com/document/d/1CLJ-p2eQh36Sya04RW-5EdbNPJvHOxJf0Jy5swI5CD4/edit?usp=sharing" target="_blank">Odkaz na dokument</a>
 ## Přehled
 
 Tento projekt je systém rezervace sportovišť postavený v Java a Spring Boot. Zahrnuje backendovou API pro správu rezervací, autentifikaci uživatelů a další funkcionality. Projekt využívá různé architektonické a design patterny a několik technologií k zajištění robustního řešení.
