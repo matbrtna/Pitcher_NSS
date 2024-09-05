@@ -48,9 +48,14 @@ Tento projekt je systém rezervace sportovišť postavený v Java a Spring Boot.
 git clone https://gitlab.fel.cvut.cz/brtnamat/nss && cd nss
 ```
 
-2. **Sestavení a Start Kontejnerů**
+2. **Klonování Repozitáře**
+
+Jako další je potřeba spustit ```mvn clean package``` aby se udělal v ```/target``` složce ```.jar``` soubor, z kterého se postaví backend container.
+
+3. **Sestavení a Start Kontejnerů**
 ```
-docker-compose up --build
+docker compose build
+docker compose up
 ```
 
 To spustí následující služby:
@@ -63,14 +68,23 @@ To spustí následující služby:
 - **Frontend**: [http://localhost:8080](http://localhost:8080)
 - **Backend**: [http://localhost:8081](http://localhost:8081)
 
+- naplní se databáze základními uživateli, hřišti, sport centry a nějakými rezervacemi od uživatelů.
+
+    |  Role      |  Username       | Password   |
+    |------------|-----------------|------------|
+    |  **Owner** |  janesmithowner | Heslo123   |
+    |  **Player**|  johndoeplayer  | Heslo123 |
+    | **Admin**  | johndoe         | Heslo123   |
+
+
 4. **Zastavení Kontejnerů**
 ```
-docker-compose down
+docker compose down
 ```
 
 ## API Endpoints
 
-API endpointy jsou ve všech třídách v package Controller, níže příklad.
+API endpointy jsou ve všech třídách v package controller, níže příklad.
 
 ### Field Controller
 
@@ -90,7 +104,7 @@ API endpointy jsou ve všech třídách v package Controller, níže příklad.
 
 ## Nasazení
 
-Pro nasazení na produkční server můžete použít platformy jako Heroku nebo jiné cloudové služby. Ujistěte se, že jsou správně nastavené proměnné prostředí a konfigurace.
+Pro nasazení na produkční server můžete použít platformy jako Heroku nebo jiné cloudové služby. Ujistěte se, že jsou správně nastavené proměnné prostředí a konfigurace. My jsme se snažili o nasazení na Google Cloud Platform, ale bylo to až moc probrčených nocí :Dd
 
 ## Licence
 
