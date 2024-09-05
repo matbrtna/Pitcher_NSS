@@ -1,5 +1,6 @@
 package cz.cvut.fel.nss.sem.utilities;
 
+import cz.cvut.fel.nss.sem.DTO.FieldDTO;
 import cz.cvut.fel.nss.sem.entities.Fields.Field;
 import cz.cvut.fel.nss.sem.entities.Fields.SportCenter;
 import lombok.Data;

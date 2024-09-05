@@ -25,6 +25,7 @@ public class FieldDTO {
     }
 
     @Data
+    @AllArgsConstructor
     public static final class Basic {
         private Long fieldId;
         private Integer width;

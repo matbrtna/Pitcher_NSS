@@ -88,10 +88,19 @@ public class SportCenterService {
         String street= sportCenterParams.get("street");
         String houseNumber= sportCenterParams.get("houseNumber");
         String postalCode= sportCenterParams.get("postalCode");
-        Address address = new Address(street,houseNumber,postalCode,city);
         Long ownerId= Long.parseLong(sportCenterParams.get("ownerId"));
         Owner owner=ownerRepository.getById(ownerId);
-        SportCenter sportCenter = new SportCenter(1L,name,new ArrayList<>(),address,owner);
+        SportCenter sportCenter = SportCenter.builder()
+                .name(name)
+                .fields(new ArrayList<>())
+                .address(Address.builder()
+                        .street(street)
+                        .city(city)
+                        .postalCode(postalCode)
+                        .houseNumber(houseNumber)
+                        .build())
+                .owner(owner).build();
+
         sportCenterRepository.save(sportCenter);
         ownerRepository.save(owner);
         ArrayList<Field> fields= requestData.getSportCenterFields();
