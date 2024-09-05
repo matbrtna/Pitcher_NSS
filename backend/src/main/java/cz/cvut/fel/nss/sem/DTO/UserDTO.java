@@ -73,10 +73,6 @@ public class UserDTO {
             this.authorities = user.getAuthorities();
         }
 
-//             public Collection<? extends GrantedAuthority> getAuthorities() {
-//            return authorities;
-//        }
-
     }
 
     @Getter
@@ -163,7 +159,7 @@ public class UserDTO {
                 this.address = new AddressDTO(owner.getAddress());
             }
             this.sportCenters = owner.getSportCenters().stream()
-                    .map(SportCenterDTO.Basic::new)  // Předpokládáme, že konstruktor Detailed přijímá SportCenter
+                    .map(SportCenterDTO.Basic::new)
                     .collect(Collectors.toList());
         }
 
@@ -177,9 +173,7 @@ public class UserDTO {
             this.email = player.getMailAddress();
             this.type = player.getClass().getSimpleName();
             this.bankAccount = player.getBankAccount();
-            if(player.getAddress()==null) {
-                this.address = null;
-            }else {
+            if(player.getAddress()!=null) {
                 this.address = new AddressDTO(player.getAddress());
             }
             this.calendar = new ReservationCalendarDTO(player.getReservationCalendar());
