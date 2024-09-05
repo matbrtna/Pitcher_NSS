@@ -25,7 +25,7 @@
       <div class="grid grid-nogutter mt-5">
         <div
             class="filter-container col-12">
-          <div class="flex flex-row gap-4">
+          <div class="flex flex-row justify-content-around gap-4">
             <IconField>
               <InputIcon class="pi pi-search"/>
               <InputText v-model="filters.name" placeholder="Hledat podle názvu"/>
@@ -37,10 +37,6 @@
             <IconField>
               <InputIcon class="pi pi-map-marker"/>
               <InputText v-model.number="filters.distance" placeholder="Vzdálenost (km)"/>
-            </IconField>
-            <IconField>
-              <InputIcon class="pi pi-star"/>
-              <InputText v-model.number="filters.rating" placeholder="Hodnocení (0-5)" min="0" max="5"/>
             </IconField>
 
             <!-- Tlačítko pro smazání všech filtrů -->
@@ -86,7 +82,6 @@ export default {
         name: '',
         fieldsCount: null,
         distance: null,
-        rating: null,
       },
       filteredSportCenters: [], // Přidáme filteredSportCenters do data
     };
@@ -111,13 +106,11 @@ export default {
         const distance = this.filters.distance;
         const meetsDistance = distance === null || this.calculateDistance(sportCenter.address) <= distance;
 
-        const rating = this.filters.rating;
-        const meetsRating = rating === null || sportCenter.rating >= rating;
 
         const name = this.filters.name.toLowerCase();
         const meetsName = !name || sportCenter.name.toLowerCase().includes(name);
 
-        return meetsName && meetsFieldsCount && meetsDistance && meetsRating;
+        return meetsName && meetsFieldsCount && meetsDistance;
       });
     },
     resetFilters() {
@@ -125,7 +118,6 @@ export default {
         name: '',
         fieldsCount: null,
         distance: null,
-        rating: null,
       };
       // Obnovíme filteredSportCenters na základě všech sportovních center
       this.filteredSportCenters = [...this.sportCenters];

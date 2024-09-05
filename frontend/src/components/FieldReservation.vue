@@ -16,6 +16,7 @@
                   <div>
                     <span class="block text-900 font-medium text-xl text-primary mb-3">Fotbalové hřiště</span>
                     <div class="text-500 font-medium">Rozměry: {{ field.width }} x {{ field.length }} m</div>
+                    <div class="text-500 font-medium">Cena: {{ field.hourRate }} Kč / h </div>
                   </div>
                   <div v-if="field.fieldId === selectedFieldId"
                        class="flex align-items-center justify-content-center border-round">
@@ -114,6 +115,8 @@
                   {{ fields.find(f => f.fieldId === selectedFieldId)?.length }} m</p>
                 <h4>Datum:</h4>
                 <p>{{ formatDate(date) }}</p>
+                <h4>Cena za hodinu:</h4>
+                <p>{{ fields.find(f => f.fieldId === selectedFieldId)?.hourRate || 'N/A' }}</p>
                 <h4>Časové bloky:</h4>
                 <ul>
                   <li v-for="(selected, timeBlock) in selectedTimes" :key="timeBlock">

@@ -151,29 +151,39 @@ export default {
       }
     },
     async updateProfile() {
-      // Create an empty object for the updated fields
-      const updatedProfile = {};
+      // Create an object for the updated fields
+      const updatedProfile = {
+        username: this.player.username // Ensure username is included
+      };
 
       // Add only the fields that have been modified (not empty)
+      let hasChanges = false;
+
       if (this.editFirstName && this.editFirstName !== this.player.firstName) {
         updatedProfile.firstName = this.editFirstName;
+        hasChanges = true;
       }
       if (this.editLastName && this.editLastName !== this.player.lastName) {
         updatedProfile.lastName = this.editLastName;
+        hasChanges = true;
       }
       if (this.editPhoneNumber && this.editPhoneNumber !== this.player.phoneNumber) {
         updatedProfile.phoneNumber = this.editPhoneNumber;
+        hasChanges = true;
       }
       if (this.editMailAddress && this.editMailAddress !== this.player.mailAddress) {
         updatedProfile.mailAddress = this.editMailAddress;
+        hasChanges = true;
       }
       if (this.editBankAccount && this.editBankAccount !== this.player.bankAccount) {
         updatedProfile.bankAccount = this.editBankAccount;
+        hasChanges = true;
       }
 
-      // Check if there are any updates to send
-      if (Object.keys(updatedProfile).length === 0) {
-        this.$toast.add({severity: 'info', summary: 'Info', detail: 'Žádné změny k uložení.'});
+      // Check if there are any changes to send
+      if (!hasChanges && Object.keys(updatedProfile).length === 1) {
+        this.profileMessage = 'Žádné změny k uložení.';
+        this.profileMessageClass = 'text-info'; // Informativní zpráva
         return;
       }
 
@@ -182,7 +192,8 @@ export default {
 
       try {
         await UserService.updatePlayerProfile(this.player.userId, updatedProfile);
-        this.$toast.add({severity: 'success', summary: 'Success', detail: 'Profile updated.'});
+        this.profileMessage = 'Profil byl úspěšně aktualizován.';
+        this.profileMessageClass = 'text-green-500'; // Úspěšná zpráva
 
         // Update the player data in local state
         if (updatedProfile.firstName) this.player.firstName = this.editFirstName;
@@ -192,7 +203,8 @@ export default {
         if (updatedProfile.bankAccount) this.player.bankAccount = this.editBankAccount;
       } catch (error) {
         console.error("Error při aktualizaci profilu:", error);
-        this.$toast.add({severity: 'error', summary: 'Error', detail: 'Failed to update profile.'});
+        this.profileMessage = 'Chyba při aktualizaci profilu.';
+        this.profileMessageClass = 'text-red-500'; // Chybová zpráva
       }
     }
   }
