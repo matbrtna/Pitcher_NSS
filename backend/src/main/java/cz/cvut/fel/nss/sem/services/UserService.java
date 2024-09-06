@@ -14,6 +14,7 @@ import cz.cvut.fel.nss.sem.utilities.JwtService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -56,7 +57,7 @@ public class UserService {
 
 
 
-
+    @CacheEvict(value = "users", key = "#userDetails.getUsername()")
     public UserDTO.Detailed updateUserProfile(UserDTO.Detailed userDetails) {
         String username = userDetails.getUsername();
         log.info("{}", userDetails);
@@ -132,7 +133,7 @@ public class UserService {
         }
     }
 
-    @Cacheable(value = "reservationCalendars", key = "#username")
+//    @Cacheable(value = "reservationCalendars", key = "#username")
     public ReservationCalendar getPlayerReservationCalendar(String username) {
         Player player = playerRepository.findByPlayerUsername(username);
         return player.getReservationCalendar();
@@ -160,6 +161,7 @@ public class UserService {
                 .collect(Collectors.toList());
     }
 
+    @CacheEvict(value = "users", allEntries = true)
     public boolean registerPlayer(Map<String, String> requestData) {
         String username = requestData.get("username");
         String password = requestData.get("password");
@@ -176,6 +178,7 @@ public class UserService {
         return true;
     }
 
+    @CacheEvict(value = "users", allEntries = true)
     public boolean registerOwner(Map<String, String> requestData) {
         String username = requestData.get("username");
         String password = requestData.get("password");
@@ -192,6 +195,7 @@ public class UserService {
         return true;
     }
 
+    @CacheEvict(value = "users", key = "#authRequest.getUsername()")
     public String authenticateAndGetToken(AuthRequest authRequest) {
         User userPre = userRepository.findByUserUsername(authRequest.getUsername()).orElseThrow(() -> new UsernameNotFoundException("Invalid user request!"));
         if (passwordEncoder.matches(authRequest.getPassword(), userPre.getPassword())) {

@@ -24,6 +24,13 @@ public class UserValidationFilter implements Filter<Reservation> {
 
     @Override
     public Reservation execute(Reservation input) throws Exception {
+        try{
+            input.getReservatingPlayer().getUserId();
+        }
+        catch (Exception e){
+            throw new Exception("Uzivatel musi byt hrac, aby mohl vytvorit rezervaci");
+        }
+
         playerRepository.findById(input.getReservatingPlayer().getUserId())
                 .orElseThrow(() -> new ResourceNotFoundException("Player with id " + input.getReservatingPlayer().getUserId() + " not found"));
         return input;

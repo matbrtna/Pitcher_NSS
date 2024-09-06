@@ -16,6 +16,7 @@ import cz.cvut.fel.nss.sem.utilities.SportCenterWrapper;
 import org.apache.kafka.common.errors.LeaderNotAvailableException;
 import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.security.core.Authentication;
@@ -56,6 +57,7 @@ public class SportCenterService {
         return new SportCenterDTO.Basic(sportCenter);
     }
 
+    @CacheEvict(value = "sportCenters", allEntries = true)
     public Field addFieldToSportCenter(Long sportCenterId, Integer width, Integer length) {
         SportCenter sportCenter = sportCenterRepository.findById(sportCenterId)
                 .orElseThrow(() -> new ResourceNotFoundException("SportCenter not found"));
@@ -81,6 +83,7 @@ public class SportCenterService {
         return savedField;
     }
 
+    @CacheEvict(value = "sportCenters", allEntries = true)
     public boolean addSportCenter(SportCenterWrapper requestData) {
         Map<String,String> sportCenterParams=requestData.getSportCenterParams();
         String name = sportCenterParams.get("name");
@@ -112,6 +115,7 @@ public class SportCenterService {
         return true;
     }
 
+    @CacheEvict(value = "sportCenters", allEntries = true)
     public boolean removeSportCenter(Long sportCenterId) {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
@@ -136,6 +140,7 @@ public class SportCenterService {
         return false;
     }
 
+    @CacheEvict(value = "sportCenters", allEntries = true)
     public void removeFieldFromSportCenter(Long sportCenterId, Long fieldId) {
         SportCenter sportCenter = sportCenterRepository.findById(sportCenterId)
                 .orElseThrow(() -> new ResourceNotFoundException("SportCenter not found"));

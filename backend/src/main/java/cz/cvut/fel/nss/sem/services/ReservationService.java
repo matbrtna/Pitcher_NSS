@@ -13,6 +13,7 @@ import org.apache.kafka.common.errors.ResourceNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.http.HttpStatus;
@@ -76,6 +77,7 @@ public class ReservationService {
         return "Reservation is not available.";
     }
 
+    @CacheEvict(value = "Reservations", allEntries = true)
     public ReservationDTO.Basic confirmReservation(ReservationDTO.Creating input) throws Exception {
 
         checkReservationAvailability(input);
@@ -95,7 +97,8 @@ public class ReservationService {
         return new ReservationDTO.Basic(savedReservation);
     }
 
-    private Reservation generateReservationFromInput(ReservationDTO.Creating input) {
+    @CacheEvict(value = "reservationCalendars", allEntries = true)
+    public Reservation generateReservationFromInput(ReservationDTO.Creating input) {
         return new Reservation(
                 playerRepository.findByPlayerId(input.getPlayerId()),
                 fieldRepository.findByFieldId(input.getFieldId()),
