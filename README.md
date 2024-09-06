@@ -55,7 +55,7 @@ Jako další je potřeba spustit ```mvn clean package``` aby se udělal v ```/ta
 
 3. **Sestavení a Start Kontejnerů**
 ```
-docker compose build
+sudo docker compose build
 docker compose up
 ```
 
